@@ -1,0 +1,688 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>Klavierherz</title><style>[hidden]{display:none!important}</style></head><body>
+<style>
+/* Layout: landscape phone. Three rows of controls on top, the keyboard fills the rest. */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; background: #1e1b2e; color: #f2eefc;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; user-select: none; overflow: hidden; }
+
+#app { display: flex; flex-direction: column; height: 100%; padding: 6px 10px 8px; gap: 6px; }
+
+#top { display: flex; align-items: center; gap: 8px; }
+#logo { font-weight: 800; color: #ff6b8b; white-space: nowrap; }
+#song { flex: 1; min-width: 0; font-size: 15px; padding: 5px 6px; border-radius: 8px; border: 0;
+  background: #2f2a45; color: #fff; }
+#credit { font-size: 11px; color: #8d86a8; white-space: nowrap; }
+
+button { font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: #3b3557; border: 0;
+  border-radius: 10px; padding: 8px 12px; white-space: nowrap; touch-action: manipulation; }
+button:active { background: #57507a; }
+button:disabled { opacity: .35; }
+button.active { background: #c8456a; }
+button.off { background: #2a2640; color: #a29cbf; }
+
+#info { display: flex; align-items: baseline; gap: 14px; min-height: 22px; font-size: 15px; }
+#pos { font-weight: 700; white-space: nowrap; }
+#names { display: flex; gap: 14px; overflow: hidden; white-space: nowrap; }
+#names b.R { color: #6fb2ff; }
+#names b.L { color: #6ee08f; }
+
+#controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+#prev, #next { min-width: 104px; }
+#play { min-width: 96px; background: #4c7be0; }
+#play.active { background: #c8456a; }
+#speed-box { display: flex; align-items: center; gap: 6px; font-size: 14px; flex: 1; min-width: 160px; }
+#speed { flex: 1; min-width: 80px; accent-color: #ff6b8b; }
+#speed-val { width: 52px; flex-shrink: 0; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#zoom-box { display: flex; align-items: center; gap: 4px; }
+#zoom-box button { width: 38px; padding: 8px 0; }
+#zoom-val { width: 28px; text-align: center; font-weight: 700; }
+
+/* Keyboard: #kbd-scroll is the window, #kbd the full keyboard (width set by the zoom). */
+#kbd-scroll { flex: 1; min-height: 90px; display: flex; align-items: center;  /* keyboard centered vertically */
+  overflow-x: auto; overflow-y: hidden; border-radius: 6px;
+  -webkit-overflow-scrolling: touch; }
+#kbd { position: relative; flex-shrink: 0; background: #111; min-width: 100%; }   /* height: set by keyboard.fitHeight() */
+.key { position: absolute; top: 0; }
+.key.white { height: 100%; background: #fbfaf7; border: 1px solid #555; border-top: 0; border-radius: 0 0 4px 4px; z-index: 1; }
+.key.black { height: 62%; background: #1b1b1b; border: 1px solid #000; border-radius: 0 0 3px 3px; z-index: 2; }
+
+/* Right hand blue, left hand green; held keys lighter. */
+.key.white.on.R, .key.black.on.R { background: #2f7de1; }
+.key.white.on.L, .key.black.on.L { background: #23a455; }
+.key.white.held.R { background: #b9d6fb; }
+.key.white.held.L { background: #b6ebc8; }
+.key.black.held.R { background: #5d8fcf; }
+.key.black.held.L { background: #4f9e6c; }
+
+/* Note name as a small badge in the hand's color; it may stick out of narrow keys so it stays readable. */
+.key .lbl { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); padding: 1px 3px;
+  border-radius: 4px; font-size: 10px; font-weight: 800; color: #fff; white-space: nowrap; z-index: 3; }
+.key .lbl:empty { display: none; }
+.key.R .lbl { background: #1f5fb4; }
+.key.L .lbl { background: #17803f; }
+.key.held .lbl { opacity: .75; }
+/* Black keys are narrow: their badge sits just below the key, on the white keys. */
+.key.black .lbl { bottom: auto; top: calc(100% + 4px); }
+.key .cmark { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font-size: 8px; color: #999; }
+.key.on .cmark, .key.held .cmark { display: none; }
+
+#msg { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); background: #000d; color: #fff;
+  padding: 10px 16px; border-radius: 10px; font-size: 15px; z-index: 10; max-width: 90%; }
+</style>
+<div id="app">
+  <header id="top">
+    <span id="logo">♥ Klavierherz</span>
+    <select id="song" aria-label="Stück"></select>
+    <button id="load">📂 Stück laden</button>
+    <input id="file" type="file" accept=".mid,.midi,.kar,audio/midi,audio/x-midi" hidden>
+    <span id="credit">v1.0.0</span>
+  </header>
+  <div id="info">
+    <span id="pos"></span>
+    <span id="names"></span>
+  </div>
+  <div id="controls">
+    <button id="prev">◀ Zurück</button>
+    <button id="play">▶ Start</button>
+    <button id="next">Weiter ▶</button>
+    <label id="speed-box">Tempo
+      <input id="speed" type="range" min="25" max="150" step="5" value="100">
+      <span id="speed-val"></span>
+    </label>
+    <button id="sound">🔊 Ton an</button>
+    <span id="zoom-box">
+      <button id="zoom-out" aria-label="Verkleinern">−</button>
+      <span id="zoom-val">1×</span>
+      <button id="zoom-in" aria-label="Vergrößern">+</button>
+    </span>
+  </div>
+  <div id="kbd-scroll"><div id="kbd"></div></div>
+  <div id="msg" hidden></div>
+</div>
+<script>
+(() => {
+'use strict';
+
+const BUILTIN_SONGS = [{"name": "Herbstliebe", "data": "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gW+ASQABkEVQgW+ARQABkElQgW+ASQABkEVQgW+ARQABkEdQgW+ARwABkEVQgW+ARQABkEdQgW+ARwABkEVQgW+ARQABkEdQgW+ARwABkEVQix+ARQCDYZBJUIFvgEkAAZBKUIFvgEoAAZBJUIFvgEkAAZBKUIFvgEoAAZBMUINfgEwAAZBJUIFvgEkAAZBKUIFvgEoAAZBJUIFvgEkAAZBKUIFvgEoAAZBMUINfgEwAAZBJUIFvgEkAAZBKUIFvgEoAAZBJUIFvgEkAAZBKUIFvgEoAAZBRUINfgFEAAZBMUINfgEwAAZBJUINfgEkAAZBFUINfgEUAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZA9UINfgD0AAZA5UIc/gDkAAZBJUIFvgEkAAZBKUIFvgEoAAZBJUIFvgEkAAZBKUIFvgEoAAZBMUINfgEwAAZBJUIFvgEkAAZBKUIFvgEoAAZBJUIFvgEkAAZBKUIFvgEoAAZBMUINfgEwAAZBJUIFvgEkAAZBKUIFvgEoAAZBJUIFvgEkAAZBKUIFvgEoAAZBRUINfgFEAAZBMUINfgEwAAZBJUINfgEkAAZBFUINfgEUAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZA9UINfgD0AAZA5UI5/gDkAAZA5UINfgDkAAZBAUIc/gEAAAZA5UINfgDkAAZA9UIc/gD0AAZA+UINfgD4AAZA9UIc/gD0AAZA7UINfgDsAAZA9UIc/gD0AAZA5UINfgDkAAZBAUINfgEAAAZA5UINfgDkAAZA5UINfgDkAAZA9UINfgD0AAZA5UINfgDkAAZA5UJY/gDkAAZA5UINfgDkAAZBAUINfgEAAAZA5UINfgDkAAZA5UINfgDkAAZA9UINfgD0AAZA5UINfgDkAAZA+UINfgD4AAZA9UIc/gD0AAZA7UINfgDsAAZA9UIc/gD0AAZA5UIc/gDkAAZA9UINfgD0AAZA5UIc/gDkAAZA7UINfgDsAAZA5UI5/gDkAAZBJUIFvgEkAAZBKUIFvgEoAAZBJUIFvgEkAAZBKUIFvgEoAAZBMUINfgEwAAZBJUIFvgEkAAZBKUIFvgEoAAZBJUIFvgEkAAZBKUIFvgEoAAZBMUINfgEwAAZBJUIFvgEkAAZBKUIFvgEoAAZBJUIFvgEkAAZBKUIFvgEoAAZBRUINfgFEAAZBMUINfgEwAAZBJUINfgEkAAZBFUINfgEUAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZA9UINfgD0AAZA5UIc/gDkAAZBJUIFvgEkAAZBKUIFvgEoAAZBJUIFvgEkAAZBKUIFvgEoAAZBMUINfgEwAAZBJUIFvgEkAAZBKUIFvgEoAAZBJUIFvgEkAAZBKUIFvgEoAAZBMUINfgEwAAZBJUIFvgEkAAZBKUIFvgEoAAZBJUIFvgEkAAZBKUIFvgEoAAZBRUINfgFEAAZBMUINfgEwAAZBJUINfgEkAAZBFUINfgEUAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZA9UINfgD0AAZA5UIc/gDkAAZBVUIFvgFUAAZBWUIFvgFYAAZBVUIFvgFUAAZBWUIFvgFYAAZBYUINfgFgAAZBVUIFvgFUAAZBWUIFvgFYAAZBVUIFvgFUAAZBWUIFvgFYAAZBYUINfgFgAAZBVUIFvgFUAAZBWUIFvgFYAAZBVUIFvgFUAAZBWUIFvgFYAAZBdUINfgF0AAZBYUINfgFgAAZBVUINfgFUAAZBRUINfgFEAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZA9UINfgD0AAZA5UIc/gDkAAZBJUIFvgEkAAZBKUIFvgEoAAZBJUIFvgEkAAZBKUIFvgEoAAZBMUINfgEwAAZBJUIFvgEkAAZBKUIFvgEoAAZBJUIFvgEkAAZBKUIFvgEoAAZBMUINfgEwAAZBJUIFvgEkAAZBKUIFvgEoAAZBJUIFvgEkAAZBKUIFvgEoAAZBRUINfgFEAAZBMUINfgEwAAZBJUINfgEkAAZBFUINfgEUAAZBRUIFvgFEAAZBTUIFvgFMAAZBRUIFvgFEAAZBTUIFvgFMAAZBMUINfgEwAAZBRUIFvgFEAAZBTUIFvgFMAAZBRUIFvgFEAAZBTUIFvgFMAAZBMUINfgEwAAZBRUIFvgFEAAZBTUIFvgFMAAZBRUIFvgFEAAZBTUIFvgFMAAZBRUI5/gFEAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZA9UI5/gD0AAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUINfgEAAAZA9UIsfgD0AAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBAUIsfgEAAAZA9UIsfgD0AAZA5UJY/gDkAAZA5UINfgDkAAZBAUIc/gEAAAZA5UINfgDkAAZA9UIc/gD0AAZA+UINfgD4AAZA9UIc/gD0AAZA7UINfgDsAAZA9UIc/gD0AAZA5UINfgDkAAZBAUINfgEAAAZA5UINfgDkAAZA5UINfgDkAAZA9UINfgD0AAZA5UINfgDkAAZA5UJY/gDkAAZA5UINfgDkAAZBAUINfgEAAAZA5UINfgDkAAZA5UINfgDkAAZA9UINfgD0AAZA5UINfgDkAAZA+UINfgD4AAZA9UIc/gD0AAZA7UINfgDsAAZA9UIc/gD0AAZA5UINfgDkAAZBAUINfgEAAAZA5UINfgDkAAZA5UINfgDkAAZA9UINfgD0AAZA5UINfgDkAAZA5UJY/gDkAAZA5UIFvgDkAAZA9UIFvgD0AAZA5UIFvgDkAAZA9UIFvgD0AAZA5UIFvgDkAAZA9UIFvgD0AAZA5UIFvgDkAAZA7UIFvgDsAAZA5UIFvgDkAAZA7UIFvgDsAAZA5UIFvgDkAAZA7UIFvgDsAAZA9UINfgD0AAZA5UJJfgDkAAZA5UINfgDkAAZBAUINfgEAAAZA5UINfgDkAAZA5UINfgDkAAZA9UINfgD0AAZA5UINfgDkAAZA5UJY/gDkAAZBFUIFvgEUAAZBJUIFvgEkAAZBFUIFvgEUAAZBJUIFvgEkAAZBFUIFvgEUAAZBJUIFvgEkAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBFUIFvgEUAAZBHUIFvgEcAAZBJUINfgEkAAZBFUJJfgEUAAZBMUINfgEwAAZBFUIc/gEUAAZBJUIsfgEkAAZBFUJY/gEUAAP8vAE1UcmsAAAfaAP8DCkxpbmtlIEhhbmQAwQAAkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQABkR5QAJEqUIsfgR4AAIEqAAGRHFAAkShQix+BHAAAgSgAAZEhUACRLVCWP4EhAACBLQAA/y8A"}];
+
+/* ===== 01-midi.js ===== */
+// ---------------------------------------------------------------------------
+// MIDI reading: Standard MIDI File (format 0 and 1) -> song with notes per hand.
+// ---------------------------------------------------------------------------
+
+const VERSION = '1.0.0';
+
+/** Lowest and highest key of an 88-key piano (A0 and C8) as MIDI numbers. */
+const KEY_LOW = 21, KEY_HIGH = 108;
+/** Middle C. Single-track files are split here: from C4 up = right hand. */
+const MIDDLE_C = 60;
+
+/**
+ * Parses the bytes of a .mid file.
+ * Returns { tpq, tempos: [{tick, usPerQuarter}], timeSig: {num, den}, tracks: [{name, notes: [{tick, end, midi}]}] }.
+ * Throws an Error with a German message if the file is no usable MIDI file.
+ */
+function parseMidi(bytes) {
+  const d = bytes instanceof Uint8Array ? bytes : new Uint8Array(bytes);
+  let p = 0;
+  const need = n => { if (p + n > d.length) throw new Error('Die Datei ist unvollständig.'); };
+  const u32 = () => { need(4); const v = (d[p] << 24 | d[p + 1] << 16 | d[p + 2] << 8 | d[p + 3]) >>> 0; p += 4; return v; };
+  const u16 = () => { need(2); const v = d[p] << 8 | d[p + 1]; p += 2; return v; };
+  const tag = () => { need(4); const s = String.fromCharCode(d[p], d[p + 1], d[p + 2], d[p + 3]); p += 4; return s; };
+  const vlq = () => { let v = 0, b; do { need(1); b = d[p++]; v = v * 128 + (b & 0x7f); } while (b & 0x80); return v; };
+
+  if (d.length < 14 || tag() !== 'MThd') throw new Error('Das ist keine MIDI-Datei.');
+  const hdrLen = u32();
+  const format = u16(), ntracks = u16(), division = u16();
+  p = 8 + hdrLen;
+  if (format > 1) throw new Error('Dieses MIDI-Format (Typ 2) wird nicht unterstützt.');
+  if (division & 0x8000) throw new Error('MIDI-Dateien mit SMPTE-Zeitangabe werden nicht unterstützt.');
+
+  const tempos = [], tracks = [];
+  let timeSig = null;
+  for (let t = 0; t < ntracks && p < d.length; t++) {
+    const id = tag(), len = u32(), endPos = p + len;
+    if (id !== 'MTrk') { p = endPos; continue; }       // skip unknown chunks
+    const track = { name: '', notes: [] };
+    const open = new Map();                             // "channel:key" -> list of open notes (oldest first)
+    let tick = 0, status = 0;
+    while (p < endPos) {
+      tick += vlq();
+      need(1);
+      let b = d[p];
+      if (b & 0x80) { status = b; p++; }                // new status byte; otherwise running status
+      else if (!status) throw new Error('Die MIDI-Datei ist beschädigt.');
+      const type = status & 0xf0, ch = status & 0x0f;
+      if (status === 0xff) {                            // meta event
+        need(1); const mt = d[p++]; const ml = vlq(); need(ml);
+        const m = d.subarray(p, p + ml); p += ml;
+        if (mt === 0x51 && ml === 3) tempos.push({ tick, usPerQuarter: m[0] << 16 | m[1] << 8 | m[2] });
+        else if (mt === 0x58 && ml >= 2 && !timeSig) timeSig = { num: m[0], den: 2 ** m[1] };
+        else if (mt === 0x03 && !track.name) track.name = new TextDecoder('latin1').decode(m);
+        else if (mt === 0x2f) break;
+        status = 0;
+      } else if (status === 0xf0 || status === 0xf7) {  // sysex
+        const sl = vlq(); p += sl; status = 0;
+      } else if (type === 0xc0 || type === 0xd0) {
+        p += 1;
+      } else {
+        need(2); const k = d[p], v = d[p + 1]; p += 2;
+        const key = ch + ':' + k;
+        if (type === 0x90 && v > 0) {
+          const n = { tick, end: tick, midi: k };
+          track.notes.push(n);
+          if (!open.has(key)) open.set(key, []);
+          open.get(key).push(n);
+        } else if (type === 0x80 || type === 0x90) {      // note off (or note on with velocity 0)
+          const list = open.get(key);
+          if (list && list.length) list.shift().end = tick;
+        }
+      }
+    }
+    for (const list of open.values()) for (const n of list) n.end = Math.max(n.tick, tick);  // never closed
+    p = endPos;
+    if (track.notes.length) tracks.push(track);
+  }
+  if (!tracks.length) throw new Error('In der MIDI-Datei sind keine Noten.');
+  tempos.sort((a, b) => a.tick - b.tick);
+  return { tpq: division, tempos, timeSig: timeSig || { num: 4, den: 4 }, tracks };
+}
+
+/**
+ * Turns a parsed MIDI file into a song:
+ *   track 1 with notes = right hand, every further track = left hand;
+ *   a file with only one track is split at middle C (C4 and up = right hand).
+ * Each note gets sec/endSec (seconds at 100 % speed) and hand 'R' or 'L'.
+ */
+function songFromMidi(midi, name) {
+  const notes = [];
+  midi.tracks.forEach((tr, i) => {
+    for (const n of tr.notes) {
+      if (n.midi < KEY_LOW || n.midi > KEY_HIGH) continue;   // not on an 88-key piano
+      const hand = midi.tracks.length === 1 ? (n.midi >= MIDDLE_C ? 'R' : 'L') : (i === 0 ? 'R' : 'L');
+      notes.push({ tick: n.tick, end: Math.max(n.end, n.tick + 1), midi: n.midi, hand });
+    }
+  });
+  if (!notes.length) throw new Error('Keine Noten im Tastenbereich des Klaviers.');
+  notes.sort((a, b) => a.tick - b.tick || a.midi - b.midi);
+  const toSec = tickToSeconds(midi.tpq, midi.tempos);
+  for (const n of notes) { n.sec = toSec(n.tick); n.endSec = toSec(n.end); }
+  const ticksPerBar = midi.tpq * 4 * midi.timeSig.num / midi.timeSig.den;
+  return { name, notes, tpq: midi.tpq, ticksPerBar, timeSig: midi.timeSig };
+}
+
+/** Returns a function tick -> seconds that follows the tempo map (default 120 BPM). */
+function tickToSeconds(tpq, tempos) {
+  const segs = [{ tick: 0, us: 500000, sec: 0 }];
+  for (const t of tempos) {
+    const last = segs[segs.length - 1];
+    const sec = last.sec + (t.tick - last.tick) * last.us / tpq / 1e6;
+    if (t.tick === last.tick) last.us = t.usPerQuarter;
+    else segs.push({ tick: t.tick, us: t.usPerQuarter, sec });
+  }
+  return tick => {
+    let s = segs[0];
+    for (const x of segs) { if (x.tick <= tick) s = x; else break; }
+    return s.sec + (tick - s.tick) * s.us / tpq / 1e6;
+  };
+}
+
+/* ===== 02-steps.js ===== */
+// ---------------------------------------------------------------------------
+// Steps: the song cut into the moments where at least one new key is struck.
+// "Weiter"/"Zurück" move from step to step; auto play walks through them in time.
+// ---------------------------------------------------------------------------
+
+/**
+ * Builds the steps of a song. Notes starting within a 1/32 note of each other
+ * (humanized MIDI files) count as struck together.
+ * Each step: { tick, sec, bar, notes: [new notes], held: [notes still sounding from earlier steps] }.
+ */
+function buildSteps(song) {
+  const tol = song.tpq / 8;
+  const steps = [];
+  for (const n of song.notes) {
+    const last = steps[steps.length - 1];
+    if (last && n.tick - last.tick <= tol) last.notes.push(n);
+    else steps.push({ tick: n.tick, sec: n.sec, notes: [n], held: [] });
+  }
+  for (const s of steps) s.bar = Math.floor(s.tick / song.ticksPerBar + 1e-9) + 1;
+  // A note is "held" in every later step that starts before the note ends.
+  for (let i = 0; i < steps.length; i++) {
+    for (const n of steps[i].notes) {
+      for (let j = i + 1; j < steps.length && steps[j].tick < n.end; j++) steps[j].held.push(n);
+    }
+  }
+  return steps;
+}
+
+/** German note name, e.g. 61 -> "Cis4" (octave numbers as in the usual C4 = middle C). */
+const NOTE_NAMES = ['C', 'Cis', 'D', 'Dis', 'E', 'F', 'Fis', 'G', 'Gis', 'A', 'Ais', 'H'];
+function noteName(midi, withOctave = true) {
+  return NOTE_NAMES[midi % 12] + (withOctave ? Math.floor(midi / 12) - 1 : '');
+}
+/** True for the black keys. */
+function isBlack(midi) { return [1, 3, 6, 8, 10].includes(midi % 12); }
+
+/* ===== 03-audio.js ===== */
+// ---------------------------------------------------------------------------
+// Sound: a simple synthesized piano-like tone (a few harmonics, fading out).
+// No sound files; everything is made with the Web Audio API.
+// ---------------------------------------------------------------------------
+
+const audio = {
+  ctx: null,
+  master: null,
+  wave: null,
+  voices: new Set(),     // currently sounding tones, so "Zurück" and "Stopp" can silence them
+
+  /** Creates the audio context. Must run inside a tap (browsers block sound before one). */
+  unlock() {
+    if (!this.ctx) {
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) return;
+      this.ctx = new AC();
+      this.master = this.ctx.createGain();
+      this.master.gain.value = 0.25;
+      this.master.connect(this.ctx.destination);
+      // Harmonic mix of the tone: fundamental plus 3 overtones.
+      this.wave = this.ctx.createPeriodicWave(new Float32Array([0, 0, 0, 0, 0]), new Float32Array([0, 1, 0.45, 0.2, 0.1]));
+    }
+    if (this.ctx.state === 'suspended') this.ctx.resume();
+  },
+
+  /** Plays one key for `seconds` (the tone fades on its own, then is released). */
+  play(midi, seconds, loud = 1) {
+    if (!this.ctx) return;
+    const c = this.ctx, t = c.currentTime;
+    const f = 440 * 2 ** ((midi - 69) / 12);
+    const osc = c.createOscillator(), g = c.createGain();
+    osc.setPeriodicWave(this.wave);
+    osc.frequency.value = f;
+    const len = Math.max(0.12, seconds);
+    // Fast attack, exponential fade (higher notes fade faster), short release at the end.
+    g.gain.setValueAtTime(0.0001, t);
+    g.gain.exponentialRampToValueAtTime(0.6 * loud, t + 0.006);
+    g.gain.setTargetAtTime(0.0001, t + 0.006, 1 / (1.2 + f / 900));
+    g.gain.setTargetAtTime(0.0001, t + len, 0.05);
+    osc.connect(g).connect(this.master);
+    osc.start(t);
+    osc.stop(t + len + 0.4);
+    const v = { osc, g };
+    this.voices.add(v);
+    osc.onended = () => this.voices.delete(v);
+  },
+
+  /** Silences every sounding tone quickly. */
+  stopAll() {
+    if (!this.ctx) return;
+    const t = this.ctx.currentTime;
+    for (const v of this.voices) {
+      v.g.gain.cancelScheduledValues(t);
+      v.g.gain.setTargetAtTime(0.0001, t, 0.03);
+      try { v.osc.stop(t + 0.2); } catch (e) { /* already stopped */ }
+    }
+    this.voices.clear();
+  },
+};
+
+/* ===== 04-keyboard.js ===== */
+// ---------------------------------------------------------------------------
+// Keyboard: all 88 keys (A0 to C8). Struck keys are filled in the hand's color
+// (right = blue, left = green), held keys get a lighter shade of it.
+// Zoom 1x/2x/3x widens the keyboard; it then scrolls sideways (by finger) and
+// follows the played keys by itself.
+// ---------------------------------------------------------------------------
+
+const ZOOMS = [1, 2, 3];
+const WHITE_COUNT = 52;     // white keys on an 88-key piano
+/** White key length : width, as on the 3x view (a real piano is about 6.4). Keeps keys looking like keys at every zoom. */
+const KEY_RATIO = 5;
+
+const keyboard = {
+  scroller: null,           // #kbd-scroll: the visible window
+  inner: null,              // #kbd: the full keyboard, width = zoom * 100 %
+  keys: new Map(),          // midi -> key element
+  zoomIndex: 0,
+
+  /** Creates the 88 key elements inside #kbd. */
+  build() {
+    this.scroller = document.getElementById('kbd-scroll');
+    this.inner = document.getElementById('kbd');
+    const w = 100 / WHITE_COUNT;
+    let white = 0;
+    for (let m = KEY_LOW; m <= KEY_HIGH; m++) {
+      const k = document.createElement('div');
+      k.dataset.midi = m;
+      const label = document.createElement('span');
+      label.className = 'lbl';
+      k.appendChild(label);
+      if (isBlack(m)) {
+        k.className = 'key black';
+        k.style.left = (white * w - w * 0.3) + '%';    // centered on the gap between two white keys
+        k.style.width = (w * 0.6) + '%';
+      } else {
+        k.className = 'key white';
+        k.style.left = (white * w) + '%';
+        k.style.width = w + '%';
+        // Every C carries its octave name in grey, as orientation on the long keyboard.
+        if (m % 12 === 0) { const c = document.createElement('span'); c.className = 'cmark'; c.textContent = noteName(m); k.appendChild(c); }
+        white++;
+      }
+      this.inner.appendChild(k);
+      this.keys.set(m, k);
+    }
+    this.applyZoom();
+    window.addEventListener('resize', () => this.fitHeight());
+  },
+
+  /** Shows one step: its new notes struck, its held notes lighter. `step` may be null (clears). */
+  show(step) {
+    for (const k of this.keys.values()) {
+      if (k.className.includes(' on') || k.className.includes(' held')) {
+        k.classList.remove('on', 'held', 'R', 'L');
+        k.firstChild.textContent = '';
+      }
+    }
+    if (!step) return;
+    const mark = (n, cls) => {
+      const k = this.keys.get(n.midi);
+      if (!k || k.classList.contains('on')) return;     // a struck key wins over a held one
+      k.classList.remove('held', 'R', 'L');
+      k.classList.add(cls, n.hand);
+      k.firstChild.textContent = noteName(n.midi, false);
+    };
+    step.notes.forEach(n => mark(n, 'on'));
+    step.held.forEach(n => mark(n, 'held'));
+    this.follow(step);
+  },
+
+  /**
+   * When zoomed in, scrolls so the keys of the step are in view (centered if they were not).
+   * If struck and held keys do not fit together, the struck keys win; if even those do not
+   * fit, the right hand's struck keys.
+   */
+  follow(step) {
+    if (!step || this.zoom() === 1) return;
+    const vw = this.scroller.clientWidth;
+    const span = notes => {
+      const ks = notes.map(n => this.keys.get(n.midi)).filter(Boolean);
+      if (!ks.length) return null;
+      const l = Math.min(...ks.map(k => k.offsetLeft)), r = Math.max(...ks.map(k => k.offsetLeft + k.offsetWidth));
+      return { l, r, fits: r - l <= vw };
+    };
+    const tries = [step.notes.concat(step.held), step.notes, step.notes.filter(n => n.hand === 'R'), step.notes];
+    let pick = null;
+    for (const t of tries) { pick = span(t); if (pick && pick.fits) break; }
+    if (!pick) return;
+    const view = this.scroller.scrollLeft;
+    if (pick.l >= view && pick.r <= view + vw) return;
+    this.scroller.scrollTo({ left: (pick.l + pick.r) / 2 - vw / 2, behavior: 'smooth' });
+  },
+
+  zoom() { return ZOOMS[this.zoomIndex]; },
+
+  /**
+   * Sets the keyboard height from the width of one white key (KEY_RATIO), so keys keep
+   * piano proportions; never taller than the space below the controls.
+   */
+  fitHeight() {
+    const whiteW = this.scroller.clientWidth * this.zoom() / WHITE_COUNT;
+    const room = this.scroller.clientHeight - (this.zoom() > 1 ? 8 : 0);   // leave room for the scrollbar
+    this.inner.style.height = Math.round(Math.min(room, whiteW * KEY_RATIO)) + 'px';
+  },
+
+  /** Changes the zoom by +1/-1 step, keeping the middle of the view in place. */
+  changeZoom(delta) {
+    const next = Math.max(0, Math.min(ZOOMS.length - 1, this.zoomIndex + delta));
+    if (next === this.zoomIndex) return;
+    const s = this.scroller;
+    const center = (s.scrollLeft + s.clientWidth / 2) / s.scrollWidth;
+    this.zoomIndex = next;
+    this.applyZoom();
+    s.scrollLeft = center * s.scrollWidth - s.clientWidth / 2;
+  },
+
+  applyZoom() {
+    this.inner.style.width = (this.zoom() * 100) + '%';
+    this.fitHeight();
+    document.getElementById('zoom-val').textContent = this.zoom() + '×';
+    document.getElementById('zoom-out').disabled = this.zoomIndex === 0;
+    document.getElementById('zoom-in').disabled = this.zoomIndex === ZOOMS.length - 1;
+  },
+};
+
+/* ===== 05-library.js ===== */
+// ---------------------------------------------------------------------------
+// Song library: built-in songs (songs/*.mid, embedded by build.py as BUILTIN_SONGS)
+// plus imported MIDI files, which are kept in localStorage as base64.
+// ---------------------------------------------------------------------------
+
+const STORE_KEY = 'klavierherz.songs';
+
+const library = {
+  /** [{ name, data: base64, builtin }] in display order: built-in first, then imports in load order. */
+  list: [],
+
+  load() {
+    let saved = [];
+    try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch (e) { saved = []; }
+    this.list = BUILTIN_SONGS.map(s => ({ ...s, builtin: true }))
+      .concat(saved.filter(s => s && s.name && s.data).map(s => ({ name: s.name, data: s.data, builtin: false })));
+  },
+
+  save() {
+    const own = this.list.filter(s => !s.builtin).map(s => ({ name: s.name, data: s.data }));
+    localStorage.setItem(STORE_KEY, JSON.stringify(own));
+  },
+
+  /** Parses a song entry into { song, steps }. Throws on broken data. */
+  open(entry) {
+    const song = songFromMidi(parseMidi(fromBase64(entry.data)), entry.name);
+    return { song, steps: buildSteps(song) };
+  },
+
+  /**
+   * Imports a file's bytes. The name comes from the file name without ".mid"/".midi";
+   * a name already in the list gets " (2)", " (3)" ... appended.
+   * Checks the file first and throws a German error message if it cannot be used.
+   * Returns the index of the new entry.
+   */
+  add(fileName, bytes) {
+    songFromMidi(parseMidi(bytes), fileName);           // validates; throws on a bad file
+    let base = fileName.replace(/\.(mid|midi|kar)$/i, '').trim() || 'Stück';
+    let name = base, i = 2;
+    while (this.list.some(s => s.name === name)) name = base + ' (' + (i++) + ')';
+    this.list.push({ name, data: toBase64(bytes), builtin: false });
+    this.save();
+    return this.list.length - 1;
+  },
+};
+
+function toBase64(bytes) {
+  let s = '';
+  const d = new Uint8Array(bytes);
+  for (let i = 0; i < d.length; i += 0x8000) s += String.fromCharCode.apply(null, d.subarray(i, i + 0x8000));
+  return btoa(s);
+}
+
+function fromBase64(b64) {
+  const s = atob(b64), d = new Uint8Array(s.length);
+  for (let i = 0; i < s.length; i++) d[i] = s.charCodeAt(i);
+  return d;
+}
+
+/* ===== 06-app.js ===== */
+// ---------------------------------------------------------------------------
+// The app screen: song choice + import, step position, Weiter/Zurück,
+// auto play with speed control, sound on/off, keyboard zoom.
+// ---------------------------------------------------------------------------
+
+const $ = id => document.getElementById(id);
+
+const app = {
+  steps: [],
+  cur: 0,              // index of the shown step
+  playing: false,
+  timer: 0,
+  nextAt: 0,           // performance.now() time the next auto-play step is due
+  sound: true,
+
+  init() {
+    keyboard.build();
+    library.load();
+    this.fillSongs(0);
+    this.openSong(0);
+
+    $('song').addEventListener('change', e => this.openSong(+e.target.value));
+    $('load').addEventListener('click', () => $('file').click());
+    $('file').addEventListener('change', e => this.importFile(e.target.files[0]));
+    $('prev').addEventListener('click', () => { audio.unlock(); this.stop(); this.go(this.cur - 1, true); });
+    $('next').addEventListener('click', () => { audio.unlock(); this.stop(); this.go(this.cur + 1, false); });
+    $('play').addEventListener('click', () => { audio.unlock(); this.playing ? this.stop() : this.play(); });
+    $('speed').addEventListener('input', () => this.showSpeed());
+    $('sound').addEventListener('click', () => {
+      this.sound = !this.sound;
+      if (!this.sound) audio.stopAll();
+      $('sound').textContent = this.sound ? '🔊 Ton an' : '🔇 Ton aus';
+      $('sound').classList.toggle('off', !this.sound);
+    });
+    $('zoom-in').addEventListener('click', () => { keyboard.changeZoom(1); keyboard.follow(this.steps[this.cur]); });
+    $('zoom-out').addEventListener('click', () => keyboard.changeZoom(-1));
+    this.showSpeed();
+  },
+
+  /** Rebuilds the song dropdown and selects entry `sel`. */
+  fillSongs(sel) {
+    const s = $('song');
+    s.innerHTML = '';
+    library.list.forEach((e, i) => {
+      const o = document.createElement('option');
+      o.value = i;
+      o.textContent = e.name;
+      s.appendChild(o);
+    });
+    s.value = sel;
+  },
+
+  openSong(i) {
+    this.stop();
+    try {
+      this.steps = library.open(library.list[i]).steps;
+    } catch (e) {
+      this.steps = [];
+      this.toast('Stück kann nicht geöffnet werden: ' + e.message);
+    }
+    this.cur = 0;
+    this.render();
+  },
+
+  /** Reads a picked file, adds it to the library and opens it. */
+  importFile(file) {
+    $('file').value = '';                                // allows picking the same file again
+    if (!file) return;
+    const r = new FileReader();
+    r.onload = () => {
+      try {
+        const i = library.add(file.name, new Uint8Array(r.result));
+        this.fillSongs(i);
+        this.openSong(i);
+        this.toast('„' + library.list[i].name + '“ geladen.');
+      } catch (e) {
+        this.toast('Laden fehlgeschlagen: ' + e.message);
+      }
+    };
+    r.onerror = () => this.toast('Die Datei konnte nicht gelesen werden.');
+    r.readAsArrayBuffer(file);
+  },
+
+  /** Moves to step `i` (clamped). `back` = moving backwards: earlier tones are silenced first. */
+  go(i, back) {
+    if (!this.steps.length) return;
+    i = Math.max(0, Math.min(this.steps.length - 1, i));
+    if (i === this.cur && this.rendered) return;
+    if (back) audio.stopAll();
+    this.cur = i;
+    this.render();
+    this.sing(this.steps[i], 3);
+  },
+
+  /** Plays the new notes of a step at the current speed; `maxSec` caps the length (manual stepping). */
+  sing(step, maxSec = Infinity) {
+    if (!this.sound) return;
+    for (const n of step.notes) {
+      audio.play(n.midi, Math.min(maxSec, (n.endSec - n.sec) / this.speed()), n.hand === 'R' ? 1 : 0.7);
+    }
+  },
+
+  speed() { return +$('speed').value / 100; },
+  showSpeed() { $('speed-val').textContent = $('speed').value + ' %'; },
+
+  play() {
+    if (!this.steps.length) return;
+    if (this.cur >= this.steps.length - 1) this.cur = 0;  // at the end: start again from the beginning
+    this.playing = true;
+    $('play').textContent = '⏸ Stopp';
+    $('play').classList.add('active');
+    this.nextAt = performance.now();
+    this.tick();
+  },
+
+  /** Auto play: shows and sounds the current step, then waits for the next one. */
+  tick() {
+    const s = this.steps[this.cur];
+    this.render();
+    this.sing(s);
+    const next = this.steps[this.cur + 1];
+    if (!next) { this.timer = setTimeout(() => this.stop(), 300); return; }
+    this.nextAt += (next.sec - s.sec) / this.speed() * 1000;
+    this.timer = setTimeout(() => { this.cur++; this.tick(); }, Math.max(0, this.nextAt - performance.now()));
+  },
+
+  stop() {
+    clearTimeout(this.timer);
+    if (!this.playing) return;
+    this.playing = false;
+    audio.stopAll();
+    $('play').textContent = '▶ Start';
+    $('play').classList.remove('active');
+  },
+
+  /** Updates position text, note names and keyboard for the current step. */
+  render() {
+    this.rendered = true;
+    const s = this.steps[this.cur];
+    keyboard.show(s || null);
+    if (!s) { $('pos').textContent = 'Kein Stück'; $('names').innerHTML = ''; return; }
+    $('pos').textContent = 'Takt ' + s.bar + ' · Schritt ' + (this.cur + 1) + ' von ' + this.steps.length;
+    const names = hand => s.notes.filter(n => n.hand === hand).map(n => noteName(n.midi)).join(' ');
+    const r = names('R'), l = names('L');
+    $('names').innerHTML = (r ? '<b class="R">Rechts: ' + r + '</b>' : '') + (l ? '<b class="L">Links: ' + l + '</b>' : '');
+    $('prev').disabled = this.cur === 0;
+    $('next').disabled = this.cur === this.steps.length - 1;
+  },
+
+  toast(text) {
+    const t = $('msg');
+    t.textContent = text;
+    t.hidden = false;
+    clearTimeout(this.toastTimer);
+    this.toastTimer = setTimeout(() => { t.hidden = true; }, 3500);
+  },
+};
+
+/* ===== 99-main.js ===== */
+// ---------------------------------------------------------------------------
+// Start-up, plus a small hook for the automated tests (window.__kh).
+// ---------------------------------------------------------------------------
+
+app.init();
+
+window.__kh = {
+  app, keyboard, library, parseMidi, songFromMidi, buildSteps, noteName, VERSION,
+  /** Classes of the key `midi`, e.g. "key white on R". */
+  keyClass: midi => keyboard.keys.get(midi).className,
+};
+})();
+</script>
+</body></html>

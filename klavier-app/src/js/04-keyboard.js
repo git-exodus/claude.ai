@@ -1,0 +1,124 @@
+// ---------------------------------------------------------------------------
+// Keyboard: all 88 keys (A0 to C8). Struck keys are filled in the hand's color
+// (right = blue, left = green), held keys get a lighter shade of it.
+// Zoom 1x/2x/3x widens the keyboard; it then scrolls sideways (by finger) and
+// follows the played keys by itself.
+// ---------------------------------------------------------------------------
+
+const ZOOMS = [1, 2, 3];
+const WHITE_COUNT = 52;     // white keys on an 88-key piano
+/** White key length : width, as on the 3x view (a real piano is about 6.4). Keeps keys looking like keys at every zoom. */
+const KEY_RATIO = 5;
+
+const keyboard = {
+  scroller: null,           // #kbd-scroll: the visible window
+  inner: null,              // #kbd: the full keyboard, width = zoom * 100 %
+  keys: new Map(),          // midi -> key element
+  zoomIndex: 0,
+
+  /** Creates the 88 key elements inside #kbd. */
+  build() {
+    this.scroller = document.getElementById('kbd-scroll');
+    this.inner = document.getElementById('kbd');
+    const w = 100 / WHITE_COUNT;
+    let white = 0;
+    for (let m = KEY_LOW; m <= KEY_HIGH; m++) {
+      const k = document.createElement('div');
+      k.dataset.midi = m;
+      const label = document.createElement('span');
+      label.className = 'lbl';
+      k.appendChild(label);
+      if (isBlack(m)) {
+        k.className = 'key black';
+        k.style.left = (white * w - w * 0.3) + '%';    // centered on the gap between two white keys
+        k.style.width = (w * 0.6) + '%';
+      } else {
+        k.className = 'key white';
+        k.style.left = (white * w) + '%';
+        k.style.width = w + '%';
+        // Every C carries its octave name in grey, as orientation on the long keyboard.
+        if (m % 12 === 0) { const c = document.createElement('span'); c.className = 'cmark'; c.textContent = noteName(m); k.appendChild(c); }
+        white++;
+      }
+      this.inner.appendChild(k);
+      this.keys.set(m, k);
+    }
+    this.applyZoom();
+    window.addEventListener('resize', () => this.fitHeight());
+  },
+
+  /** Shows one step: its new notes struck, its held notes lighter. `step` may be null (clears). */
+  show(step) {
+    for (const k of this.keys.values()) {
+      if (k.className.includes(' on') || k.className.includes(' held')) {
+        k.classList.remove('on', 'held', 'R', 'L');
+        k.firstChild.textContent = '';
+      }
+    }
+    if (!step) return;
+    const mark = (n, cls) => {
+      const k = this.keys.get(n.midi);
+      if (!k || k.classList.contains('on')) return;     // a struck key wins over a held one
+      k.classList.remove('held', 'R', 'L');
+      k.classList.add(cls, n.hand);
+      k.firstChild.textContent = noteName(n.midi, false);
+    };
+    step.notes.forEach(n => mark(n, 'on'));
+    step.held.forEach(n => mark(n, 'held'));
+    this.follow(step);
+  },
+
+  /**
+   * When zoomed in, scrolls so the keys of the step are in view (centered if they were not).
+   * If struck and held keys do not fit together, the struck keys win; if even those do not
+   * fit, the right hand's struck keys.
+   */
+  follow(step) {
+    if (!step || this.zoom() === 1) return;
+    const vw = this.scroller.clientWidth;
+    const span = notes => {
+      const ks = notes.map(n => this.keys.get(n.midi)).filter(Boolean);
+      if (!ks.length) return null;
+      const l = Math.min(...ks.map(k => k.offsetLeft)), r = Math.max(...ks.map(k => k.offsetLeft + k.offsetWidth));
+      return { l, r, fits: r - l <= vw };
+    };
+    const tries = [step.notes.concat(step.held), step.notes, step.notes.filter(n => n.hand === 'R'), step.notes];
+    let pick = null;
+    for (const t of tries) { pick = span(t); if (pick && pick.fits) break; }
+    if (!pick) return;
+    const view = this.scroller.scrollLeft;
+    if (pick.l >= view && pick.r <= view + vw) return;
+    this.scroller.scrollTo({ left: (pick.l + pick.r) / 2 - vw / 2, behavior: 'smooth' });
+  },
+
+  zoom() { return ZOOMS[this.zoomIndex]; },
+
+  /**
+   * Sets the keyboard height from the width of one white key (KEY_RATIO), so keys keep
+   * piano proportions; never taller than the space below the controls.
+   */
+  fitHeight() {
+    const whiteW = this.scroller.clientWidth * this.zoom() / WHITE_COUNT;
+    const room = this.scroller.clientHeight - (this.zoom() > 1 ? 8 : 0);   // leave room for the scrollbar
+    this.inner.style.height = Math.round(Math.min(room, whiteW * KEY_RATIO)) + 'px';
+  },
+
+  /** Changes the zoom by +1/-1 step, keeping the middle of the view in place. */
+  changeZoom(delta) {
+    const next = Math.max(0, Math.min(ZOOMS.length - 1, this.zoomIndex + delta));
+    if (next === this.zoomIndex) return;
+    const s = this.scroller;
+    const center = (s.scrollLeft + s.clientWidth / 2) / s.scrollWidth;
+    this.zoomIndex = next;
+    this.applyZoom();
+    s.scrollLeft = center * s.scrollWidth - s.clientWidth / 2;
+  },
+
+  applyZoom() {
+    this.inner.style.width = (this.zoom() * 100) + '%';
+    this.fitHeight();
+    document.getElementById('zoom-val').textContent = this.zoom() + '×';
+    document.getElementById('zoom-out').disabled = this.zoomIndex === 0;
+    document.getElementById('zoom-in').disabled = this.zoomIndex === ZOOMS.length - 1;
+  },
+};

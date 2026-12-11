@@ -1,0 +1,30 @@
+<div id="app">
+  <header id="top">
+    <span id="logo">♥ Klavierherz</span>
+    <select id="song" aria-label="Stück"></select>
+    <button id="load">📂 Stück laden</button>
+    <input id="file" type="file" accept=".mid,.midi,.kar,audio/midi,audio/x-midi" hidden>
+    <span id="credit">v1.0.0</span>
+  </header>
+  <div id="info">
+    <span id="pos"></span>
+    <span id="names"></span>
+  </div>
+  <div id="controls">
+    <button id="prev">◀ Zurück</button>
+    <button id="play">▶ Start</button>
+    <button id="next">Weiter ▶</button>
+    <label id="speed-box">Tempo
+      <input id="speed" type="range" min="25" max="150" step="5" value="100">
+      <span id="speed-val"></span>
+    </label>
+    <button id="sound">🔊 Ton an</button>
+    <span id="zoom-box">
+      <button id="zoom-out" aria-label="Verkleinern">−</button>
+      <span id="zoom-val">1×</span>
+      <button id="zoom-in" aria-label="Vergrößern">+</button>
+    </span>
+  </div>
+  <div id="kbd-scroll"><div id="kbd"></div></div>
+  <div id="msg" hidden></div>
+</div>
