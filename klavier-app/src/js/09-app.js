@@ -1,6 +1,7 @@
 // ---------------------------------------------------------------------------
-// The app screen: song choice + import, step position, Weiter/Zurück,
-// auto play with speed control, sound on/off, keyboard zoom.
+// The app screen: song choice (grouped) + import, step position, Anfang/Weiter/Zurück,
+// auto play with speed control, loop between two steps, sound on/off, keyboard zoom
+// and "Mitlaufen" (follow the keys again after moving the keyboard by hand).
 // Import paths: the "Stück laden" button (file picker) and "Öffnen mit"/"Teilen"
 // from other apps (Android hands the file over via window.__importShared).
 // ---------------------------------------------------------------------------
@@ -14,6 +15,7 @@ const app = {
   timer: 0,
   nextAt: 0,           // performance.now() time the next auto-play step is due
   sound: true,
+  loopOn: false,       // repeat the steps in the "Schleife" fields (see loopRange)
 
   init() {
     keyboard.build();
@@ -25,32 +27,51 @@ const app = {
     $('song').addEventListener('change', e => this.openSong(+e.target.value));
     $('load').addEventListener('click', () => $('file').click());
     $('file').addEventListener('change', e => this.importFile(e.target.files[0]));
+    $('start').addEventListener('click', () => { audio.unlock(); this.stop(); this.go(0, true); });
     $('prev').addEventListener('click', () => { audio.unlock(); this.stop(); this.go(this.cur - 1, true); });
-    $('next').addEventListener('click', () => { audio.unlock(); this.stop(); this.go(this.cur + 1, false); });
+    $('next').addEventListener('click', () => { audio.unlock(); this.stop(); this.go(this.nextIndex(), false); });
     $('play').addEventListener('click', () => { audio.unlock(); this.playing ? this.stop() : this.play(); });
     $('speed').addEventListener('input', () => this.showSpeed());
     $('sound').addEventListener('click', () => {
       this.sound = !this.sound;
       if (!this.sound) audio.stopAll();
-      $('sound').textContent = this.sound ? '🔊 Ton an' : '🔇 Ton aus';
+      // Symbol only (the control row is full); the label is for screen readers.
+      $('sound').textContent = this.sound ? '🔊' : '🔇';
+      $('sound').setAttribute('aria-label', this.sound ? 'Ton an' : 'Ton aus');
       $('sound').classList.toggle('off', !this.sound);
     });
     $('zoom-in').addEventListener('click', () => { keyboard.changeZoom(1); keyboard.follow(this.steps[this.cur]); });
     $('zoom-out').addEventListener('click', () => keyboard.changeZoom(-1));
+    // Keyboard moved by hand: show "Mitlaufen"; tapping it follows the current keys again.
+    keyboard.onManualChange = on => { $('follow').hidden = !on; };
+    $('follow').addEventListener('click', () => { keyboard.setManual(false); keyboard.follow(this.steps[this.cur]); });
+    $('loop').addEventListener('click', () => this.toggleLoop());
+    for (const id of ['loop-from', 'loop-to']) $(id).addEventListener('change', () => this.loopFieldsChanged());
     // App sent to the background (home button, screen off): stop auto play and sound.
     document.addEventListener('visibilitychange', () => { if (document.hidden) this.stop(); });
     this.showSpeed();
   },
 
-  /** Rebuilds the song dropdown and selects entry `sel`. */
+  /**
+   * Rebuilds the song dropdown and selects entry `sel`. Entries are grouped by library group
+   * (list order already keeps each group together); the option value is the library index.
+   */
   fillSongs(sel) {
     const s = $('song');
     s.innerHTML = '';
+    const labels = { main: 'Stücke', extra: 'Extra: Kurze Melodien', import: 'Geladene Stücke' };
+    const groups = {};
     library.list.forEach((e, i) => {
+      const g = e.group || 'main';
+      if (!groups[g]) {
+        groups[g] = document.createElement('optgroup');
+        groups[g].label = labels[g] || g;
+        s.appendChild(groups[g]);
+      }
       const o = document.createElement('option');
       o.value = i;
       o.textContent = e.name;
-      s.appendChild(o);
+      groups[g].appendChild(o);
     });
     s.value = sel;
   },
@@ -64,6 +85,10 @@ const app = {
       this.toast('Stück kann nicht geöffnet werden: ' + e.message);
     }
     this.cur = 0;
+    // A new song starts without a loop (the old step numbers would not fit).
+    this.loopOn = false;
+    $('loop-from').value = $('loop-to').value = '';
+    this.showLoop();
     this.render();
   },
 
@@ -122,12 +147,81 @@ const app = {
     }
   },
 
+  /**
+   * The loop as 0-based [from, to] from the two fields (step numbers from 1, clamped to the
+   * song, swapped if reversed), or null when a field is empty or not a number.
+   */
+  loopRange() {
+    const n = this.steps.length;
+    let a = parseInt($('loop-from').value, 10), b = parseInt($('loop-to').value, 10);
+    if (!n || isNaN(a) || isNaN(b)) return null;
+    a = Math.max(1, Math.min(n, a)); b = Math.max(1, Math.min(n, b));
+    if (a > b) [a, b] = [b, a];
+    return [a - 1, b - 1];
+  },
+
+  /** Step after the current one: with the loop on, the end of the loop leads back to its start. */
+  nextIndex() {
+    const r = this.loopOn ? this.loopRange() : null;
+    if (r && this.cur >= r[1]) return r[0];
+    return this.cur + 1;
+  },
+
+  /**
+   * Loop on/off. Switching on with empty fields takes the current step and 10 steps further.
+   * If the current step is outside the loop, it jumps to the loop's first step.
+   */
+  toggleLoop() {
+    audio.unlock();
+    if (this.loopOn) { this.loopOn = false; this.showLoop(); this.render(); return; }
+    if (!this.steps.length) return;
+    if (!this.loopRange()) {
+      $('loop-from').value = this.cur + 1;
+      $('loop-to').value = Math.min(this.steps.length, this.cur + 11);
+    }
+    this.loopOn = true;
+    this.normalizeLoopFields();
+    this.showLoop();
+    const r = this.loopRange();
+    if (this.cur < r[0] || this.cur > r[1]) {
+      if (this.playing) { this.stop(); this.go(r[0], true); this.play(); } else this.go(r[0], true);
+    } else this.render();
+  },
+
+  /**
+   * A loop field was edited: numbers are cut to the song (not swapped: the player may be about
+   * to change the other field; loopRange orders them anyway). An emptied field switches it off.
+   */
+  loopFieldsChanged() {
+    if (!this.loopOn) return;
+    if (!this.loopRange()) { this.loopOn = false; this.showLoop(); this.render(); return; }
+    const n = this.steps.length;
+    for (const id of ['loop-from', 'loop-to']) $(id).value = Math.max(1, Math.min(n, parseInt($(id).value, 10)));
+    this.render();
+  },
+
+  /** Writes the clamped, ordered loop numbers back into the fields (when the loop is switched on). */
+  normalizeLoopFields() {
+    const r = this.loopRange();
+    if (!r) return;
+    $('loop-from').value = r[0] + 1;
+    $('loop-to').value = r[1] + 1;
+  },
+
+  /** Loop button look: glowing with a turning loop sign while on. */
+  showLoop() {
+    $('loop').classList.toggle('on', this.loopOn);
+    $('loop-box').classList.toggle('on', this.loopOn);
+  },
+
   speed() { return +$('speed').value / 100; },
   showSpeed() { $('speed-val').textContent = $('speed').value + ' %'; },
 
   play() {
     if (!this.steps.length) return;
-    if (this.cur >= this.steps.length - 1) this.cur = 0;  // at the end: start again from the beginning
+    const r = this.loopOn ? this.loopRange() : null;
+    if (r && (this.cur < r[0] || this.cur > r[1])) this.cur = r[0];  // loop on: play inside the loop
+    else if (!r && this.cur >= this.steps.length - 1) this.cur = 0;   // at the end: start again from the beginning
     this.playing = true;
     $('play').textContent = '⏸ Stopp';
     $('play').classList.add('active');
@@ -135,18 +229,25 @@ const app = {
     this.tick();
   },
 
-  /** Auto play: shows and sounds the current step, then waits for the next one. */
+  /**
+   * Auto play: shows and sounds the current step, then waits for the next one. With the loop on,
+   * the loop's last step is followed by its first; the wait is as long as the last step would
+   * last in the song (its distance to the following step, or its longest note at the song's end).
+   */
   tick() {
     const s = this.steps[this.cur];
     this.render();
     this.sing(s);
-    const next = this.steps[this.cur + 1];
+    const ni = this.nextIndex();
+    const wraps = ni <= this.cur;
     // At the end: switch back to "Start", but let the last notes ring out.
-    if (!next) { this.timer = setTimeout(() => this.stop(false), 300); return; }
+    if (!wraps && !this.steps[ni]) { this.timer = setTimeout(() => this.stop(false), 300); return; }
+    const after = this.steps[this.cur + 1];
+    const gap = after ? after.sec - s.sec : Math.max(0.3, ...s.notes.map(n => n.endSec - n.sec));
     // After a stall (e.g. the phone was busy) continue from now instead of rushing through missed steps.
     if (performance.now() - this.nextAt > 250) this.nextAt = performance.now();
-    this.nextAt += (next.sec - s.sec) / this.speed() * 1000;
-    this.timer = setTimeout(() => { this.cur++; this.tick(); }, Math.max(0, this.nextAt - performance.now()));
+    this.nextAt += gap / this.speed() * 1000;
+    this.timer = setTimeout(() => { this.cur = ni; this.tick(); }, Math.max(0, this.nextAt - performance.now()));
   },
 
   /** Ends auto play. `silence` false lets the sounding notes ring out (used at the end of the song). */
@@ -164,19 +265,19 @@ const app = {
     this.rendered = true;
     const s = this.steps[this.cur];
     keyboard.show(s || null, this.steps[this.cur + 1] || null);
-    $('play').disabled = !s;
+    $('play').disabled = $('loop').disabled = !s;
     if (!s) {                                            // song could not be opened
       $('pos').textContent = 'Kein Stück';
       $('names').innerHTML = '';
-      $('prev').disabled = $('next').disabled = true;
+      $('start').disabled = $('prev').disabled = $('next').disabled = true;
       return;
     }
     $('pos').textContent = 'Takt ' + s.bar + ' · Schritt ' + (this.cur + 1) + ' von ' + this.steps.length;
     const names = hand => s.notes.filter(n => n.hand === hand).map(n => noteName(n.midi)).join(' ');
     const r = names('R'), l = names('L');
     $('names').innerHTML = (r ? '<b class="R">Rechts: ' + r + '</b>' : '') + (l ? '<b class="L">Links: ' + l + '</b>' : '');
-    $('prev').disabled = this.cur === 0;
-    $('next').disabled = this.cur === this.steps.length - 1;
+    $('start').disabled = $('prev').disabled = this.cur === 0;
+    $('next').disabled = this.nextIndex() >= this.steps.length;   // at the end, unless the loop leads back
   },
 
   toast(text) {

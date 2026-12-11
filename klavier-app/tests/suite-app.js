@@ -143,6 +143,21 @@ function hangingMidi() {
     return k.offsetLeft >= s.scrollLeft && k.offsetLeft + k.offsetWidth <= s.scrollLeft + s.clientWidth;
   });
   ok(vis, 'zoomed in: keyboard follows to the struck key A6');
+  // Moved by hand (wheel / swipe): no more following, "Mitlaufen" appears; tapping it follows again.
+  ok(await page.isHidden('#follow'), '"Mitlaufen" hidden while the keyboard follows');
+  await page.mouse.move(400, 250); await page.mouse.wheel(-3000, 0); await page.waitForTimeout(400);
+  const handLeft = await kh(() => document.getElementById('kbd-scroll').scrollLeft);
+  ok(await page.isVisible('#follow') && await kh(() => __kh.keyboard.manual), 'moving the keyboard by hand shows "Mitlaufen"');
+  await kh(() => __kh.app.go(__kh.app.steps.findIndex(s => s.bar === 99) + 1));
+  await page.waitForTimeout(900);
+  ok(await kh(() => document.getElementById('kbd-scroll').scrollLeft) === handLeft, 'moved by hand: the keyboard stays where it was put', handLeft);
+  await page.click('#follow');
+  await page.waitForTimeout(900);
+  ok(await page.isHidden('#follow') && await kh(() => document.getElementById('kbd-scroll').scrollLeft) > handLeft, '"Mitlaufen" follows the keys again and hides');
+  await page.mouse.wheel(-3000, 0); await page.waitForTimeout(300);
+  await page.click('#zoom-out');
+  ok(await page.isHidden('#follow') && await kh(() => !__kh.keyboard.manual), 'changing the zoom follows again');
+  await page.click('#zoom-in');
   await page.click('#zoom-out'); await page.click('#zoom-out');
   ok(await page.textContent('#zoom-val') === '1×' && await page.isDisabled('#zoom-out'), 'zoom back to 1x');
 
@@ -166,7 +181,7 @@ function hangingMidi() {
   await page.click('#next');
   ok(await kh(() => __kh.app.cur) === stopped + 1, 'Weiter works after auto play');
   await page.click('#sound');
-  ok(await page.textContent('#sound') === '🔇 Ton aus', 'sound can be switched off');
+  ok(await page.textContent('#sound') === '🔇' && await page.getAttribute('#sound', 'aria-label') === 'Ton aus', 'sound can be switched off');
   await page.click('#sound');
 
   // --- end of auto play: last notes ring out, button back to Start ---
@@ -257,23 +272,83 @@ function hangingMidi() {
   }, fs.readFileSync(path.join(FIX, 'piano.musicxml')).toString('base64'));
   ok(pack, 'stored (packed) score unpacks to the same score');
 
-  // --- built-in songs: count, titles, order, every one opens with steps ---
+  // --- built-in songs: count, titles, order, groups, every one opens with steps ---
   const allOpts = async () => page.$$eval('#song option', o => o.map(x => x.textContent));
-  const titles = JSON.parse(fs.readFileSync(path.join(ROOT, 'songs/songs.json'), 'utf8')).map(e => e.title);
-  const NB = titles.length;
-  ok(NB === 26, '26 built-in songs listed in songs.json', NB);
+  const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'songs/songs.json'), 'utf8'));
+  const titles = index.map(e => e.title);
+  const NB = titles.length, NX = index.filter(e => e.group === 'extra').length;
+  ok(NB === 56 && NX === 30, '56 built-in songs in songs.json, 30 of them extra short melodies', NB + ' / ' + NX);
   ok(JSON.stringify((await allOpts()).slice(0, NB)) === JSON.stringify(titles), 'built-in songs shown in songs.json order with their titles');
-  const brokenSongs = await kh(n => {
-    const out = [];
+  const groups = await page.$$eval('#song optgroup', g => g.map(x => x.label + ':' + x.children.length).join(' | '));
+  ok(groups === 'Stücke:26 | Extra: Kurze Melodien:30', 'song list grouped: Stücke, Extra: Kurze Melodien', groups);
+  const songCheck = await kh(n => {
+    const white = m => Math.floor(m / 12) * 7 + [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6][m % 12];
+    const broken = [], wide = [], short = [];
     for (let i = 0; i < n; i++) {
       __kh.app.openSong(i);
-      const st = __kh.app.steps;
-      if (!st || st.length < 8 || !st.some(x => x.notes.some(m => m.hand === 'R')) || !st.some(x => x.notes.some(m => m.hand === 'L'))) out.push(i);
+      const st = __kh.app.steps, extra = __kh.library.list[i].group === 'extra';
+      const has = h => st.some(x => x.notes.some(m => m.hand === h));
+      if (!st || !has('R') || (!extra && (st.length < 8 || !has('L')))) broken.push(i);
+      if (extra && (st.length < 8 || st.length > 25)) short.push(i + ':' + st.length);
+      // Hand span: struck plus still held keys of one hand within 8 white keys (one octave).
+      st.forEach((x, k) => { for (const h of ['R', 'L']) {
+        const ms = x.notes.concat(x.held).filter(m => m.hand === h).map(m => m.midi);
+        if (ms.length > 1 && white(Math.max(...ms)) - white(Math.min(...ms)) + 1 > 8) wide.push(i + '/' + (k + 1) + h);
+      } });
     }
     __kh.app.openSong(0);
-    return out;
+    return { broken, wide, short };
   }, NB);
-  ok(brokenSongs.length === 0, 'every built-in song opens with steps for both hands', JSON.stringify(brokenSongs));
+  ok(songCheck.broken.length === 0, 'every built-in song opens; full pieces have both hands', JSON.stringify(songCheck.broken));
+  ok(songCheck.short.length === 0, 'extra melodies are short: 8 to 25 steps', JSON.stringify(songCheck.short));
+  ok(songCheck.wide.length === 0, 'no built-in chord wider than 8 white keys for one hand', JSON.stringify(songCheck.wide.slice(0, 10)));
+  await page.selectOption('#song', '0');
+
+  // --- Anfang ---
+  await kh(() => __kh.app.go(0));
+  ok(await page.isDisabled('#start'), 'Anfang disabled on step 1');
+  await kh(() => __kh.app.go(40));
+  await page.click('#play');
+  await page.click('#start');
+  ok(await kh(() => __kh.app.cur === 0 && !__kh.app.playing) && await page.textContent('#pos') === 'Takt 1 · Schritt 1 von 549', 'Anfang stops and jumps to step 1');
+
+  // --- loop ---
+  ok(await page.isVisible('#loop') && await page.isVisible('#loop-from') && await page.isVisible('#loop-to'), 'loop button and two fields shown on the screen');
+  await kh(() => __kh.app.go(4));
+  await page.click('#loop');           // empty fields: current step and 10 further
+  ok(await page.inputValue('#loop-from') === '5' && await page.inputValue('#loop-to') === '15' && await kh(() => __kh.app.loopOn),
+    'loop on with empty fields: from current step to 10 steps further');
+  const look = await page.$eval('#loop', b => ({ on: b.classList.contains('on'), anim: getComputedStyle(b).animationName, spin: getComputedStyle(b.querySelector('.loop-icon')).animationName }));
+  ok(look.on && look.anim === 'loop-glow' && look.spin === 'loop-spin', 'loop on: button glows and the loop sign turns', JSON.stringify(look));
+  await page.click('#loop');
+  ok(await kh(() => !__kh.app.loopOn) && await page.$eval('#loop', b => !b.classList.contains('on')), 'loop off again');
+  await page.fill('#loop-from', '22'); await page.fill('#loop-to', '20'); await page.dispatchEvent('#loop-to', 'change');
+  await page.click('#loop');           // reversed numbers are swapped; current step 5 is outside -> jump to 20
+  ok(await page.inputValue('#loop-from') === '20' && await page.inputValue('#loop-to') === '22' && await kh(() => __kh.app.cur) === 19,
+    'reversed loop numbers are swapped, outside the loop it jumps to its first step', await kh(() => __kh.app.cur));
+  await page.click('#next'); await page.click('#next');
+  ok(await kh(() => __kh.app.cur) === 21 && await page.isEnabled('#next'), 'Weiter inside the loop');
+  await page.click('#next');
+  ok(await kh(() => __kh.app.cur) === 19, 'Weiter after the loop end goes back to the loop start');
+  // Auto play stays inside the loop (bar 6 eighths: 3 steps take about 0.6 s at 150 %).
+  await page.click('#play');
+  const seen = new Set();
+  for (let k = 0; k < 20; k++) { seen.add(await kh(() => __kh.app.cur)); await page.waitForTimeout(100); }
+  await page.click('#play');
+  ok([...seen].every(c => c >= 19 && c <= 21) && seen.has(19) && seen.has(21) && seen.size === 3, 'auto play repeats the loop', JSON.stringify([...seen]));
+  // Loop at the song's end: Weiter on the last step goes back instead of being disabled.
+  const last = await kh(() => __kh.app.steps.length);
+  await page.fill('#loop-from', String(last - 1)); await page.fill('#loop-to', String(last + 50)); await page.dispatchEvent('#loop-to', 'change');
+  ok(await page.inputValue('#loop-from') === String(last - 1) && await page.inputValue('#loop-to') === String(last), 'loop numbers past the end are cut to the last step');
+  await kh(n => __kh.app.go(n - 1), last);
+  ok(await page.isEnabled('#next'), 'loop at the end: Weiter stays usable on the last step');
+  await page.click('#next');
+  ok(await kh(() => __kh.app.cur) === last - 2, 'loop at the end: Weiter goes back to the loop start', await kh(() => __kh.app.cur + ' ' + JSON.stringify(__kh.app.loopRange())));
+  await page.fill('#loop-from', ''); await page.dispatchEvent('#loop-from', 'change');
+  ok(await kh(() => !__kh.app.loopOn), 'emptying a loop field switches the loop off');
+  await page.fill('#loop-from', '3'); await page.fill('#loop-to', '4'); await page.click('#loop');
+  await page.selectOption('#song', '1');
+  ok(await kh(() => !__kh.app.loopOn) && await page.inputValue('#loop-from') === '', 'another song: loop off and fields cleared');
   await page.selectOption('#song', '0');
 
   // --- import ---

@@ -4,19 +4,22 @@ Android-App zum Klavierlernen. Sie zeigt eine Klaviatur mit allen 88 Tasten und 
 welche Taste gespielt wird: **rechte Hand blau, linke Hand grün**, gehaltene Töne heller.
 Stücke werden als MIDI- oder MusicXML-Dateien importiert und bleiben in der App gespeichert.
 
-Aktuelle Version: **1.2.0**
+Aktuelle Version: **0.5.0**
 
 ## 1. Bedienung
 
 | Element | Funktion |
 |---|---|
-| Auswahlfeld oben | Stück wählen (eingebaute Stücke zuerst, dann die importierten) |
+| Auswahlfeld oben | Stück wählen, in Gruppen: „Stücke“, „Extra: Kurze Melodien“, „Geladene Stücke“ (importierte) |
 | 📂 Stück laden | MIDI- oder MusicXML-Datei vom Handy wählen; sie wird geprüft, gespeichert und geöffnet |
+| ⏮ Anfang | Abspielen anhalten und zu Schritt 1 springen |
 | ◀ Zurück / Weiter ▶ | einen Schritt zurück / vor; die neuen Töne erklingen kurz (höchstens 3 s) |
 | ▶ Start / ⏸ Stopp | automatisch abspielen ab dem aktuellen Schritt; am Ende wieder von vorn |
 | Tempo | 20 % bis 150 % in 10er-Schritten für das automatische Abspielen und die Tonlänge |
-| 🔊 Ton an / 🔇 Ton aus | Klang ein-/ausschalten |
+| 🔊 / 🔇 | Klang ein-/ausschalten (nur Symbol, die Leiste ist voll) |
 | − 1× + | Zoom der Klaviatur: 1× (alle 88 Tasten), 2×, 3×; vergrößert seitlich mit dem Finger verschiebbar |
+| 🔁 Schleife [von] bis [bis] | rechts in der Infozeile: Schritte von … bis … immer wiederholen (siehe unten) |
+| 🎯 Mitlaufen | erscheint, wenn die vergrößerte Klaviatur von Hand verschoben wurde; schaltet das Mitlaufen wieder ein |
 
 - **Ein Schritt** ist jeder Moment, in dem mindestens eine neue Taste angeschlagen wird – beide Hände
   zusammen. Töne, die innerhalb einer 1/32-Note beginnen, zählen als gleichzeitig.
@@ -30,6 +33,15 @@ Aktuelle Version: **1.2.0**
 - **Zoom folgt:** Ist die Klaviatur vergrößert, rollt sie beim Weiterschalten und Abspielen von selbst zu
   den gespielten Tasten. Passen angeschlagene und gehaltene Tasten nicht zusammen ins Bild, gehen die
   angeschlagenen vor; passen auch die nicht, die der rechten Hand.
+- **Schleife:** In die zwei Felder kommen Schrittnummern (wie in „Schritt y von n“). Sind sie beim
+  Einschalten leer, trägt die App den aktuellen Schritt und 10 Schritte weiter ein. Liegt der aktuelle
+  Schritt außerhalb, springt sie zum ersten Schritt der Schleife. Abspielen und „Weiter“ gehen nach dem
+  Bis-Schritt zum Von-Schritt zurück, endlos bis Stopp; die Pause dazwischen ist so lang wie der Bis-Schritt
+  im Stück. Zahlen über dem Ende werden auf den letzten Schritt gekürzt; vertauschte Zahlen gelten richtig
+  herum (beim Einschalten werden sie in den Feldern getauscht, beim Tippen nicht). Ein leeres Feld oder ein
+  anderes Stück schaltet die Schleife aus. Ist sie an, leuchtet der Knopf und das 🔁 dreht sich.
+- **Von Hand verschieben:** Wischt man die vergrößerte Klaviatur zur Seite (oder Mausrad), läuft sie nicht
+  mehr von selbst mit, bis man „🎯 Mitlaufen“ tippt oder die Zoomstufe ändert.
 - **Tastenform:** Die Höhe der Klaviatur richtet sich nach der Tastenbreite (weiße Taste 5-mal so lang
   wie breit, schwarze 62 % so lang wie weiße), damit sie bei jedem Zoom wie ein Klavier aussieht. Bei 1×
   ist die Klaviatur deshalb flach und steht senkrecht mittig.
@@ -84,7 +96,8 @@ ungenau; solche Stücke werden von Hand übertragen (wie „Herbstliebe“).
 
 ## 3. Eingebaute Stücke
 
-Reihenfolge und angezeigte Namen stehen in `songs/songs.json` (`[{"file": "x.mid", "title": "X"}]`).
+Reihenfolge, angezeigte Namen und Gruppe stehen in `songs/songs.json` (`[{"file": "x.mid", "title": "X"}]`,
+mit `"group": "extra"` für die kurzen Melodien).
 Eine `.mid` in `songs/`, die dort fehlt, kommt ans Ende; ihr Name ist der Dateiname mit großem
 Anfangsbuchstaben.
 
@@ -116,6 +129,19 @@ Anfangsbuchstaben.
 | Morgenstimmung (Grieg) | 56 | leicht fortgeschritten |
 | In der Halle des Bergkönigs (Grieg) | 163 | leicht fortgeschritten, wird schneller |
 | Für Elise (Anfang) | 92 | Beethoven, leicht fortgeschritten |
+
+**Extra: Kurze Melodien** (`songs/kurz-*.mid`, 30 eigene, je 8–16 Schritte, „Zwielicht“ 24, alle selbst ausgedacht):
+
+- Nur rechte Hand (alle Töne ab C4): Erster Schritt, Treppe hinab, Kleiner Walzer, Abendlicht,
+  Glockenturm, Tropfen, Fünf Finger, Wiegenschritt, Mondweg, Vogelruf, Leise Schritte, Sternfunkeln,
+  Heimweg, Spieluhr, Wellen.
+- Mit einfacher linker Hand: Zwei Hände, Schaukel, Regentag, Morgenrot, Abschiedsbrief, Nachtfalter,
+  Kerzenschein, Hirtenlied, Graue Wolken, Kleine Fanfare, Am See, Zwielicht, Sonnenuhr, Schneeflocken,
+  Gute Nacht, Klavier.
+
+**Handspanne:** In keinem eingebauten Stück liegen angeschlagene und noch gehaltene Tasten einer Hand
+weiter als 8 weiße Tasten (eine Oktave) auseinander (Test in `run.sh`). Dafür wurden in 0.5.0 die
+Akkorde der linken Hand in „Stille Felder“ und „Morgenstimmung“ enger gelegt.
 
 Alle Stücke außer Herbstliebe sind zweistimmige Klavier-Bearbeitungen (Spur 1 rechte Hand, Spur 2 linke Hand),
 vereinfacht und aus dem Gedächtnis geschrieben, nicht aus einer Notenausgabe: Melodie und Harmonien können
@@ -156,7 +182,7 @@ Nur `src/`, `songs/`, `android/app/src/main/java` und `android/app/src/main/res`
 ## 5. Bauen, Testen, Ausliefern
 
 ```bash
-cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 92 passed, 0 failed
+cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 115 passed, 0 failed
 /home/user/claude.ai/klavier-app/build-apk.sh                          # baut Klavierherz.apk
 ```
 
@@ -169,15 +195,25 @@ cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet:
 
 ## 6. Versionsgeschichte
 
-- **1.3.0** – 25 neue eingebaute Stücke: 5 eigene, eher melancholische Stücke und 20 gemeinfreie Lieder
+Ab 0.5.0 zählt die Version unter 1.0, weil die App noch nicht fertig ist. Die früheren Versionen
+1.0.0–1.3.0 heißen jetzt 0.1–0.4. Der interne Android-`versionCode` steigt trotzdem weiter (0.5.0 = 5),
+damit sich die neue APK über die alte installieren lässt.
+
+- **0.5.0** – Knopf „⏮ Anfang“; Schleife zwischen zwei Schritten (Knopf und zwei Felder in der Infozeile,
+  leuchtet und dreht sich, solange sie an ist); vergrößerte Klaviatur von Hand verschiebbar, ohne dass
+  sie zurückspringt, „🎯 Mitlaufen“ schaltet das Mitlaufen wieder ein; 30 kurze eigene Melodien als
+  eigene Gruppe „Extra: Kurze Melodien“; Stückauswahl in Gruppen; Handspanne höchstens 8 weiße Tasten
+  (Stille Felder, Morgenstimmung angepasst); Ton-Knopf nur noch als Symbol, Knöpfe etwas schmaler.
+
+- **0.4 (früher 1.3.0)** – 25 neue eingebaute Stücke: 5 eigene, eher melancholische Stücke und 20 gemeinfreie Lieder
   (einfach bis leicht fortgeschritten), siehe Abschnitt 3. `build.py` liest Reihenfolge und Namen aus
   `songs/songs.json`. Neue Tests: Anzahl, Namen und Reihenfolge der eingebauten Stücke; jedes öffnet sich
   mit Schritten für beide Hände.
 
-- **1.2.0** – Tempo-Regler in 10er-Schritten (20–150 %, vorher 25–150 % in 5er-Schritten);
+- **0.3 (früher 1.2.0)** – Tempo-Regler in 10er-Schritten (20–150 %, vorher 25–150 % in 5er-Schritten);
   „^“ unter der Klaviatur zeigt die Tasten des nächsten Schritts.
 
-- **1.1.0** – Import erweitert: MusicXML (`.musicxml`, `.xml`, `.mxl`), Hände-Dialog (je Spur rechts/links/
+- **0.2 (früher 1.1.0)** – Import erweitert: MusicXML (`.musicxml`, `.xml`, `.mxl`), Hände-Dialog (je Spur rechts/links/
   teilen/weglassen, Teilungspunkt wählbar), MIDI-Kanäle als eigene Spuren, „Öffnen mit“ und „Teilen“ aus
   anderen Apps, Zurück-Taste schließt den Dialog. Fehler behoben: letzter Ton wurde am Ende des Abspielens
   abgeschnitten; Abspielen lief im Hintergrund weiter; nach einem Hänger wurden verpasste Schritte im
@@ -187,7 +223,7 @@ cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet:
   131 stimmen exakt mit music21 überein, die übrigen Abweichungen liegen an Eigenheiten von music21
   (Takte durch verschobene Tempoangaben verlängert, Noten der Länge 0) oder an Haltebögen in der Datei.
 
-- **1.0.0** – erste Version: 88 Tasten mit Handfarben und gehaltenen Tönen, Schritt für Schritt
+- **0.1 (früher 1.0.0)** – erste Version: 88 Tasten mit Handfarben und gehaltenen Tönen, Schritt für Schritt
   Weiter/Zurück, automatisches Abspielen, Tempo 25–150 %, Ton an/aus, Zoom 1×/2×/3× mit Mitlaufen,
   Tastenproportionen wie beim Klavier, MIDI-Import mit Speicherung, eingebautes Stück „Herbstliebe“.
 

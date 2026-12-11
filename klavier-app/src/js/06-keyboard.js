@@ -2,8 +2,8 @@
 // Keyboard: all 88 keys (A0 to C8). Struck keys are filled in the hand's color
 // (right = blue, left = green), held keys get a lighter shade of it.
 // Below the keyboard a small "^" in the hand's color points at the keys of the NEXT step.
-// Zoom 1x/2x/3x widens the keyboard; it then scrolls sideways (by finger) and
-// follows the played keys by itself.
+// Zoom 1x/2x/3x widens the keyboard; it then follows the played keys by itself. Moving it
+// by finger stops the following until "Mitlaufen" is tapped or the zoom is changed.
 // ---------------------------------------------------------------------------
 
 const ZOOMS = [1, 2, 3];
@@ -19,11 +19,21 @@ const keyboard = {
   keys: new Map(),          // midi -> key element
   marks: null,              // #marks: strip below the keys for the next-step "^" marks
   zoomIndex: 0,
+  /**
+   * True after the player moved the keyboard by hand (swipe or mouse wheel): automatic
+   * following stops until "Mitlaufen" is tapped or the zoom is changed.
+   */
+  manual: false,
+  onManualChange: null,     // set by the app: called with the new `manual` value
 
   /** Creates the 88 key elements inside #kbd. */
   build() {
     this.scroller = document.getElementById('kbd-scroll');
     this.inner = document.getElementById('kbd');
+    // A swipe or wheel on the keyboard (only possible when zoomed in) means "let me look myself".
+    const byHand = () => { if (this.zoom() > 1) this.setManual(true); };
+    this.scroller.addEventListener('touchmove', byHand, { passive: true });
+    this.scroller.addEventListener('wheel', byHand, { passive: true });
     const w = 100 / WHITE_COUNT;
     let white = 0;
     for (let m = KEY_LOW; m <= KEY_HIGH; m++) {
@@ -98,7 +108,7 @@ const keyboard = {
    * fit, the right hand's struck keys.
    */
   follow(step) {
-    if (!step || this.zoom() === 1) return;
+    if (!step || this.zoom() === 1 || this.manual) return;
     const vw = this.scroller.clientWidth;
     const span = notes => {
       const ks = notes.map(n => this.keys.get(n.midi)).filter(Boolean);
@@ -117,6 +127,13 @@ const keyboard = {
 
   zoom() { return ZOOMS[this.zoomIndex]; },
 
+  /** Switches hand-moved mode on/off and tells the app (which shows or hides "Mitlaufen"). */
+  setManual(on) {
+    if (this.manual === on) return;
+    this.manual = on;
+    if (this.onManualChange) this.onManualChange(on);
+  },
+
   /**
    * Sets the keyboard height from the width of one white key (KEY_RATIO), so keys keep
    * piano proportions; never taller than the space below the controls.
@@ -132,6 +149,7 @@ const keyboard = {
   changeZoom(delta) {
     const next = Math.max(0, Math.min(ZOOMS.length - 1, this.zoomIndex + delta));
     if (next === this.zoomIndex) return;
+    this.setManual(false);                              // a new zoom level follows the keys again
     const s = this.scroller;
     const center = (s.scrollLeft + s.clientWidth / 2) / s.scrollWidth;
     this.zoomIndex = next;

@@ -11,7 +11,10 @@
 const STORE_KEY = 'klavierherz.songs';
 
 const library = {
-  /** [{ name, builtin, score, hands }] in display order: built-in first, then imports in load order. */
+  /**
+   * [{ name, builtin, group, score, hands }] in display order: built-in first (songs.json order:
+   * group 'main', then 'extra'), then imports (group 'import') in load order.
+   */
   list: [],
 
   load() {
@@ -19,7 +22,7 @@ const library = {
     for (const s of BUILTIN_SONGS) {
       try {
         const score = parseMidi(fromBase64(s.data));
-        this.list.push({ name: s.name, builtin: true, score, hands: defaultHands(score) });
+        this.list.push({ name: s.name, builtin: true, group: s.group || 'main', score, hands: defaultHands(score) });
       } catch (e) { /* a broken built-in file is skipped; the tests catch this */ }
     }
     let saved = [];
@@ -27,8 +30,8 @@ const library = {
     if (!Array.isArray(saved)) saved = [];
     for (const s of saved) {
       try {
-        if (s.score) this.list.push({ name: s.name, builtin: false, score: unpackScore(s.score), hands: s.hands });
-        else if (s.data) { const score = parseMidi(fromBase64(s.data)); this.list.push({ name: s.name, builtin: false, score, hands: defaultHands(score) }); }
+        if (s.score) this.list.push({ name: s.name, builtin: false, group: 'import', score: unpackScore(s.score), hands: s.hands });
+        else if (s.data) { const score = parseMidi(fromBase64(s.data)); this.list.push({ name: s.name, builtin: false, group: 'import', score, hands: defaultHands(score) }); }
       } catch (e) { /* unreadable entry: skipped, the rest still loads */ }
     }
   },
@@ -54,7 +57,7 @@ const library = {
     const base = fileName.replace(/\.(mid|midi|kar|musicxml|xml|mxl)$/i, '').trim() || 'Stück';
     let name = base, i = 2;
     while (this.list.some(s => s.name === name)) name = base + ' (' + (i++) + ')';
-    this.list.push({ name, builtin: false, score, hands });
+    this.list.push({ name, builtin: false, group: 'import', score, hands });
     try {
       this.save();
     } catch (e) {

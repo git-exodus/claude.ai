@@ -18,19 +18,36 @@ button:disabled { opacity: .35; }
 button.active { background: #c8456a; }
 button.off { background: #2a2640; color: #a29cbf; }
 
-#info { display: flex; align-items: baseline; gap: 14px; min-height: 22px; font-size: 15px; }
+#info { display: flex; align-items: center; gap: 14px; min-height: 30px; font-size: 15px; }
 #pos { font-weight: 700; white-space: nowrap; }
-#names { display: flex; gap: 14px; overflow: hidden; white-space: nowrap; }
+#names { display: flex; gap: 14px; overflow: hidden; white-space: nowrap; min-width: 0; flex: 1; }
 #names b.R { color: #6fb2ff; }
 #names b.L { color: #6ee08f; }
 
 #controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
-#prev, #next { min-width: 104px; }
+button { padding: 8px 10px; }
+#prev, #next { min-width: 92px; }
+/* Right end of the info row: "Mitlaufen" and the loop controls, kept small. */
+#info-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+#info-right button { font-size: 14px; padding: 4px 10px; border-radius: 8px; }
+#follow { background: #4c7be0; }
+#loop-box { display: flex; align-items: center; gap: 5px; font-size: 14px; }
+#loop-box input { width: 52px; font: inherit; font-size: 14px; padding: 3px 4px; border: 0; border-radius: 6px;
+  background: #2f2a45; color: #fff; text-align: center; -moz-appearance: textfield; }
+#loop-box input::-webkit-inner-spin-button, #loop-box input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.loop-icon { display: inline-block; }
+/* Loop on: the button glows and the loop sign turns slowly. */
+#loop.on { background: #c8456a; animation: loop-glow 1.6s ease-in-out infinite; }
+#loop.on .loop-icon { animation: loop-spin 2.4s linear infinite; }
+#loop-box.on input { background: #4a2a3c; box-shadow: 0 0 0 1px #ff6b8b; }
+@keyframes loop-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,139,.0); } 50% { box-shadow: 0 0 10px 2px rgba(255,107,139,.75); } }
+@keyframes loop-spin { to { transform: rotate(360deg); } }
 #play { min-width: 96px; background: #4c7be0; }
 #play.active { background: #c8456a; }
-#speed-box { display: flex; align-items: center; gap: 6px; font-size: 14px; flex: 1; min-width: 160px; }
+#speed-box { display: flex; align-items: center; gap: 6px; font-size: 14px; flex: 1; min-width: 130px; }
 #speed { flex: 1; min-width: 80px; accent-color: #ff6b8b; }
-#speed-val { width: 52px; flex-shrink: 0; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#speed-val { width: 46px; flex-shrink: 0; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#sound { width: 44px; padding: 8px 0; }
 #zoom-box { display: flex; align-items: center; gap: 4px; }
 #zoom-box button { width: 38px; padding: 8px 0; }
 #zoom-val { width: 28px; text-align: center; font-weight: 700; }

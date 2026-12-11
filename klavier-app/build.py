@@ -7,7 +7,8 @@ Source layout:
   src/js/*.js     app code; concatenated in name order into ONE function scope
                   (they share top-level names; the numeric prefixes define the order)
   songs/*.mid     built-in songs, embedded as base64 (BUILTIN_SONGS).
-  songs/songs.json order and shown titles: [{"file": "x.mid", "title": "X"}, ...]. A .mid file
+  songs/songs.json order, shown titles and group: [{"file": "x.mid", "title": "X"}, ...]; an entry
+                  with "group": "extra" is listed under "Extra: Kurze Melodien". A .mid file
                   not listed there comes last, named after the file with a capital first letter:
                   herbstliebe.mid -> "Herbstliebe".
 """
@@ -31,7 +32,7 @@ def builtin_songs():
         if name not in known:
             stem = os.path.splitext(name)[0]
             entries.append({'file': name, 'title': stem[:1].upper() + stem[1:]})
-    return [{'name': e['title'],
+    return [{'name': e['title'], 'group': e.get('group', 'main'),
              'data': base64.b64encode(open(os.path.join(folder, e['file']), 'rb').read()).decode()}
             for e in entries]
 

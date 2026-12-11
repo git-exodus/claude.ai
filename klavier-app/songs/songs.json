@@ -102,5 +102,155 @@
  {
   "file": "fuer-elise.mid",
   "title": "Für Elise (Anfang)"
+ },
+ {
+  "file": "kurz-erster-schritt.mid",
+  "title": "Erster Schritt",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-treppe-hinab.mid",
+  "title": "Treppe hinab",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-kleiner-walzer.mid",
+  "title": "Kleiner Walzer",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-abendlicht.mid",
+  "title": "Abendlicht",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-glockenturm.mid",
+  "title": "Glockenturm",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-tropfen.mid",
+  "title": "Tropfen",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-fuenf-finger.mid",
+  "title": "Fünf Finger",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-wiegenschritt.mid",
+  "title": "Wiegenschritt",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-mondweg.mid",
+  "title": "Mondweg",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-vogelruf.mid",
+  "title": "Vogelruf",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-leise-schritte.mid",
+  "title": "Leise Schritte",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-sternfunkeln.mid",
+  "title": "Sternfunkeln",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-heimweg.mid",
+  "title": "Heimweg",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-spieluhr.mid",
+  "title": "Spieluhr",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-wellen.mid",
+  "title": "Wellen",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-zwei-haende.mid",
+  "title": "Zwei Hände",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-schaukel.mid",
+  "title": "Schaukel",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-regentag.mid",
+  "title": "Regentag",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-morgenrot.mid",
+  "title": "Morgenrot",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-abschiedsbrief.mid",
+  "title": "Abschiedsbrief",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-nachtfalter.mid",
+  "title": "Nachtfalter",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-kerzenschein.mid",
+  "title": "Kerzenschein",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-hirtenlied.mid",
+  "title": "Hirtenlied",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-graue-wolken.mid",
+  "title": "Graue Wolken",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-kleine-fanfare.mid",
+  "title": "Kleine Fanfare",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-am-see.mid",
+  "title": "Am See",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-zwielicht.mid",
+  "title": "Zwielicht",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-sonnenuhr.mid",
+  "title": "Sonnenuhr",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-schneeflocken.mid",
+  "title": "Schneeflocken",
+  "group": "extra"
+ },
+ {
+  "file": "kurz-gute-nacht-klavier.mid",
+  "title": "Gute Nacht, Klavier",
+  "group": "extra"
  }
 ]
