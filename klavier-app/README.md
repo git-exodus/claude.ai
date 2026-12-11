@@ -4,7 +4,7 @@ Android-App zum Klavierlernen. Sie zeigt eine Klaviatur mit allen 88 Tasten und 
 welche Taste gespielt wird: **rechte Hand blau, linke Hand grün**, gehaltene Töne heller.
 Stücke werden als MIDI- oder MusicXML-Dateien importiert und bleiben in der App gespeichert.
 
-Aktuelle Version: **0.6.0**
+Aktuelle Version: **0.6.1**
 
 ## 1. Bedienung
 
@@ -148,11 +148,15 @@ Anfangsbuchstaben.
   Hügelland, Kaminfeuer, Dämmerstunde, Möwenflug, Wolkenschiff, Morgentau, Sternschnuppe, Altes Foto,
   Fischerboot, Brunnenplatz, Nebelhorn, Ballonfahrt, Ritterburg, Hirsch im Wald, Seidenfaden, Kirschblüte,
   Schaukelstuhl, Feierabend.
-- 15 langsame, gefühlvolle Klavierstücke mit gebrochenen Akkorden in der linken Hand, in der Art
+- 7 langsame, gefühlvolle Klavierstücke mit gebrochenen Akkorden in der linken Hand, in der Art
   melancholischer Spiele-Klavierballaden (eigene Melodien, nichts übernommen): Ruinen im Abendrot,
-  Letzte Fähre, Leuchtfeuer am Meer, Blaue Erinnerung, Stille Ebene, Wasser und Stein, Funken im Dunkel,
-  Am alten Pier, Glockenblumen, Nachtlicht, Über den Wolken, Sand der Zeit, Leises Versprechen,
-  Heimkehr der Vögel, Was bleibt.
+  Letzte Fähre, Leuchtfeuer am Meer, Blaue Erinnerung, Stille Ebene, Wasser und Stein, Funken im Dunkel.
+- 8 Stücke mit je eigener Idee, angeregt vom Stil von „Ocean Eyes“ (schwebend, Halbtempo, C–D–Em–G) und
+  dem Soundtrack von „Clair Obscur: Expedition 33“ (neoromantisch, französischer Walzer) – eigene
+  Melodien, nichts übernommen: Tiefblau (Synkopen, offene Akkorde), Walzer am Kanal (schneller
+  Akkordeon-Walzer), Fallende Lichter (6/8, fallende Linie), Salzwasser (rechte Hand zweistimmig),
+  Gemaltes Echo (linke Hand antwortet), Leuchtende Quallen (hoch, viele Pausen, lydisch),
+  Roter Fächer (Habanera-Rhythmus, 2/4), Verblasstes Gemälde (Spieluhr, geborgtes b-Moll).
 - Doppelt-Prüfung beim Erzeugen (nicht in `run.sh`): kein Titel doppelt; keine zwei Stücke mit gleichem
   Anfang (erste 7 Töne gleich geformt) oder einer gemeinsamen Phrase von 8 Tönen mit gleichen Abständen
   und Längen, in jeder Tonart. `run.sh` prüft die Titel.
@@ -216,6 +220,9 @@ cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet:
 Ab 0.5.0 zählt die Version unter 1.0, weil die App noch nicht fertig ist. Die früheren Versionen
 1.0.0–1.3.0 heißen jetzt 0.1–0.4. Der interne Android-`versionCode` steigt trotzdem weiter (0.5.0 = 5),
 damit sich die neue APK über die alte installieren lässt.
+
+- **0.6.1** – Die 8 letzten Melodien („Am alten Pier“ bis „Was bleibt“) klangen zu gleich und sind durch
+  8 neue mit je eigener Idee ersetzt (Takt, Rhythmus, Begleitung, Lage), siehe Abschnitt 3.
 
 - **0.6.0** – 50 neue eigene Melodien in der Gruppe „Extra: Melodien“ (35 Lieder, 15 langsame
   Klavierballaden), geprüft auf Dopplungen; Tempo-Zahl sitzt direkt am Regler und wird nicht mehr
