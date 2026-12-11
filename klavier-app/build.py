@@ -6,8 +6,10 @@ Source layout:
   src/style.css   every style rule
   src/js/*.js     app code; concatenated in name order into ONE function scope
                   (they share top-level names; the numeric prefixes define the order)
-  songs/*.mid     built-in songs, embedded as base64 (BUILTIN_SONGS). The shown name is
-                  the file name with a capital first letter: herbstliebe.mid -> "Herbstliebe".
+  songs/*.mid     built-in songs, embedded as base64 (BUILTIN_SONGS).
+  songs/songs.json order and shown titles: [{"file": "x.mid", "title": "X"}, ...]. A .mid file
+                  not listed there comes last, named after the file with a capital first letter:
+                  herbstliebe.mid -> "Herbstliebe".
 """
 import base64, glob, json, os
 
@@ -20,12 +22,18 @@ HEAD = ('<!doctype html><html lang="de"><head><meta charset="utf-8">'
 
 
 def builtin_songs():
-    songs = []
-    for f in sorted(glob.glob(os.path.join(ROOT, 'songs', '*.mid'))):
-        stem = os.path.splitext(os.path.basename(f))[0]
-        songs.append({'name': stem[:1].upper() + stem[1:],
-                      'data': base64.b64encode(open(f, 'rb').read()).decode()})
-    return songs
+    folder = os.path.join(ROOT, 'songs')
+    listed = os.path.join(folder, 'songs.json')
+    entries = json.load(open(listed, encoding='utf-8')) if os.path.exists(listed) else []
+    known = {e['file'] for e in entries}
+    for f in sorted(glob.glob(os.path.join(folder, '*.mid'))):
+        name = os.path.basename(f)
+        if name not in known:
+            stem = os.path.splitext(name)[0]
+            entries.append({'file': name, 'title': stem[:1].upper() + stem[1:]})
+    return [{'name': e['title'],
+             'data': base64.b64encode(open(os.path.join(folder, e['file']), 'rb').read()).decode()}
+            for e in entries]
 
 
 def script():

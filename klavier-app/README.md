@@ -84,11 +84,44 @@ ungenau; solche Stücke werden von Hand übertragen (wie „Herbstliebe“).
 
 ## 3. Eingebaute Stücke
 
-| Datei | Stück | Daten |
-|---|---|---|
-| `songs/herbstliebe.mid` | Herbstliebe | A-Dur, 3/4, 156 Takte, 100 Viertel/min, 549 Schritte. Übertragen aus den Notenbildern des Auftraggebers; linke Hand wegen „8ba“ eine Oktave tiefer notiert als geschrieben. Vom Auftraggeber per Anhören (WAV) als richtig bestätigt. |
+Reihenfolge und angezeigte Namen stehen in `songs/songs.json` (`[{"file": "x.mid", "title": "X"}]`).
+Eine `.mid` in `songs/`, die dort fehlt, kommt ans Ende; ihr Name ist der Dateiname mit großem
+Anfangsbuchstaben.
 
-Neue eingebaute Stücke: `.mid` nach `songs/` legen; der Name ist der Dateiname mit großem Anfangsbuchstaben.
+| Stück | Schritte | Herkunft |
+|---|---|---|
+| Herbstliebe | 549 | Übertragen aus den Notenbildern des Auftraggebers (A-Dur, 3/4, 100 Viertel/min); linke Hand wegen „8ba“ eine Oktave tiefer als geschrieben. Per Anhören (WAV) als richtig bestätigt. |
+| Nebelmorgen | 129 | eigenes Stück, a-Moll, ruhig, gebrochene Akkorde |
+| Stille Felder | 37 | eigenes Stück, G-Dur, weite offene Akkorde, ruhige Spielmusik-Stimmung (keine Kopie) |
+| Regen am Fenster | 49 | eigenes Stück, d-Moll, 3/4 |
+| Abschied | 129 | eigenes Stück, e-Moll |
+| Laternen im Schnee | 97 | eigenes Stück, g-Moll, 6/8 |
+| Alle meine Entchen | 27 | Volkslied, einfach |
+| Hänschen klein | 49 | Volkslied, einfach |
+| Bruder Jakob | 32 | Volkslied, einfach |
+| Morgen kommt der Weihnachtsmann | 42 | Volkslied, einfach |
+| Happy Birthday | 29 | einfach |
+| Ode an die Freude | 62 | Beethoven, einfach |
+| We Wish You a Merry Christmas | 32 | Volkslied, einfach |
+| Stille Nacht | 139 | Gruber, einfach |
+| Jingle Bells | 66 | Pierpont, einfach |
+| Oh When the Saints | 60 | Spiritual, einfach |
+| Amazing Grace | 51 | leicht fortgeschritten |
+| Auld Lang Syne | 58 | leicht fortgeschritten |
+| Greensleeves | 109 | leicht fortgeschritten |
+| Guten Abend, gut’ Nacht (Brahms) | 60 | leicht fortgeschritten |
+| Menuett G-Dur (Petzold) | 67 | leicht fortgeschritten |
+| Eine kleine Nachtmusik (Thema) | 37 | Mozart, leicht fortgeschritten |
+| Kanon in D (Pachelbel) | 81 | leicht fortgeschritten |
+| Morgenstimmung (Grieg) | 56 | leicht fortgeschritten |
+| In der Halle des Bergkönigs (Grieg) | 163 | leicht fortgeschritten, wird schneller |
+| Für Elise (Anfang) | 92 | Beethoven, leicht fortgeschritten |
+
+Alle Stücke außer Herbstliebe sind zweistimmige Klavier-Bearbeitungen (Spur 1 rechte Hand, Spur 2 linke Hand),
+vereinfacht und aus dem Gedächtnis geschrieben, nicht aus einer Notenausgabe: Melodie und Harmonien können
+in Einzelheiten vom Original abweichen. Die Melodien sind gemeinfrei; die Bearbeitungen sind eigene.
+Die Skripte, die die MIDI-Dateien erzeugt haben, liegen nicht im Repository. Herbstliebe stammt aus den
+Noten des Auftraggebers; die Rechte daran sind nicht geprüft.
 
 ## 4. Aufbau
 
@@ -108,6 +141,7 @@ klavier-app/
     09-app.js          Bedienung: Auswahl, Import, Weiter/Zurück, Abspielen, Tempo, Ton
     99-main.js         Start, Übergabe von Android (__importShared, __back), Test-Zugang window.__kh
   songs/*.mid          eingebaute Stücke (build.py bettet sie ein)
+  songs/songs.json     Reihenfolge und Namen der eingebauten Stücke
   build.py             src/ + songs/ -> android/app/src/main/assets/index.html (erzeugt, nicht bearbeiten)
   build-apk.sh         build.py + Gradle -> Klavierherz.apk
   android/             Android-Hülle: WebView, die index.html lädt; MainActivity öffnet die Dateiauswahl,
@@ -122,7 +156,7 @@ Nur `src/`, `songs/`, `android/app/src/main/java` und `android/app/src/main/res`
 ## 5. Bauen, Testen, Ausliefern
 
 ```bash
-cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 89 passed, 0 failed
+cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 92 passed, 0 failed
 /home/user/claude.ai/klavier-app/build-apk.sh                          # baut Klavierherz.apk
 ```
 
@@ -134,6 +168,11 @@ cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet:
 - Neue Funktionen bekommen eigene Prüfungen in `tests/suite-app.js`.
 
 ## 6. Versionsgeschichte
+
+- **1.3.0** – 25 neue eingebaute Stücke: 5 eigene, eher melancholische Stücke und 20 gemeinfreie Lieder
+  (einfach bis leicht fortgeschritten), siehe Abschnitt 3. `build.py` liest Reihenfolge und Namen aus
+  `songs/songs.json`. Neue Tests: Anzahl, Namen und Reihenfolge der eingebauten Stücke; jedes öffnet sich
+  mit Schritten für beide Hände.
 
 - **1.2.0** – Tempo-Regler in 10er-Schritten (20–150 %, vorher 25–150 % in 5er-Schritten);
   „^“ unter der Klaviatur zeigt die Tasten des nächsten Schritts.
