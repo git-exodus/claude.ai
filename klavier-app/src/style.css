@@ -39,7 +39,7 @@ button.off { background: #2a2640; color: #a29cbf; }
 #kbd-scroll { flex: 1; min-height: 90px; display: flex; align-items: center;  /* keyboard centered vertically */
   overflow-x: auto; overflow-y: hidden; border-radius: 6px;
   -webkit-overflow-scrolling: touch; }
-#kbd { position: relative; flex-shrink: 0; background: #111; min-width: 100%; }   /* height: set by keyboard.fitHeight() */
+#kbd { position: relative; flex-shrink: 0; background: #111; min-width: 100%; margin-bottom: 14px; }  /* margin = MARK_STRIP */   /* height: set by keyboard.fitHeight() */
 .key { position: absolute; top: 0; }
 .key.white { height: 100%; background: #fbfaf7; border: 1px solid #555; border-top: 0; border-radius: 0 0 4px 4px; z-index: 1; }
 .key.black { height: 62%; background: #1b1b1b; border: 1px solid #000; border-radius: 0 0 3px 3px; z-index: 2; }
@@ -79,3 +79,10 @@ button.off { background: #2a2640; color: #a29cbf; }
 .dlg-row select { font-size: 15px; padding: 6px; border-radius: 8px; border: 0; background: #3b3557; color: #fff; }
 .dlg-btns { display: flex; justify-content: flex-end; gap: 10px; }
 #dlg-ok { background: #4c7be0; }
+
+/* Next step: "^" below the key, in the hand's color (strip of MARK_STRIP = 14 px under the keys). */
+#marks { position: absolute; left: 0; right: 0; top: 100%; height: 14px; pointer-events: none; }
+.mark { position: absolute; top: 3px; width: 12px; height: 9px; transform: translateX(-50%); }
+.mark svg { display: block; width: 100%; height: 100%; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.mark.R svg { stroke: #6fb2ff; }
+.mark.L svg { stroke: #6ee08f; }

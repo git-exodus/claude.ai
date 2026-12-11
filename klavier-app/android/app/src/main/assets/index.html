@@ -41,7 +41,7 @@ button.off { background: #2a2640; color: #a29cbf; }
 #kbd-scroll { flex: 1; min-height: 90px; display: flex; align-items: center;  /* keyboard centered vertically */
   overflow-x: auto; overflow-y: hidden; border-radius: 6px;
   -webkit-overflow-scrolling: touch; }
-#kbd { position: relative; flex-shrink: 0; background: #111; min-width: 100%; }   /* height: set by keyboard.fitHeight() */
+#kbd { position: relative; flex-shrink: 0; background: #111; min-width: 100%; margin-bottom: 14px; }  /* margin = MARK_STRIP */   /* height: set by keyboard.fitHeight() */
 .key { position: absolute; top: 0; }
 .key.white { height: 100%; background: #fbfaf7; border: 1px solid #555; border-top: 0; border-radius: 0 0 4px 4px; z-index: 1; }
 .key.black { height: 62%; background: #1b1b1b; border: 1px solid #000; border-radius: 0 0 3px 3px; z-index: 2; }
@@ -81,6 +81,13 @@ button.off { background: #2a2640; color: #a29cbf; }
 .dlg-row select { font-size: 15px; padding: 6px; border-radius: 8px; border: 0; background: #3b3557; color: #fff; }
 .dlg-btns { display: flex; justify-content: flex-end; gap: 10px; }
 #dlg-ok { background: #4c7be0; }
+
+/* Next step: "^" below the key, in the hand's color (strip of MARK_STRIP = 14 px under the keys). */
+#marks { position: absolute; left: 0; right: 0; top: 100%; height: 14px; pointer-events: none; }
+.mark { position: absolute; top: 3px; width: 12px; height: 9px; transform: translateX(-50%); }
+.mark svg { display: block; width: 100%; height: 100%; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.mark.R svg { stroke: #6fb2ff; }
+.mark.L svg { stroke: #6ee08f; }
 </style>
 <div id="app">
   <header id="top">
@@ -88,7 +95,7 @@ button.off { background: #2a2640; color: #a29cbf; }
     <select id="song" aria-label="Stück"></select>
     <button id="load">📂 Stück laden</button>
     <input id="file" type="file" accept=".mid,.midi,.kar,.musicxml,.xml,.mxl,audio/midi,audio/x-midi,application/vnd.recordare.musicxml+xml,application/vnd.recordare.musicxml" hidden>
-    <span id="credit">v1.1.0</span>
+    <span id="credit">v1.2.0</span>
   </header>
   <div id="info">
     <span id="pos"></span>
@@ -99,7 +106,7 @@ button.off { background: #2a2640; color: #a29cbf; }
     <button id="play">▶ Start</button>
     <button id="next">Weiter ▶</button>
     <label id="speed-box">Tempo
-      <input id="speed" type="range" min="25" max="150" step="5" value="100">
+      <input id="speed" type="range" min="20" max="150" step="10" value="100">
       <span id="speed-val"></span>
     </label>
     <button id="sound">🔊 Ton an</button>
@@ -138,7 +145,7 @@ const BUILTIN_SONGS = [{"name": "Herbstliebe", "data": "TVRoZAAAAAYAAQACAeBNVHJr
 // MIDI reading: Standard MIDI File (format 0 and 1) -> score (see 03-score.js).
 // ---------------------------------------------------------------------------
 
-const VERSION = '1.1.0';
+const VERSION = '1.2.0';
 
 /** Lowest and highest key of an 88-key piano (A0 and C8) as MIDI numbers. */
 const KEY_LOW = 21, KEY_HIGH = 108;
@@ -640,6 +647,7 @@ const audio = {
 // ---------------------------------------------------------------------------
 // Keyboard: all 88 keys (A0 to C8). Struck keys are filled in the hand's color
 // (right = blue, left = green), held keys get a lighter shade of it.
+// Below the keyboard a small "^" in the hand's color points at the keys of the NEXT step.
 // Zoom 1x/2x/3x widens the keyboard; it then scrolls sideways (by finger) and
 // follows the played keys by itself.
 // ---------------------------------------------------------------------------
@@ -648,11 +656,14 @@ const ZOOMS = [1, 2, 3];
 const WHITE_COUNT = 52;     // white keys on an 88-key piano
 /** White key length : width, as on the 3x view (a real piano is about 6.4). Keeps keys looking like keys at every zoom. */
 const KEY_RATIO = 5;
+/** Height in px of the strip below the keys that holds the "^" marks of the next step (see #marks in style.css). */
+const MARK_STRIP = 14;
 
 const keyboard = {
   scroller: null,           // #kbd-scroll: the visible window
   inner: null,              // #kbd: the full keyboard, width = zoom * 100 %
   keys: new Map(),          // midi -> key element
+  marks: null,              // #marks: strip below the keys for the next-step "^" marks
   zoomIndex: 0,
 
   /** Creates the 88 key elements inside #kbd. */
@@ -682,12 +693,32 @@ const keyboard = {
       this.inner.appendChild(k);
       this.keys.set(m, k);
     }
+    this.marks = document.createElement('div');
+    this.marks.id = 'marks';
+    this.inner.appendChild(this.marks);
     this.applyZoom();
     window.addEventListener('resize', () => this.fitHeight());
   },
 
-  /** Shows one step: its new notes struck, its held notes lighter. `step` may be null (clears). */
-  show(step) {
+  /**
+   * Shows one step: its new notes struck, its held notes lighter, and a "^" below every key
+   * of the `next` step. `step` / `next` may be null (clears / no marks, e.g. at the last step).
+   */
+  show(step, next = null) {
+    this.marks.innerHTML = '';
+    if (next) {
+      for (const n of next.notes) {
+        const k = this.keys.get(n.midi);
+        if (!k) continue;
+        const m = document.createElement('div');
+        m.className = 'mark ' + n.hand;
+        m.dataset.midi = n.midi;
+        // Centered under the key: left edge + half the width (both in % of the keyboard).
+        m.style.left = (parseFloat(k.style.left) + parseFloat(k.style.width) / 2) + '%';
+        m.innerHTML = '<svg viewBox="0 0 12 8"><polyline points="1.5,7 6,1.5 10.5,7"/></svg>';
+        this.marks.appendChild(m);
+      }
+    }
     for (const k of this.keys.values()) {
       if (k.className.includes(' on') || k.className.includes(' held')) {
         k.classList.remove('on', 'held', 'R', 'L');
@@ -738,7 +769,8 @@ const keyboard = {
    */
   fitHeight() {
     const whiteW = this.scroller.clientWidth * this.zoom() / WHITE_COUNT;
-    const room = this.scroller.clientHeight - (this.zoom() > 1 ? 8 : 0);   // leave room for the scrollbar
+    // Leave room for the "^" strip and, when zoomed, the scrollbar.
+    const room = this.scroller.clientHeight - MARK_STRIP - (this.zoom() > 1 ? 8 : 0);
     this.inner.style.height = Math.round(Math.min(room, whiteW * KEY_RATIO)) + 'px';
   },
 
@@ -1082,7 +1114,7 @@ const app = {
   render() {
     this.rendered = true;
     const s = this.steps[this.cur];
-    keyboard.show(s || null);
+    keyboard.show(s || null, this.steps[this.cur + 1] || null);
     $('play').disabled = !s;
     if (!s) {                                            // song could not be opened
       $('pos').textContent = 'Kein Stück';

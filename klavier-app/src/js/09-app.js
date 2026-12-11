@@ -163,7 +163,7 @@ const app = {
   render() {
     this.rendered = true;
     const s = this.steps[this.cur];
-    keyboard.show(s || null);
+    keyboard.show(s || null, this.steps[this.cur + 1] || null);
     $('play').disabled = !s;
     if (!s) {                                            // song could not be opened
       $('pos').textContent = 'Kein Stück';

@@ -99,6 +99,20 @@ function hangingMidi() {
   await page.click('#prev');
   ok(await page.textContent('#pos') === 'Takt 1 · Schritt 1 von 549', 'Zurück moves back to step 1');
 
+  // "^" marks below the keyboard: the keys of the NEXT step, in the hand's color.
+  const marks = async () => page.$$eval('#marks .mark', m => m.map(x => x.className.split(' ')[1] + x.dataset.midi).join(' '));
+  ok(await marks() === 'R61', 'step 1: "^" under C#4 (next step, right hand)', await marks());
+  await kh(() => __kh.app.go(__kh.app.steps.map(s => s.bar).lastIndexOf(4)));       // last step of bar 4; next: bar 5 = F#1+F#2 left, A3 right
+  ok(await marks() === 'L30 L42 R57', 'before bar 5: "^" under F#1, F#2 (left) and A3 (right)', await marks());
+  const under = await kh(() => {
+    const m = document.querySelector('#marks .mark[data-midi="57"]').getBoundingClientRect(), k = __kh.keyboard.keys.get(57).getBoundingClientRect();
+    return Math.abs((m.left + m.right) / 2 - (k.left + k.right) / 2) < 1 && m.top >= k.bottom;
+  });
+  ok(under, '"^" sits centered below its key');
+  await kh(() => __kh.app.go(__kh.app.steps.length - 1));
+  ok(await marks() === '', 'last step: no "^"');
+  await kh(() => __kh.app.go(0));
+
   // A tied over two bars: in bar 4 (first note C#4 on beat 2) the left hand A1/A2 is held.
   const bar4 = await kh(() => {
     const i = __kh.app.steps.findIndex(s => s.bar === 4);
@@ -134,6 +148,8 @@ function hangingMidi() {
 
   // --- auto play and speed ---
   await kh(() => __kh.app.go(0));
+  const slider = await page.$eval('#speed', e => [e.min, e.max, e.step, e.value].join(','));
+  ok(slider === '20,150,10,100', 'tempo slider: 20 to 150 % in steps of 10', slider);
   await page.fill('#speed', '150');
   await page.dispatchEvent('#speed', 'input');
   ok(await page.textContent('#speed-val') === '150 %', 'speed shows 150 %');

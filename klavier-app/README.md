@@ -4,7 +4,7 @@ Android-App zum Klavierlernen. Sie zeigt eine Klaviatur mit allen 88 Tasten und 
 welche Taste gespielt wird: **rechte Hand blau, linke Hand grün**, gehaltene Töne heller.
 Stücke werden als MIDI- oder MusicXML-Dateien importiert und bleiben in der App gespeichert.
 
-Aktuelle Version: **1.1.0**
+Aktuelle Version: **1.2.0**
 
 ## 1. Bedienung
 
@@ -14,7 +14,7 @@ Aktuelle Version: **1.1.0**
 | 📂 Stück laden | MIDI- oder MusicXML-Datei vom Handy wählen; sie wird geprüft, gespeichert und geöffnet |
 | ◀ Zurück / Weiter ▶ | einen Schritt zurück / vor; die neuen Töne erklingen kurz (höchstens 3 s) |
 | ▶ Start / ⏸ Stopp | automatisch abspielen ab dem aktuellen Schritt; am Ende wieder von vorn |
-| Tempo | 25 % bis 150 % (5 %-Stufen) für das automatische Abspielen und die Tonlänge |
+| Tempo | 20 % bis 150 % in 10er-Schritten für das automatische Abspielen und die Tonlänge |
 | 🔊 Ton an / 🔇 Ton aus | Klang ein-/ausschalten |
 | − 1× + | Zoom der Klaviatur: 1× (alle 88 Tasten), 2×, 3×; vergrößert seitlich mit dem Finger verschiebbar |
 
@@ -24,6 +24,9 @@ Aktuelle Version: **1.1.0**
   Deutsche Notennamen (H statt B, Cis, Fis …), C4 = eingestrichenes c (mittleres C).
 - **Auf der Taste** steht der Notenname als kleines Schild in der Farbe der Hand; bei schwarzen Tasten
   direkt unter der Taste. Jedes C trägt grau seinen Namen (C1 … C8) zur Orientierung.
+- **Nächster Schritt:** Unter der Klaviatur zeigt ein kleines „^“ in der Farbe der Hand auf jede Taste,
+  die im nächsten Schritt angeschlagen wird (Streifen von 14 px unter den Tasten). Beim letzten Schritt
+  gibt es keins.
 - **Zoom folgt:** Ist die Klaviatur vergrößert, rollt sie beim Weiterschalten und Abspielen von selbst zu
   den gespielten Tasten. Passen angeschlagene und gehaltene Tasten nicht zusammen ins Bild, gehen die
   angeschlagenen vor; passen auch die nicht, die der rechten Hand.
@@ -119,7 +122,7 @@ Nur `src/`, `songs/`, `android/app/src/main/java` und `android/app/src/main/res`
 ## 5. Bauen, Testen, Ausliefern
 
 ```bash
-cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 84 passed, 0 failed
+cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 89 passed, 0 failed
 /home/user/claude.ai/klavier-app/build-apk.sh                          # baut Klavierherz.apk
 ```
 
@@ -131,6 +134,9 @@ cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet:
 - Neue Funktionen bekommen eigene Prüfungen in `tests/suite-app.js`.
 
 ## 6. Versionsgeschichte
+
+- **1.2.0** – Tempo-Regler in 10er-Schritten (20–150 %, vorher 25–150 % in 5er-Schritten);
+  „^“ unter der Klaviatur zeigt die Tasten des nächsten Schritts.
 
 - **1.1.0** – Import erweitert: MusicXML (`.musicxml`, `.xml`, `.mxl`), Hände-Dialog (je Spur rechts/links/
   teilen/weglassen, Teilungspunkt wählbar), MIDI-Kanäle als eigene Spuren, „Öffnen mit“ und „Teilen“ aus

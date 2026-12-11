@@ -1,6 +1,7 @@
 // ---------------------------------------------------------------------------
 // Keyboard: all 88 keys (A0 to C8). Struck keys are filled in the hand's color
 // (right = blue, left = green), held keys get a lighter shade of it.
+// Below the keyboard a small "^" in the hand's color points at the keys of the NEXT step.
 // Zoom 1x/2x/3x widens the keyboard; it then scrolls sideways (by finger) and
 // follows the played keys by itself.
 // ---------------------------------------------------------------------------
@@ -9,11 +10,14 @@ const ZOOMS = [1, 2, 3];
 const WHITE_COUNT = 52;     // white keys on an 88-key piano
 /** White key length : width, as on the 3x view (a real piano is about 6.4). Keeps keys looking like keys at every zoom. */
 const KEY_RATIO = 5;
+/** Height in px of the strip below the keys that holds the "^" marks of the next step (see #marks in style.css). */
+const MARK_STRIP = 14;
 
 const keyboard = {
   scroller: null,           // #kbd-scroll: the visible window
   inner: null,              // #kbd: the full keyboard, width = zoom * 100 %
   keys: new Map(),          // midi -> key element
+  marks: null,              // #marks: strip below the keys for the next-step "^" marks
   zoomIndex: 0,
 
   /** Creates the 88 key elements inside #kbd. */
@@ -43,12 +47,32 @@ const keyboard = {
       this.inner.appendChild(k);
       this.keys.set(m, k);
     }
+    this.marks = document.createElement('div');
+    this.marks.id = 'marks';
+    this.inner.appendChild(this.marks);
     this.applyZoom();
     window.addEventListener('resize', () => this.fitHeight());
   },
 
-  /** Shows one step: its new notes struck, its held notes lighter. `step` may be null (clears). */
-  show(step) {
+  /**
+   * Shows one step: its new notes struck, its held notes lighter, and a "^" below every key
+   * of the `next` step. `step` / `next` may be null (clears / no marks, e.g. at the last step).
+   */
+  show(step, next = null) {
+    this.marks.innerHTML = '';
+    if (next) {
+      for (const n of next.notes) {
+        const k = this.keys.get(n.midi);
+        if (!k) continue;
+        const m = document.createElement('div');
+        m.className = 'mark ' + n.hand;
+        m.dataset.midi = n.midi;
+        // Centered under the key: left edge + half the width (both in % of the keyboard).
+        m.style.left = (parseFloat(k.style.left) + parseFloat(k.style.width) / 2) + '%';
+        m.innerHTML = '<svg viewBox="0 0 12 8"><polyline points="1.5,7 6,1.5 10.5,7"/></svg>';
+        this.marks.appendChild(m);
+      }
+    }
     for (const k of this.keys.values()) {
       if (k.className.includes(' on') || k.className.includes(' held')) {
         k.classList.remove('on', 'held', 'R', 'L');
@@ -99,7 +123,8 @@ const keyboard = {
    */
   fitHeight() {
     const whiteW = this.scroller.clientWidth * this.zoom() / WHITE_COUNT;
-    const room = this.scroller.clientHeight - (this.zoom() > 1 ? 8 : 0);   // leave room for the scrollbar
+    // Leave room for the "^" strip and, when zoomed, the scrollbar.
+    const room = this.scroller.clientHeight - MARK_STRIP - (this.zoom() > 1 ? 8 : 0);
     this.inner.style.height = Math.round(Math.min(room, whiteW * KEY_RATIO)) + 'px';
   },
 
