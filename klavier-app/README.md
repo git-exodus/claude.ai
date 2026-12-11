@@ -4,15 +4,15 @@ Android-App zum Klavierlernen. Sie zeigt eine Klaviatur mit allen 88 Tasten und 
 welche Taste gespielt wird: **rechte Hand blau, linke Hand grün**, gehaltene Töne heller.
 Stücke werden als MIDI- oder MusicXML-Dateien importiert und bleiben in der App gespeichert.
 
-Aktuelle Version: **0.5.0**
+Aktuelle Version: **0.6.0**
 
 ## 1. Bedienung
 
 | Element | Funktion |
 |---|---|
-| Auswahlfeld oben | Stück wählen, in Gruppen: „Stücke“, „Extra: Kurze Melodien“, „Geladene Stücke“ (importierte) |
+| Auswahlfeld oben | Stück wählen, in Gruppen: „Stücke“, „Extra: Kurze Melodien“, „Extra: Melodien“, „Geladene Stücke“ (importierte) |
 | 📂 Stück laden | MIDI- oder MusicXML-Datei vom Handy wählen; sie wird geprüft, gespeichert und geöffnet |
-| ⏮ Anfang | Abspielen anhalten und zu Schritt 1 springen |
+| ⏮ Anfang | Abspielen anhalten und zu Schritt 1 springen (auf schmalen Handys unter 720 px nur ⏮; dort fehlt auch das Wort „Tempo“) |
 | ◀ Zurück / Weiter ▶ | einen Schritt zurück / vor; die neuen Töne erklingen kurz (höchstens 3 s) |
 | ▶ Start / ⏸ Stopp | automatisch abspielen ab dem aktuellen Schritt; am Ende wieder von vorn |
 | Tempo | 20 % bis 150 % in 10er-Schritten für das automatische Abspielen und die Tonlänge |
@@ -97,7 +97,7 @@ ungenau; solche Stücke werden von Hand übertragen (wie „Herbstliebe“).
 ## 3. Eingebaute Stücke
 
 Reihenfolge, angezeigte Namen und Gruppe stehen in `songs/songs.json` (`[{"file": "x.mid", "title": "X"}]`,
-mit `"group": "extra"` für die kurzen Melodien).
+mit `"group": "extra"` für die kurzen Melodien, `"group": "melodie"` für die Melodien).
 Eine `.mid` in `songs/`, die dort fehlt, kommt ans Ende; ihr Name ist der Dateiname mit großem
 Anfangsbuchstaben.
 
@@ -138,6 +138,24 @@ Anfangsbuchstaben.
 - Mit einfacher linker Hand: Zwei Hände, Schaukel, Regentag, Morgenrot, Abschiedsbrief, Nachtfalter,
   Kerzenschein, Hirtenlied, Graue Wolken, Kleine Fanfare, Am See, Zwielicht, Sonnenuhr, Schneeflocken,
   Gute Nacht, Klavier.
+
+**Extra: Melodien** (`songs/mel-*.mid`, 50 eigene, 8–9 Takte, beide Hände, 15–50 Schritte, Niveau wie
+„Zwielicht“):
+
+- 35 Lieder in verschiedenen Tonarten und Takten (Walzer 3/4, 4/4, 6/8): Herbstwind, Kleiner Bach,
+  Mondlicht über dem Dorf, Spiegelsee, Wanderlied, Regenbogen, Schattenspiel, Turmuhr, Fernweh,
+  Laternenfest, Nachtzug, Sommerabend, Kleine Uhr, Weidenbaum, Lichtung, Federleicht, Eisblumen,
+  Hügelland, Kaminfeuer, Dämmerstunde, Möwenflug, Wolkenschiff, Morgentau, Sternschnuppe, Altes Foto,
+  Fischerboot, Brunnenplatz, Nebelhorn, Ballonfahrt, Ritterburg, Hirsch im Wald, Seidenfaden, Kirschblüte,
+  Schaukelstuhl, Feierabend.
+- 15 langsame, gefühlvolle Klavierstücke mit gebrochenen Akkorden in der linken Hand, in der Art
+  melancholischer Spiele-Klavierballaden (eigene Melodien, nichts übernommen): Ruinen im Abendrot,
+  Letzte Fähre, Leuchtfeuer am Meer, Blaue Erinnerung, Stille Ebene, Wasser und Stein, Funken im Dunkel,
+  Am alten Pier, Glockenblumen, Nachtlicht, Über den Wolken, Sand der Zeit, Leises Versprechen,
+  Heimkehr der Vögel, Was bleibt.
+- Doppelt-Prüfung beim Erzeugen (nicht in `run.sh`): kein Titel doppelt; keine zwei Stücke mit gleichem
+  Anfang (erste 7 Töne gleich geformt) oder einer gemeinsamen Phrase von 8 Tönen mit gleichen Abständen
+  und Längen, in jeder Tonart. `run.sh` prüft die Titel.
 
 **Handspanne:** In keinem eingebauten Stück liegen angeschlagene und noch gehaltene Tasten einer Hand
 weiter als 8 weiße Tasten (eine Oktave) auseinander (Test in `run.sh`). Dafür wurden in 0.5.0 die
@@ -182,7 +200,7 @@ Nur `src/`, `songs/`, `android/app/src/main/java` und `android/app/src/main/res`
 ## 5. Bauen, Testen, Ausliefern
 
 ```bash
-cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 115 passed, 0 failed
+cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 118 passed, 0 failed
 /home/user/claude.ai/klavier-app/build-apk.sh                          # baut Klavierherz.apk
 ```
 
@@ -198,6 +216,10 @@ cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet:
 Ab 0.5.0 zählt die Version unter 1.0, weil die App noch nicht fertig ist. Die früheren Versionen
 1.0.0–1.3.0 heißen jetzt 0.1–0.4. Der interne Android-`versionCode` steigt trotzdem weiter (0.5.0 = 5),
 damit sich die neue APK über die alte installieren lässt.
+
+- **0.6.0** – 50 neue eigene Melodien in der Gruppe „Extra: Melodien“ (35 Lieder, 15 langsame
+  Klavierballaden), geprüft auf Dopplungen; Tempo-Zahl sitzt direkt am Regler und wird nicht mehr
+  abgeschnitten (vorher zu schmal für „150 %“); auf schmalen Handys passt die Knopfleiste in eine Zeile.
 
 - **0.5.0** – Knopf „⏮ Anfang“; Schleife zwischen zwei Schritten (Knopf und zwei Felder in der Infozeile,
   leuchtet und dreht sich, solange sie an ist); vergrößerte Klaviatur von Hand verschiebbar, ohne dass

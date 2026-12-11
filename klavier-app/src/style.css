@@ -42,11 +42,18 @@ button { padding: 8px 10px; }
 #loop-box.on input { background: #4a2a3c; box-shadow: 0 0 0 1px #ff6b8b; }
 @keyframes loop-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,139,.0); } 50% { box-shadow: 0 0 10px 2px rgba(255,107,139,.75); } }
 @keyframes loop-spin { to { transform: rotate(360deg); } }
+/* Narrow phones: "Anfang" and "Tempo" as symbol/slider only, tighter buttons, so the row still fits. */
+@media (max-width: 720px) {
+  #start .lbl, #speed-box .lbl { display: none; }
+  #controls { gap: 6px; }
+  #prev, #next { min-width: 0; }
+  #play { min-width: 84px; }
+}
 #play { min-width: 96px; background: #4c7be0; }
 #play.active { background: #c8456a; }
-#speed-box { display: flex; align-items: center; gap: 6px; font-size: 14px; flex: 1; min-width: 130px; }
-#speed { flex: 1; min-width: 80px; accent-color: #ff6b8b; }
-#speed-val { width: 46px; flex-shrink: 0; text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#speed-box { display: flex; align-items: center; gap: 4px; font-size: 14px; flex: 1; min-width: 0; }
+#speed { flex: 1; min-width: 50px; margin: 0; accent-color: #ff6b8b; }  /* no default side margins: the % sits close */
+#speed-val { min-width: 48px; flex-shrink: 0; text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums; }
 #sound { width: 44px; padding: 8px 0; }
 #zoom-box { display: flex; align-items: center; gap: 4px; }
 #zoom-box button { width: 38px; padding: 8px 0; }

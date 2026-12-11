@@ -168,6 +168,17 @@ function hangingMidi() {
   await page.fill('#speed', '150');
   await page.dispatchEvent('#speed', 'input');
   ok(await page.textContent('#speed-val') === '150 %', 'speed shows 150 %');
+  // The tempo number sits right next to the slider and is not covered (also on a narrow phone).
+  for (const w of [780, 640]) {
+    await page.setViewportSize({ width: w, height: 360 });
+    const t = await kh(() => {
+      const r = id => document.getElementById(id).getBoundingClientRect();
+      const v = r('speed-val'), sl = r('speed'), snd = r('sound'), el = document.getElementById('speed-val');
+      return { gap: v.left - sl.right, free: snd.left - v.right, fits: el.scrollWidth <= el.clientWidth, oneRow: r('start').top === r('zoom-in').top };
+    });
+    ok(t.gap >= 0 && t.gap <= 8 && t.free >= 0 && t.fits && t.oneRow, 'tempo number next to the slider, fully visible, one control row at ' + w + ' px', JSON.stringify(t));
+  }
+  await page.setViewportSize({ width: 780, height: 360 });
   await page.click('#play');
   ok(await page.textContent('#play') === '⏸ Stopp', 'Start turns into Stopp');
   await page.waitForTimeout(1500);
@@ -276,20 +287,22 @@ function hangingMidi() {
   const allOpts = async () => page.$$eval('#song option', o => o.map(x => x.textContent));
   const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'songs/songs.json'), 'utf8'));
   const titles = index.map(e => e.title);
-  const NB = titles.length, NX = index.filter(e => e.group === 'extra').length;
-  ok(NB === 56 && NX === 30, '56 built-in songs in songs.json, 30 of them extra short melodies', NB + ' / ' + NX);
+  const NB = titles.length, NX = index.filter(e => e.group === 'extra').length, NM = index.filter(e => e.group === 'melodie').length;
+  ok(NB === 106 && NX === 30 && NM === 50, '106 built-in songs in songs.json: 30 short melodies, 50 melodies', NB + ' / ' + NX + ' / ' + NM);
+  ok(new Set(titles).size === NB, 'no song title twice', NB - new Set(titles).size);
   ok(JSON.stringify((await allOpts()).slice(0, NB)) === JSON.stringify(titles), 'built-in songs shown in songs.json order with their titles');
   const groups = await page.$$eval('#song optgroup', g => g.map(x => x.label + ':' + x.children.length).join(' | '));
-  ok(groups === 'Stücke:26 | Extra: Kurze Melodien:30', 'song list grouped: Stücke, Extra: Kurze Melodien', groups);
+  ok(groups === 'Stücke:26 | Extra: Kurze Melodien:30 | Extra: Melodien:50', 'song list grouped: Stücke, Extra: Kurze Melodien, Extra: Melodien', groups);
   const songCheck = await kh(n => {
     const white = m => Math.floor(m / 12) * 7 + [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6][m % 12];
     const broken = [], wide = [], short = [];
     for (let i = 0; i < n; i++) {
       __kh.app.openSong(i);
-      const st = __kh.app.steps, extra = __kh.library.list[i].group === 'extra';
+      const st = __kh.app.steps, g = __kh.library.list[i].group, extra = g === 'extra';
       const has = h => st.some(x => x.notes.some(m => m.hand === h));
       if (!st || !has('R') || (!extra && (st.length < 8 || !has('L')))) broken.push(i);
       if (extra && (st.length < 8 || st.length > 25)) short.push(i + ':' + st.length);
+      if (g === 'melodie' && (st.length < 15 || st.length > 50)) short.push(i + ':' + st.length);
       // Hand span: struck plus still held keys of one hand within 8 white keys (one octave).
       st.forEach((x, k) => { for (const h of ['R', 'L']) {
         const ms = x.notes.concat(x.held).filter(m => m.hand === h).map(m => m.midi);
@@ -300,7 +313,7 @@ function hangingMidi() {
     return { broken, wide, short };
   }, NB);
   ok(songCheck.broken.length === 0, 'every built-in song opens; full pieces have both hands', JSON.stringify(songCheck.broken));
-  ok(songCheck.short.length === 0, 'extra melodies are short: 8 to 25 steps', JSON.stringify(songCheck.short));
+  ok(songCheck.short.length === 0, 'short melodies have 8 to 25 steps, melodies 15 to 50', JSON.stringify(songCheck.short));
   ok(songCheck.wide.length === 0, 'no built-in chord wider than 8 white keys for one hand', JSON.stringify(songCheck.wide.slice(0, 10)));
   await page.selectOption('#song', '0');
 
