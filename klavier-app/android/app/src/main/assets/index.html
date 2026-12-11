@@ -68,14 +68,27 @@ button.off { background: #2a2640; color: #a29cbf; }
 
 #msg { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); background: #000d; color: #fff;
   padding: 10px 16px; border-radius: 10px; font-size: 15px; z-index: 10; max-width: 90%; }
+
+/* Hand dialog: full-screen dim layer, scrollable box (the phone is landscape, so little height). */
+#dlg { position: fixed; inset: 0; background: #000a; display: flex; align-items: center; justify-content: center; z-index: 20; }
+.dlg-box { background: #2a2640; border-radius: 14px; padding: 12px 16px; width: min(560px, 94vw); max-height: 94vh;
+  overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+#dlg-title { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.dlg-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #3b3557; }
+.dlg-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dlg-info b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dlg-info small { color: #a29cbf; }
+.dlg-row select { font-size: 15px; padding: 6px; border-radius: 8px; border: 0; background: #3b3557; color: #fff; }
+.dlg-btns { display: flex; justify-content: flex-end; gap: 10px; }
+#dlg-ok { background: #4c7be0; }
 </style>
 <div id="app">
   <header id="top">
     <span id="logo">♥ Klavierherz</span>
     <select id="song" aria-label="Stück"></select>
     <button id="load">📂 Stück laden</button>
-    <input id="file" type="file" accept=".mid,.midi,.kar,audio/midi,audio/x-midi" hidden>
-    <span id="credit">v1.0.0</span>
+    <input id="file" type="file" accept=".mid,.midi,.kar,.musicxml,.xml,.mxl,audio/midi,audio/x-midi,application/vnd.recordare.musicxml+xml,application/vnd.recordare.musicxml" hidden>
+    <span id="credit">v1.1.0</span>
   </header>
   <div id="info">
     <span id="pos"></span>
@@ -98,6 +111,21 @@ button.off { background: #2a2640; color: #a29cbf; }
   </div>
   <div id="kbd-scroll"><div id="kbd"></div></div>
   <div id="msg" hidden></div>
+  <!-- Hand dialog (08-hands.js): shown on import when the hands are not obvious. -->
+  <div id="dlg" hidden>
+    <div class="dlg-box">
+      <h2 id="dlg-title"></h2>
+      <div id="dlg-rows"></div>
+      <div id="dlg-split-row" class="dlg-row">
+        <div class="dlg-info"><b>Teilen bei</b><small>ab dieser Taste rechte Hand, darunter linke</small></div>
+        <select id="dlg-split"></select>
+      </div>
+      <div class="dlg-btns">
+        <button id="dlg-cancel">Abbrechen</button>
+        <button id="dlg-ok">Übernehmen</button>
+      </div>
+    </div>
+  </div>
 </div>
 <script>
 (() => {
@@ -107,19 +135,23 @@ const BUILTIN_SONGS = [{"name": "Herbstliebe", "data": "TVRoZAAAAAYAAQACAeBNVHJr
 
 /* ===== 01-midi.js ===== */
 // ---------------------------------------------------------------------------
-// MIDI reading: Standard MIDI File (format 0 and 1) -> song with notes per hand.
+// MIDI reading: Standard MIDI File (format 0 and 1) -> score (see 03-score.js).
 // ---------------------------------------------------------------------------
 
-const VERSION = '1.0.0';
+const VERSION = '1.1.0';
 
 /** Lowest and highest key of an 88-key piano (A0 and C8) as MIDI numbers. */
 const KEY_LOW = 21, KEY_HIGH = 108;
-/** Middle C. Single-track files are split here: from C4 up = right hand. */
+/** Middle C; default split point when one track holds both hands. */
 const MIDDLE_C = 60;
+/** MIDI channel 10 (index 9) is reserved for drums. */
+const DRUM_CHANNEL = 9;
 
 /**
- * Parses the bytes of a .mid file.
- * Returns { tpq, tempos: [{tick, usPerQuarter}], timeSig: {num, den}, tracks: [{name, notes: [{tick, end, midi}]}] }.
+ * Parses the bytes of a .mid file into a score:
+ *   { tpq, tempos: [{tick, usPerQuarter}], timeSig: {num, den}, tracks: [{name, drum, notes: [{tick, end, midi}]}] }
+ * A track that uses several channels (typical for format 0) becomes one score track per channel,
+ * so the hands can be told apart. Tracks without notes are dropped.
  * Throws an Error with a German message if the file is no usable MIDI file.
  */
 function parseMidi(bytes) {
@@ -129,96 +161,338 @@ function parseMidi(bytes) {
   const u32 = () => { need(4); const v = (d[p] << 24 | d[p + 1] << 16 | d[p + 2] << 8 | d[p + 3]) >>> 0; p += 4; return v; };
   const u16 = () => { need(2); const v = d[p] << 8 | d[p + 1]; p += 2; return v; };
   const tag = () => { need(4); const s = String.fromCharCode(d[p], d[p + 1], d[p + 2], d[p + 3]); p += 4; return s; };
-  const vlq = () => { let v = 0, b; do { need(1); b = d[p++]; v = v * 128 + (b & 0x7f); } while (b & 0x80); return v; };
+  const vlq = () => { let v = 0, b, i = 0; do { need(1); b = d[p++]; v = v * 128 + (b & 0x7f); } while ((b & 0x80) && ++i < 4); return v; };
 
   if (d.length < 14 || tag() !== 'MThd') throw new Error('Das ist keine MIDI-Datei.');
   const hdrLen = u32();
   const format = u16(), ntracks = u16(), division = u16();
-  p = 8 + hdrLen;
+  p = 8 + Math.max(6, hdrLen);
   if (format > 1) throw new Error('Dieses MIDI-Format (Typ 2) wird nicht unterstützt.');
   if (division & 0x8000) throw new Error('MIDI-Dateien mit SMPTE-Zeitangabe werden nicht unterstützt.');
+  if (!division) throw new Error('Die MIDI-Datei ist beschädigt.');
 
   const tempos = [], tracks = [];
   let timeSig = null;
-  for (let t = 0; t < ntracks && p < d.length; t++) {
-    const id = tag(), len = u32(), endPos = p + len;
-    if (id !== 'MTrk') { p = endPos; continue; }       // skip unknown chunks
-    const track = { name: '', notes: [] };
-    const open = new Map();                             // "channel:key" -> list of open notes (oldest first)
+  for (let t = 0; t < ntracks && p + 8 <= d.length; t++) {
+    const id = tag(), len = u32(), endPos = Math.min(d.length, p + len);   // tolerate a too-long length
+    if (id !== 'MTrk') { p = endPos; continue; }                         // skip unknown chunks
+    let name = '';
+    const byChannel = new Map();                       // channel -> notes
+    const open = new Map();                            // "channel:key" -> open notes (oldest first)
     let tick = 0, status = 0;
     while (p < endPos) {
       tick += vlq();
       need(1);
-      let b = d[p];
-      if (b & 0x80) { status = b; p++; }                // new status byte; otherwise running status
+      const b = d[p];
+      if (b & 0x80) { status = b; p++; }               // new status byte; otherwise running status
       else if (!status) throw new Error('Die MIDI-Datei ist beschädigt.');
       const type = status & 0xf0, ch = status & 0x0f;
-      if (status === 0xff) {                            // meta event
+      if (status === 0xff) {                           // meta event (cancels running status)
         need(1); const mt = d[p++]; const ml = vlq(); need(ml);
         const m = d.subarray(p, p + ml); p += ml;
         if (mt === 0x51 && ml === 3) tempos.push({ tick, usPerQuarter: m[0] << 16 | m[1] << 8 | m[2] });
-        else if (mt === 0x58 && ml >= 2 && !timeSig) timeSig = { num: m[0], den: 2 ** m[1] };
-        else if (mt === 0x03 && !track.name) track.name = new TextDecoder('latin1').decode(m);
+        else if (mt === 0x58 && ml >= 2 && !timeSig && m[0]) timeSig = { num: m[0], den: 2 ** m[1] };
+        else if (mt === 0x03 && !name) name = new TextDecoder('latin1').decode(m).trim();
         else if (mt === 0x2f) break;
         status = 0;
-      } else if (status === 0xf0 || status === 0xf7) {  // sysex
-        const sl = vlq(); p += sl; status = 0;
-      } else if (type === 0xc0 || type === 0xd0) {
-        p += 1;
-      } else {
+      } else if (status === 0xf0 || status === 0xf7) { // sysex
+        const sl = vlq(); need(sl); p += sl; status = 0;
+      } else if (type === 0xc0 || type === 0xd0) {     // program change, channel pressure: 1 data byte
+        need(1); p += 1;
+      } else {                                         // all other channel messages: 2 data bytes
         need(2); const k = d[p], v = d[p + 1]; p += 2;
         const key = ch + ':' + k;
         if (type === 0x90 && v > 0) {
           const n = { tick, end: tick, midi: k };
-          track.notes.push(n);
+          if (!byChannel.has(ch)) byChannel.set(ch, []);
+          byChannel.get(ch).push(n);
           if (!open.has(key)) open.set(key, []);
           open.get(key).push(n);
-        } else if (type === 0x80 || type === 0x90) {      // note off (or note on with velocity 0)
+        } else if (type === 0x80 || type === 0x90) {     // note off (or note on with velocity 0)
           const list = open.get(key);
           if (list && list.length) list.shift().end = tick;
         }
       }
     }
-    for (const list of open.values()) for (const n of list) n.end = Math.max(n.tick, tick);  // never closed
+    // Notes never closed (missing note off, or a zero-length note written as "off" before "on")
+    // get one quarter, not the rest of the track.
+    for (const list of open.values()) for (const n of list) n.end = Math.min(Math.max(n.tick, tick), n.tick + division);
     p = endPos;
-    if (track.notes.length) tracks.push(track);
+    const chans = [...byChannel.keys()].sort((a, b) => a - b);
+    for (const ch of chans) {
+      const label = (name || 'Spur ' + (t + 1)) + (chans.length > 1 ? ' · Kanal ' + (ch + 1) : '');
+      tracks.push({ name: label, drum: ch === DRUM_CHANNEL, notes: byChannel.get(ch) });
+    }
   }
   if (!tracks.length) throw new Error('In der MIDI-Datei sind keine Noten.');
   tempos.sort((a, b) => a.tick - b.tick);
   return { tpq: division, tempos, timeSig: timeSig || { num: 4, den: 4 }, tracks };
 }
 
-/**
- * Turns a parsed MIDI file into a song:
- *   track 1 with notes = right hand, every further track = left hand;
- *   a file with only one track is split at middle C (C4 and up = right hand).
- * Each note gets sec/endSec (seconds at 100 % speed) and hand 'R' or 'L'.
- */
-function songFromMidi(midi, name) {
-  const notes = [];
-  midi.tracks.forEach((tr, i) => {
-    for (const n of tr.notes) {
-      if (n.midi < KEY_LOW || n.midi > KEY_HIGH) continue;   // not on an 88-key piano
-      const hand = midi.tracks.length === 1 ? (n.midi >= MIDDLE_C ? 'R' : 'L') : (i === 0 ? 'R' : 'L');
-      notes.push({ tick: n.tick, end: Math.max(n.end, n.tick + 1), midi: n.midi, hand });
-    }
-  });
-  if (!notes.length) throw new Error('Keine Noten im Tastenbereich des Klaviers.');
-  notes.sort((a, b) => a.tick - b.tick || a.midi - b.midi);
-  const toSec = tickToSeconds(midi.tpq, midi.tempos);
-  for (const n of notes) { n.sec = toSec(n.tick); n.endSec = toSec(n.end); }
-  const ticksPerBar = midi.tpq * 4 * midi.timeSig.num / midi.timeSig.den;
-  return { name, notes, tpq: midi.tpq, ticksPerBar, timeSig: midi.timeSig };
+/* ===== 02-musicxml.js ===== */
+// ---------------------------------------------------------------------------
+// MusicXML reading: .musicxml/.xml (plain) and .mxl (zip-compressed) -> score.
+// Each staff of each part becomes one score track; for a piano part with two
+// staves that is "oben" (right hand) and "unten" (left hand).
+// ---------------------------------------------------------------------------
+
+/** Ticks per quarter used for scores made from MusicXML. */
+const XML_TPQ = 480;
+
+/** Tells the file kind from its first bytes: 'midi', 'mxl', 'xml' or null. */
+function detectKind(bytes) {
+  const d = bytes;
+  if (d.length >= 4 && d[0] === 0x4d && d[1] === 0x54 && d[2] === 0x68 && d[3] === 0x64) return 'midi';   // "MThd"
+  if (d.length >= 4 && d[0] === 0x50 && d[1] === 0x4b && d[2] === 3 && d[3] === 4) return 'mxl';           // "PK\3\4"
+  const head = decodeXml(d.subarray(0, 4096));                                   // UTF-8 or UTF-16
+  if (/<score-(partwise|timewise)/.test(head) || /^\s*(﻿)?<\?xml/.test(head)) return 'xml';
+  return null;
 }
 
-/** Returns a function tick -> seconds that follows the tempo map (default 120 BPM). */
+/** Reads any supported file into a score. Async because .mxl needs unzipping. */
+async function parseAny(bytes) {
+  const kind = detectKind(bytes);
+  if (kind === 'midi') return parseMidi(bytes);
+  if (kind === 'mxl') return parseMusicXml(await mxlToXml(bytes));
+  if (kind === 'xml') return parseMusicXml(decodeXml(bytes));
+  throw new Error('Unbekanntes Dateiformat. Möglich sind MIDI (.mid) und MusicXML (.musicxml, .mxl).');
+}
+
+/** Decodes XML bytes: UTF-16 if it starts with a byte order mark, else UTF-8. */
+function decodeXml(bytes) {
+  if (bytes[0] === 0xff && bytes[1] === 0xfe) return new TextDecoder('utf-16le').decode(bytes);
+  if (bytes[0] === 0xfe && bytes[1] === 0xff) return new TextDecoder('utf-16be').decode(bytes);
+  return new TextDecoder('utf-8').decode(bytes);
+}
+
+/**
+ * Unpacks an .mxl (zip) file and returns the text of its score.
+ * The score file is named in META-INF/container.xml; without it, the first .xml/.musicxml outside META-INF.
+ */
+async function mxlToXml(bytes) {
+  const files = readZip(bytes);
+  let path = null;
+  const container = files.get('META-INF/container.xml');
+  if (container) {
+    const doc = new DOMParser().parseFromString(decodeXml(await unzipEntry(bytes, container)), 'application/xml');
+    const rf = doc.getElementsByTagName('rootfile')[0];
+    if (rf) path = rf.getAttribute('full-path');
+  }
+  if (!path || !files.has(path)) path = [...files.keys()].find(n => /\.(xml|musicxml)$/i.test(n) && !n.startsWith('META-INF/'));
+  if (!path) throw new Error('In der .mxl-Datei ist keine Partitur.');
+  return decodeXml(await unzipEntry(bytes, files.get(path)));
+}
+
+/** Reads the zip's central directory: Map name -> { method, size, offset }. */
+function readZip(d) {
+  const u16 = i => d[i] | d[i + 1] << 8;
+  const u32 = i => (d[i] | d[i + 1] << 8 | d[i + 2] << 16 | d[i + 3] << 24) >>> 0;
+  let eocd = -1;
+  for (let i = d.length - 22; i >= Math.max(0, d.length - 65557); i--) {
+    if (u32(i) === 0x06054b50) { eocd = i; break; }
+  }
+  if (eocd < 0) throw new Error('Die .mxl-Datei ist beschädigt.');
+  const files = new Map();
+  let p = u32(eocd + 16);
+  for (let n = u16(eocd + 10); n > 0 && p + 46 <= d.length && u32(p) === 0x02014b50; n--) {
+    const nameLen = u16(p + 28), extra = u16(p + 30), comment = u16(p + 32);
+    const name = new TextDecoder('utf-8').decode(d.subarray(p + 46, p + 46 + nameLen));
+    files.set(name, { method: u16(p + 10), size: u32(p + 20), offset: u32(p + 42) });
+    p += 46 + nameLen + extra + comment;
+  }
+  return files;
+}
+
+/** Returns the uncompressed bytes of one zip entry (stored or deflated). */
+async function unzipEntry(d, f) {
+  const u16 = i => d[i] | d[i + 1] << 8;
+  const start = f.offset + 30 + u16(f.offset + 26) + u16(f.offset + 28);
+  const raw = d.subarray(start, start + f.size);
+  if (f.method === 0) return raw;
+  if (f.method !== 8) throw new Error('Die .mxl-Datei ist mit einem unbekannten Verfahren gepackt.');
+  if (typeof DecompressionStream === 'undefined') {
+    throw new Error('Dieses Handy kann .mxl nicht entpacken. Bitte als unkomprimiertes MusicXML (.musicxml) speichern.');
+  }
+  const stream = new Blob([raw]).stream().pipeThrough(new DecompressionStream('deflate-raw'));
+  return new Uint8Array(await new Response(stream).arrayBuffer());
+}
+
+/**
+ * Parses MusicXML text (score-partwise) into a score. Notes carry `bar` (the measure's
+ * position in the file, 1-based; an incomplete first measure – pickup – is bar 0).
+ * Handled: chords, ties, several voices (backup/forward), several staves and parts,
+ * changes of divisions, tempo from <sound tempo>, first time signature.
+ * Not handled (played as written): repeats and jumps; grace and cue notes are skipped.
+ */
+function parseMusicXml(text) {
+  const doc = new DOMParser().parseFromString(text, 'application/xml');
+  if (doc.getElementsByTagName('parsererror').length) throw new Error('Die MusicXML-Datei ist beschädigt.');
+  const root = doc.documentElement;
+  if (root.nodeName === 'score-timewise') throw new Error('MusicXML im Format „timewise“ wird nicht unterstützt.');
+  if (root.nodeName !== 'score-partwise') throw new Error('Das ist keine MusicXML-Partitur.');
+
+  const kids = (el, name) => [...el.children].filter(c => c.nodeName === name);
+  const kid = (el, name) => kids(el, name)[0];
+  const num = (el, name, def) => { const c = el && kid(el, name); const v = c ? parseFloat(c.textContent) : NaN; return isNaN(v) ? def : v; };
+  const STEP = { C: 0, D: 2, E: 4, F: 5, G: 7, A: 9, B: 11 };
+
+  const partNames = new Map();
+  for (const sp of doc.getElementsByTagName('score-part')) {
+    const pn = kid(sp, 'part-name');
+    partNames.set(sp.getAttribute('id'), pn ? pn.textContent.trim() : '');
+  }
+
+  const tempos = new Map();          // tick -> usPerQuarter (first part that sets it wins)
+  let timeSig = null;
+  const tracks = [];
+  const parts = kids(root, 'part');
+  parts.forEach((part, pi) => {
+    const partName = partNames.get(part.getAttribute('id')) || (parts.length > 1 ? 'Stimme ' + (pi + 1) : 'Klavier');
+    const staves = new Map();        // staff number -> notes
+    const open = new Map();          // "staff:midi" -> note waiting for its tie stop
+    // Positions are kept unrounded (tuplets give fractions of a tick); notes get rounded ticks.
+    let divisions = 1, pos = 0, staffCount = 1;
+    const ticks = dur => dur * XML_TPQ / divisions;
+    const measures = kids(part, 'measure');
+    let bar = measures[0] && measures[0].getAttribute('implicit') === 'yes' ? 0 : 1;
+    for (const m of measures) {
+      let maxPos = pos, lastStart = pos;
+      const addTempo = s => {
+        const bpm = parseFloat(s.getAttribute('tempo'));
+        const at = Math.round(pos);
+        if (bpm > 0 && !tempos.has(at)) tempos.set(at, Math.round(60e6 / bpm));
+      };
+      for (const el of m.children) {
+        switch (el.nodeName) {
+          case 'attributes': {
+            divisions = num(el, 'divisions', divisions) || divisions;
+            staffCount = num(el, 'staves', staffCount);
+            const t = kid(el, 'time');
+            if (t && !timeSig) {
+              const beats = parseInt(num(t, 'beats', 0)), type = num(t, 'beat-type', 0);
+              if (beats > 0 && type > 0) timeSig = { num: beats, den: type };
+            }
+            break;
+          }
+          case 'direction': for (const s of el.getElementsByTagName('sound')) addTempo(s); break;
+          case 'sound': addTempo(el); break;
+          case 'backup': pos -= ticks(num(el, 'duration', 0)); break;
+          case 'forward': pos += ticks(num(el, 'duration', 0)); maxPos = Math.max(maxPos, pos); break;
+          case 'note': {
+            if (kid(el, 'grace') || kid(el, 'cue')) break;          // no own time; not played
+            const dur = ticks(num(el, 'duration', 0));
+            const chord = !!kid(el, 'chord');
+            const start = chord ? lastStart : pos;
+            if (!chord) lastStart = pos;
+            const pitch = kid(el, 'pitch');
+            if (pitch && !kid(el, 'rest')) {
+              const step = STEP[(kid(pitch, 'step') || {}).textContent];
+              const midi = 12 * (num(pitch, 'octave', 4) + 1) + (step ?? 0) + Math.round(num(pitch, 'alter', 0));
+              const staff = num(el, 'staff', 1);
+              const types = [...el.getElementsByTagName('tie'), ...el.getElementsByTagName('tied')].map(t => t.getAttribute('type'));
+              const key = staff + ':' + midi;
+              // A tie started on the same key that ends exactly here continues into this note.
+              // The tie's "stop" mark is not required: some files leave it out.
+              const o = open.get(key);
+              let n;
+              if (o && Math.abs(o.endRaw - start) < 0.5) {
+                n = o.n;
+                o.endRaw = start + dur;
+                n.end = Math.round(o.endRaw);
+              } else {
+                n = { tick: Math.round(start), end: Math.round(start + dur), midi, bar };
+                if (!staves.has(staff)) staves.set(staff, []);
+                staves.get(staff).push(n);
+              }
+              if (types.includes('start')) open.set(key, { n, endRaw: start + dur }); else open.delete(key);
+            }
+            if (!chord) pos += dur;
+            maxPos = Math.max(maxPos, pos, start + dur);
+            break;
+          }
+        }
+      }
+      pos = maxPos;                                               // next measure starts after the longest voice
+      bar++;
+    }
+    const nums = [...staves.keys()].sort((a, b) => a - b);
+    for (const s of nums) {
+      let label = partName;
+      if (staffCount > 1 || nums.length > 1) label += nums.length === 2 ? (s === nums[0] ? ' · oben' : ' · unten') : ' · System ' + s;
+      tracks.push({ name: label, drum: false, notes: staves.get(s) });
+    }
+  });
+  if (!tracks.length) throw new Error('In der MusicXML-Datei sind keine Noten.');
+  return {
+    tpq: XML_TPQ,
+    tempos: [...tempos].sort((a, b) => a[0] - b[0]).map(([tick, usPerQuarter]) => ({ tick, usPerQuarter })),
+    timeSig: timeSig || { num: 4, den: 4 },
+    tracks,
+  };
+}
+
+/* ===== 03-score.js ===== */
+// ---------------------------------------------------------------------------
+// Score -> song. A score is the neutral form every import is turned into:
+//   { tpq, tempos: [{tick, usPerQuarter}], timeSig: {num, den},
+//     tracks: [{ name, drum, notes: [{tick, end, midi, bar?}] }] }
+// The hand assignment says per track: 'R' right, 'L' left, 'S' split at `split`
+// (from the split key up = right), 'X' leave out.
+// ---------------------------------------------------------------------------
+
+/** Labels of the assignment choices, as shown in the hand dialog. */
+const HAND_CHOICES = [['R', 'Rechte Hand'], ['L', 'Linke Hand'], ['S', 'Beide (teilen)'], ['X', 'Weglassen']];
+
+/**
+ * Default assignment: one track -> split at middle C; otherwise the first non-drum track
+ * right, every further one left; drum tracks left out.
+ */
+function defaultHands(score) {
+  if (score.tracks.length === 1) return { assign: ['S'], split: MIDDLE_C };
+  let right = false;
+  const assign = score.tracks.map(t => {
+    if (t.drum) return 'X';
+    if (!right) { right = true; return 'R'; }
+    return 'L';
+  });
+  return { assign, split: MIDDLE_C };
+}
+
+/** True when the hands are obvious (exactly two tracks, no drums): then the import asks nothing. */
+function handsAreClear(score) {
+  return score.tracks.length === 2 && !score.tracks.some(t => t.drum);
+}
+
+/**
+ * Makes the playable song from a score and an assignment. Each note gets hand, sec and endSec
+ * (seconds at 100 % speed). Notes outside the 88 keys are dropped.
+ */
+function songFromScore(score, name, hands) {
+  const notes = [];
+  score.tracks.forEach((tr, i) => {
+    const a = hands.assign[i] || 'X';
+    if (a === 'X') return;
+    for (const n of tr.notes) {
+      if (n.midi < KEY_LOW || n.midi > KEY_HIGH) continue;
+      const hand = a === 'S' ? (n.midi >= hands.split ? 'R' : 'L') : a;
+      notes.push({ tick: n.tick, end: Math.max(n.end, n.tick + 1), midi: n.midi, hand, bar: n.bar });
+    }
+  });
+  if (!notes.length) throw new Error('Keine Noten zum Spielen (alle Spuren weggelassen oder außerhalb der Klaviatur).');
+  notes.sort((a, b) => a.tick - b.tick || a.midi - b.midi);
+  const toSec = tickToSeconds(score.tpq, score.tempos);
+  for (const n of notes) { n.sec = toSec(n.tick); n.endSec = toSec(n.end); }
+  const ticksPerBar = score.tpq * 4 * score.timeSig.num / score.timeSig.den;
+  return { name, notes, tpq: score.tpq, ticksPerBar, timeSig: score.timeSig };
+}
+
+/** Returns a function tick -> seconds that follows the tempo map (default 120 quarters per minute). */
 function tickToSeconds(tpq, tempos) {
   const segs = [{ tick: 0, us: 500000, sec: 0 }];
   for (const t of tempos) {
     const last = segs[segs.length - 1];
-    const sec = last.sec + (t.tick - last.tick) * last.us / tpq / 1e6;
-    if (t.tick === last.tick) last.us = t.usPerQuarter;
-    else segs.push({ tick: t.tick, us: t.usPerQuarter, sec });
+    if (t.tick === last.tick) { last.us = t.usPerQuarter; continue; }
+    segs.push({ tick: t.tick, us: t.usPerQuarter, sec: last.sec + (t.tick - last.tick) * last.us / tpq / 1e6 });
   }
   return tick => {
     let s = segs[0];
@@ -227,7 +501,38 @@ function tickToSeconds(tpq, tempos) {
   };
 }
 
-/* ===== 02-steps.js ===== */
+/** Short summary of a track for the hand dialog, e.g. "123 Noten · C3 bis G5". */
+function trackSummary(t) {
+  if (!t.notes.length) return 'keine Noten';
+  let lo = 127, hi = 0;
+  for (const n of t.notes) { lo = Math.min(lo, n.midi); hi = Math.max(hi, n.midi); }
+  return t.notes.length + ' Noten · ' + noteName(lo) + ' bis ' + noteName(hi) + (t.drum ? ' · Schlagzeug' : '');
+}
+
+/** Compact form of a score for storage: notes as flat number arrays [tick, end, midi, bar(-1 = none), ...]. */
+function packScore(s) {
+  return {
+    tpq: s.tpq, tempos: s.tempos, timeSig: s.timeSig,
+    tracks: s.tracks.map(t => ({ name: t.name, drum: t.drum, n: t.notes.flatMap(n => [n.tick, n.end, n.midi, n.bar ?? -1]) })),
+  };
+}
+
+function unpackScore(p) {
+  return {
+    tpq: p.tpq, tempos: p.tempos || [], timeSig: p.timeSig || { num: 4, den: 4 },
+    tracks: p.tracks.map(t => {
+      const notes = [];
+      for (let i = 0; i + 3 < t.n.length; i += 4) {
+        const n = { tick: t.n[i], end: t.n[i + 1], midi: t.n[i + 2] };
+        if (t.n[i + 3] >= 0) n.bar = t.n[i + 3];
+        notes.push(n);
+      }
+      return { name: t.name, drum: !!t.drum, notes };
+    }),
+  };
+}
+
+/* ===== 04-steps.js ===== */
 // ---------------------------------------------------------------------------
 // Steps: the song cut into the moments where at least one new key is struck.
 // "Weiter"/"Zurück" move from step to step; auto play walks through them in time.
@@ -246,7 +551,12 @@ function buildSteps(song) {
     if (last && n.tick - last.tick <= tol) last.notes.push(n);
     else steps.push({ tick: n.tick, sec: n.sec, notes: [n], held: [] });
   }
-  for (const s of steps) s.bar = Math.floor(s.tick / song.ticksPerBar + 1e-9) + 1;
+  // Bar number: taken from the notes if the import knows it (MusicXML, also handles pickups),
+  // else counted from the time signature.
+  for (const s of steps) {
+    const known = s.notes.find(n => n.bar !== undefined);
+    s.bar = known ? known.bar : Math.floor(s.tick / song.ticksPerBar + 1e-9) + 1;
+  }
   // A note is "held" in every later step that starts before the note ends.
   for (let i = 0; i < steps.length; i++) {
     for (const n of steps[i].notes) {
@@ -264,7 +574,7 @@ function noteName(midi, withOctave = true) {
 /** True for the black keys. */
 function isBlack(midi) { return [1, 3, 6, 8, 10].includes(midi % 12); }
 
-/* ===== 03-audio.js ===== */
+/* ===== 05-audio.js ===== */
 // ---------------------------------------------------------------------------
 // Sound: a simple synthesized piano-like tone (a few harmonics, fading out).
 // No sound files; everything is made with the Web Audio API.
@@ -326,7 +636,7 @@ const audio = {
   },
 };
 
-/* ===== 04-keyboard.js ===== */
+/* ===== 06-keyboard.js ===== */
 // ---------------------------------------------------------------------------
 // Keyboard: all 88 keys (A0 to C8). Struck keys are filled in the hand's color
 // (right = blue, left = green), held keys get a lighter shade of it.
@@ -452,59 +762,73 @@ const keyboard = {
   },
 };
 
-/* ===== 05-library.js ===== */
+/* ===== 07-library.js ===== */
 // ---------------------------------------------------------------------------
 // Song library: built-in songs (songs/*.mid, embedded by build.py as BUILTIN_SONGS)
-// plus imported MIDI files, which are kept in localStorage as base64.
+// plus imported songs, kept in localStorage.
+//
+// Stored form (key klavierherz.songs): [{ name, score: packScore(...), hands: {assign, split} }].
+// Version 1.0 stored [{ name, data: base64 MIDI }]; such entries are still read.
+// Imports are stored as the compact score (not the original file), so a large
+// MusicXML file takes little space.
 // ---------------------------------------------------------------------------
 
 const STORE_KEY = 'klavierherz.songs';
 
 const library = {
-  /** [{ name, data: base64, builtin }] in display order: built-in first, then imports in load order. */
+  /** [{ name, builtin, score, hands }] in display order: built-in first, then imports in load order. */
   list: [],
 
   load() {
+    this.list = [];
+    for (const s of BUILTIN_SONGS) {
+      try {
+        const score = parseMidi(fromBase64(s.data));
+        this.list.push({ name: s.name, builtin: true, score, hands: defaultHands(score) });
+      } catch (e) { /* a broken built-in file is skipped; the tests catch this */ }
+    }
     let saved = [];
     try { saved = JSON.parse(localStorage.getItem(STORE_KEY) || '[]'); } catch (e) { saved = []; }
-    this.list = BUILTIN_SONGS.map(s => ({ ...s, builtin: true }))
-      .concat(saved.filter(s => s && s.name && s.data).map(s => ({ name: s.name, data: s.data, builtin: false })));
+    if (!Array.isArray(saved)) saved = [];
+    for (const s of saved) {
+      try {
+        if (s.score) this.list.push({ name: s.name, builtin: false, score: unpackScore(s.score), hands: s.hands });
+        else if (s.data) { const score = parseMidi(fromBase64(s.data)); this.list.push({ name: s.name, builtin: false, score, hands: defaultHands(score) }); }
+      } catch (e) { /* unreadable entry: skipped, the rest still loads */ }
+    }
   },
 
   save() {
-    const own = this.list.filter(s => !s.builtin).map(s => ({ name: s.name, data: s.data }));
+    const own = this.list.filter(s => !s.builtin).map(s => ({ name: s.name, score: packScore(s.score), hands: s.hands }));
     localStorage.setItem(STORE_KEY, JSON.stringify(own));
   },
 
-  /** Parses a song entry into { song, steps }. Throws on broken data. */
+  /** Makes the playable { song, steps } of an entry. Throws on unusable data. */
   open(entry) {
-    const song = songFromMidi(parseMidi(fromBase64(entry.data)), entry.name);
+    const song = songFromScore(entry.score, entry.name, entry.hands);
     return { song, steps: buildSteps(song) };
   },
 
   /**
-   * Imports a file's bytes. The name comes from the file name without ".mid"/".midi";
-   * a name already in the list gets " (2)", " (3)" ... appended.
-   * Checks the file first and throws a German error message if it cannot be used.
-   * Returns the index of the new entry.
+   * Adds an imported score under the file name without its extension; a name already in the
+   * list gets " (2)", " (3)" ... appended. Checks that it gives a playable song first.
+   * Returns the index of the new entry. Throws a German message if it cannot be used or saved.
    */
-  add(fileName, bytes) {
-    songFromMidi(parseMidi(bytes), fileName);           // validates; throws on a bad file
-    let base = fileName.replace(/\.(mid|midi|kar)$/i, '').trim() || 'Stück';
+  add(fileName, score, hands) {
+    songFromScore(score, fileName, hands);                       // validates; throws if nothing playable
+    const base = fileName.replace(/\.(mid|midi|kar|musicxml|xml|mxl)$/i, '').trim() || 'Stück';
     let name = base, i = 2;
     while (this.list.some(s => s.name === name)) name = base + ' (' + (i++) + ')';
-    this.list.push({ name, data: toBase64(bytes), builtin: false });
-    this.save();
+    this.list.push({ name, builtin: false, score, hands });
+    try {
+      this.save();
+    } catch (e) {
+      this.list.pop();
+      throw new Error('Der Speicher der App ist voll. Das Stück wurde nicht gespeichert.');
+    }
     return this.list.length - 1;
   },
 };
-
-function toBase64(bytes) {
-  let s = '';
-  const d = new Uint8Array(bytes);
-  for (let i = 0; i < d.length; i += 0x8000) s += String.fromCharCode.apply(null, d.subarray(i, i + 0x8000));
-  return btoa(s);
-}
 
 function fromBase64(b64) {
   const s = atob(b64), d = new Uint8Array(s.length);
@@ -512,10 +836,92 @@ function fromBase64(b64) {
   return d;
 }
 
-/* ===== 06-app.js ===== */
+/* ===== 08-hands.js ===== */
+// ---------------------------------------------------------------------------
+// Hand dialog: asked on import when the hands are not obvious (one track, more
+// than two tracks, or drums). Per track: right / left / both (split) / leave out,
+// plus the split key when any track is split.
+// ---------------------------------------------------------------------------
+
+const handsDialog = {
+  resolve: null,          // pending promise's resolve while the dialog is open
+
+  isOpen() { return !$('dlg').hidden; },
+
+  /** Opens the dialog for `score` with `hands` preselected. Resolves to the chosen hands, or null on cancel. */
+  ask(score, hands, title) {
+    if (this.resolve) this.close(null);
+    $('dlg-title').textContent = title;
+    const rows = $('dlg-rows');
+    rows.innerHTML = '';
+    score.tracks.forEach((t, i) => {
+      const row = document.createElement('div');
+      row.className = 'dlg-row';
+      const info = document.createElement('div');
+      info.className = 'dlg-info';
+      const name = document.createElement('b');
+      name.textContent = t.name || 'Spur ' + (i + 1);
+      const sum = document.createElement('small');
+      sum.textContent = trackSummary(t);
+      info.append(name, sum);
+      const sel = document.createElement('select');
+      sel.dataset.track = i;
+      for (const [v, label] of HAND_CHOICES) {
+        const o = document.createElement('option');
+        o.value = v; o.textContent = label;
+        sel.appendChild(o);
+      }
+      sel.value = hands.assign[i] || 'X';
+      sel.addEventListener('change', () => this.update());
+      row.append(info, sel);
+      rows.appendChild(row);
+    });
+    const split = $('dlg-split');
+    split.innerHTML = '';
+    for (let m = 36; m <= 84; m++) {                 // C2 .. C6
+      const o = document.createElement('option');
+      o.value = m; o.textContent = noteName(m) + (m === MIDDLE_C ? ' (mittleres C)' : '');
+      split.appendChild(o);
+    }
+    split.value = Math.min(84, Math.max(36, hands.split || MIDDLE_C));
+    $('dlg').hidden = false;
+    this.update();
+    return new Promise(res => { this.resolve = res; });
+  },
+
+  /** Current choice from the form. */
+  read() {
+    const assign = [...$('dlg-rows').querySelectorAll('select')].map(s => s.value);
+    return { assign, split: +$('dlg-split').value };
+  },
+
+  /** Shows the split row only when needed; OK only when at least one track is played. */
+  update() {
+    const h = this.read();
+    $('dlg-split-row').hidden = !h.assign.includes('S');
+    $('dlg-ok').disabled = h.assign.every(a => a === 'X');
+  },
+
+  close(result) {
+    $('dlg').hidden = true;
+    const r = this.resolve;
+    this.resolve = null;
+    if (r) r(result);
+  },
+
+  init() {
+    $('dlg-ok').addEventListener('click', () => this.close(this.read()));
+    $('dlg-cancel').addEventListener('click', () => this.close(null));
+    $('dlg-split').addEventListener('change', () => this.update());
+  },
+};
+
+/* ===== 09-app.js ===== */
 // ---------------------------------------------------------------------------
 // The app screen: song choice + import, step position, Weiter/Zurück,
 // auto play with speed control, sound on/off, keyboard zoom.
+// Import paths: the "Stück laden" button (file picker) and "Öffnen mit"/"Teilen"
+// from other apps (Android hands the file over via window.__importShared).
 // ---------------------------------------------------------------------------
 
 const $ = id => document.getElementById(id);
@@ -530,6 +936,7 @@ const app = {
 
   init() {
     keyboard.build();
+    handsDialog.init();
     library.load();
     this.fillSongs(0);
     this.openSong(0);
@@ -549,6 +956,8 @@ const app = {
     });
     $('zoom-in').addEventListener('click', () => { keyboard.changeZoom(1); keyboard.follow(this.steps[this.cur]); });
     $('zoom-out').addEventListener('click', () => keyboard.changeZoom(-1));
+    // App sent to the background (home button, screen off): stop auto play and sound.
+    document.addEventListener('visibilitychange', () => { if (document.hidden) this.stop(); });
     this.showSpeed();
   },
 
@@ -577,23 +986,40 @@ const app = {
     this.render();
   },
 
-  /** Reads a picked file, adds it to the library and opens it. */
+  /** Reads a picked file and imports it. */
   importFile(file) {
     $('file').value = '';                                // allows picking the same file again
     if (!file) return;
     const r = new FileReader();
-    r.onload = () => {
-      try {
-        const i = library.add(file.name, new Uint8Array(r.result));
-        this.fillSongs(i);
-        this.openSong(i);
-        this.toast('„' + library.list[i].name + '“ geladen.');
-      } catch (e) {
-        this.toast('Laden fehlgeschlagen: ' + e.message);
-      }
-    };
+    r.onload = () => this.importBytes(file.name, new Uint8Array(r.result));
     r.onerror = () => this.toast('Die Datei konnte nicht gelesen werden.');
     r.readAsArrayBuffer(file);
+  },
+
+  /**
+   * Imports a file's bytes (MIDI or MusicXML): reads it, asks for the hands if they are not
+   * obvious, stores and opens it. Errors end up as a message, nothing is stored then.
+   */
+  async importBytes(fileName, bytes) {
+    if (this.importing) { this.toast('Bitte warten, es wird schon ein Stück geladen.'); return; }
+    this.importing = true;
+    try {
+      const score = await parseAny(bytes);
+      let hands = defaultHands(score);
+      if (!handsAreClear(score)) {
+        this.stop();
+        hands = await handsDialog.ask(score, hands, 'Welche Spur spielt welche Hand? – ' + fileName);
+        if (!hands) return;                              // cancelled
+      }
+      const i = library.add(fileName, score, hands);
+      this.fillSongs(i);
+      this.openSong(i);
+      this.toast('„' + library.list[i].name + '“ geladen.');
+    } catch (e) {
+      this.toast('Laden fehlgeschlagen: ' + e.message);
+    } finally {
+      this.importing = false;
+    }
   },
 
   /** Moves to step `i` (clamped). `back` = moving backwards: earlier tones are silenced first. */
@@ -634,16 +1060,20 @@ const app = {
     this.render();
     this.sing(s);
     const next = this.steps[this.cur + 1];
-    if (!next) { this.timer = setTimeout(() => this.stop(), 300); return; }
+    // At the end: switch back to "Start", but let the last notes ring out.
+    if (!next) { this.timer = setTimeout(() => this.stop(false), 300); return; }
+    // After a stall (e.g. the phone was busy) continue from now instead of rushing through missed steps.
+    if (performance.now() - this.nextAt > 250) this.nextAt = performance.now();
     this.nextAt += (next.sec - s.sec) / this.speed() * 1000;
     this.timer = setTimeout(() => { this.cur++; this.tick(); }, Math.max(0, this.nextAt - performance.now()));
   },
 
-  stop() {
+  /** Ends auto play. `silence` false lets the sounding notes ring out (used at the end of the song). */
+  stop(silence = true) {
     clearTimeout(this.timer);
     if (!this.playing) return;
     this.playing = false;
-    audio.stopAll();
+    if (silence) audio.stopAll();
     $('play').textContent = '▶ Start';
     $('play').classList.remove('active');
   },
@@ -653,7 +1083,13 @@ const app = {
     this.rendered = true;
     const s = this.steps[this.cur];
     keyboard.show(s || null);
-    if (!s) { $('pos').textContent = 'Kein Stück'; $('names').innerHTML = ''; return; }
+    $('play').disabled = !s;
+    if (!s) {                                            // song could not be opened
+      $('pos').textContent = 'Kein Stück';
+      $('names').innerHTML = '';
+      $('prev').disabled = $('next').disabled = true;
+      return;
+    }
     $('pos').textContent = 'Takt ' + s.bar + ' · Schritt ' + (this.cur + 1) + ' von ' + this.steps.length;
     const names = hand => s.notes.filter(n => n.hand === hand).map(n => noteName(n.midi)).join(' ');
     const r = names('R'), l = names('L');
@@ -678,8 +1114,18 @@ const app = {
 
 app.init();
 
+/** Called by the Android app when a file arrives via "Öffnen mit" or "Teilen" (bytes as base64). */
+window.__importShared = (fileName, b64) => app.importBytes(fileName, fromBase64(b64));
+
+/** Android back button: closes the hand dialog if open. Returns true if it handled the press. */
+window.__back = () => {
+  if (handsDialog.isOpen()) { handsDialog.close(null); return true; }
+  return false;
+};
+
 window.__kh = {
-  app, keyboard, library, parseMidi, songFromMidi, buildSteps, noteName, VERSION,
+  app, audio, keyboard, library, handsDialog, parseMidi, parseMusicXml, parseAny, detectKind, songFromScore,
+  defaultHands, handsAreClear, packScore, unpackScore, buildSteps, noteName, VERSION,
   /** Classes of the key `midi`, e.g. "key white on R". */
   keyClass: midi => keyboard.keys.get(midi).className,
 };

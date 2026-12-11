@@ -11,6 +11,7 @@ const { chromium } = require('playwright');
 const ROOT = path.resolve(__dirname, '..');
 const URL = 'file://' + path.join(ROOT, 'android/app/src/main/assets/index.html');
 const MID = path.join(ROOT, 'songs/herbstliebe.mid');
+const FIX = path.join(__dirname, 'fixtures');
 
 let fails = 0;
 function ok(cond, msg, detail = '') {
@@ -33,6 +34,25 @@ function singleTrackMidi() {
   const hdr = [0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 0, 0, 1, 0x01, 0xe0];
   const trk = [0x4d, 0x54, 0x72, 0x6b, 0, 0, 0, ev.length];
   return Buffer.from(hdr.concat(trk, ev));
+}
+
+/** Format-0 MIDI, one track using 3 channels: C3 on channel 1, C5 on channel 2, a drum on channel 10. */
+function channelsMidi() {
+  const ev = [
+    0x00, 0xff, 0x03, 0x05, 0x41, 0x6c, 0x6c, 0x65, 0x73,   // track name "Alles"
+    0x00, 0x90, 48, 80, 0x00, 0x91, 72, 80, 0x00, 0x99, 36, 100,
+    0x83, 0x60, 0x80, 48, 0, 0x00, 0x81, 72, 0, 0x00, 0x89, 36, 0,
+    0x00, 0xff, 0x2f, 0x00,
+  ];
+  const hdr = [0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 0, 0, 1, 0x01, 0xe0];
+  return Buffer.from(hdr.concat([0x4d, 0x54, 0x72, 0x6b, 0, 0, 0, ev.length], ev));
+}
+
+/** MIDI where the first note's "off" comes before its "on" at the same tick (zero length), then a normal note at 960, track ends at 4800. */
+function hangingMidi() {
+  const ev = [0x00, 0x80, 60, 0, 0x00, 0x90, 60, 80, 0x87, 0x40, 0x90, 62, 80, 0x83, 0x60, 0x80, 62, 0, 0xa5, 0x00, 0xff, 0x2f, 0x00];
+  const hdr = [0x4d, 0x54, 0x68, 0x64, 0, 0, 0, 6, 0, 0, 0, 1, 0x01, 0xe0];
+  return Buffer.from(hdr.concat([0x4d, 0x54, 0x72, 0x6b, 0, 0, 0, ev.length], ev));
 }
 
 (async () => {
@@ -133,38 +153,180 @@ function singleTrackMidi() {
   ok(await page.textContent('#sound') === '🔇 Ton aus', 'sound can be switched off');
   await page.click('#sound');
 
+  // --- end of auto play: last notes ring out, button back to Start ---
+  await kh(() => __kh.app.go(__kh.app.steps.length - 2));
+  await page.click('#play');
+  await page.waitForTimeout(1500);   // last step comes after 0.6 s at 150 %, then 0.3 s until "Start"
+  const end = await kh(() => ({ playing: __kh.app.playing, cur: __kh.app.cur, n: __kh.app.steps.length,
+    button: document.querySelector('#play').textContent, voices: __kh.audio.voices.size }));
+  ok(!end.playing && end.cur === end.n - 1 && end.button === '▶ Start', 'auto play stops by itself at the last step', JSON.stringify(end));
+  ok(end.voices > 0, 'last notes keep sounding after the end (not cut off)', end.voices);
+
+  // --- app sent to the background stops auto play ---
+  await kh(() => __kh.app.go(0));
+  await page.click('#play');
+  await page.evaluate(() => { Object.defineProperty(document, 'hidden', { value: true, configurable: true }); document.dispatchEvent(new Event('visibilitychange')); });
+  ok(await kh(() => !__kh.app.playing), 'auto play stops when the app goes to the background');
+  await page.evaluate(() => { Object.defineProperty(document, 'hidden', { value: false, configurable: true }); });
+
   // --- MIDI reading ---
   const single = await kh(b64 => {
     const bytes = Uint8Array.from(atob(b64), c => c.charCodeAt(0));
-    const song = __kh.songFromMidi(__kh.parseMidi(bytes), 'x');
+    const score = __kh.parseMidi(bytes);
+    const song = __kh.songFromScore(score, 'x', __kh.defaultHands(score));
     const steps = __kh.buildSteps(song);
-    return { notes: song.notes.map(n => n.hand + n.midi + '@' + n.sec.toFixed(2) + '-' + n.endSec.toFixed(2)).join(' '), steps: steps.length };
+    return { notes: song.notes.map(n => n.hand + n.midi + '@' + n.sec.toFixed(2) + '-' + n.endSec.toFixed(2)).join(' '), steps: steps.length, clear: __kh.handsAreClear(score) };
   }, singleTrackMidi().toString('base64'));
   ok(single.notes === 'L48@0.00-0.50 R64@0.00-0.50 R60@0.50-1.00', 'single track: split at middle C, running status, velocity-0 off, tempo', single.notes);
   ok(single.steps === 2, 'single track: two steps', single.steps);
+  ok(single.clear === false, 'single track: hands count as unclear (dialog)');
+  const multi = await kh(b64 => {
+    const score = __kh.parseMidi(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+    return { names: score.tracks.map(t => t.name).join('|'), drum: score.tracks.map(t => t.drum).join(','), hands: __kh.defaultHands(score).assign.join('') };
+  }, channelsMidi().toString('base64'));
+  ok(multi.names === 'Alles · Kanal 1|Alles · Kanal 2|Alles · Kanal 10', 'one track with 3 channels becomes 3 tracks', multi.names);
+  ok(multi.drum === 'false,false,true' && multi.hands === 'RLX', 'channel 10 = drums, left out by default', multi.drum + ' ' + multi.hands);
+  const hang = await kh(b64 => __kh.parseMidi(Uint8Array.from(atob(b64), c => c.charCodeAt(0))).tracks[0].notes.map(n => n.tick + '-' + n.end).join(' '), hangingMidi().toString('base64'));
+  ok(hang === '0-480 960-1440', 'note without matching off lasts one quarter, not to the end', hang);
   const bad = await kh(() => { try { __kh.parseMidi(new Uint8Array([1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14])); return 'no error'; } catch (e) { return e.message; } });
   ok(bad === 'Das ist keine MIDI-Datei.', 'non-MIDI data gives a German error', bad);
+  const cut = await kh(b64 => { try { __kh.parseMidi(Uint8Array.from(atob(b64), c => c.charCodeAt(0)).subarray(0, 30)); return 'no error'; } catch (e) { return e.message; } },
+    fs.readFileSync(MID).toString('base64'));
+  ok(cut === 'Die Datei ist unvollständig.' || cut === 'In der MIDI-Datei sind keine Noten.', 'truncated MIDI gives a German error', cut);
+
+  // --- MusicXML reading ---
+  const xmlExpect = 'R76@0-480b0 L45@480-1920b1 R69@480-1440b1 R73@480-1440b1 R76@1440-2400b1 L40@1920-2880b2 R74@2400-2640b2 R73@2640-2880b2 R71@2880-3360b2';
+  const readXml = async (file) => kh(async b64 => {
+    const score = await __kh.parseAny(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+    const song = __kh.songFromScore(score, 'x', __kh.defaultHands(score));
+    const steps = __kh.buildSteps(song);
+    return {
+      notes: song.notes.map(n => n.hand + n.midi + '@' + n.tick + '-' + n.end + 'b' + n.bar).join(' '),
+      names: score.tracks.map(t => t.name).join('|'), clear: __kh.handsAreClear(score),
+      bars: steps.map(s => s.bar).join(','), sec: song.notes[1].sec.toFixed(3), sig: score.timeSig.num + '/' + score.timeSig.den,
+    };
+  }, fs.readFileSync(path.join(FIX, file)).toString('base64'));
+  const x1 = await readXml('piano.musicxml');
+  ok(x1.notes === xmlExpect, 'MusicXML: pitches, chord, tie over bar line, grace skipped, backup/forward', x1.notes);
+  ok(x1.names === 'Klavier · oben|Klavier · unten' && x1.clear, 'MusicXML: two staves = two hands, no dialog needed', x1.names);
+  ok(x1.bars === '0,1,1,2,2,2,2', 'MusicXML: bar numbers incl. pickup bar 0', x1.bars);
+  ok(x1.sec === '0.667' && x1.sig === '3/4', 'MusicXML: tempo 90 and 3/4 read', x1.sec + ' ' + x1.sig);
+  const x2 = await readXml('piano.mxl');
+  ok(x2.notes === xmlExpect, 'MXL (zipped MusicXML) gives the same notes', x2.notes);
+  // Variants found with real scores: UTF-16 file, tie start without a "stop" mark, triplets.
+  const xmlText = fs.readFileSync(path.join(FIX, 'piano.musicxml'), 'utf8');
+  const utf16 = Buffer.concat([Buffer.from([0xff, 0xfe]), Buffer.from(xmlText.replace('encoding="UTF-8"', 'encoding="UTF-16"'), 'utf16le')]);
+  const x3 = await kh(async b64 => {
+    const score = await __kh.parseAny(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+    return score.tracks.flatMap(t => t.notes).length;
+  }, utf16.toString('base64'));
+  ok(x3 === 9, 'MusicXML in UTF-16 is read', x3);
+  const noStop = xmlText.replace('<tie type="stop"/>', '').replace('<tied type="stop"/>', '');
+  const x4 = await kh(t => __kh.parseMusicXml(t).tracks[0].notes.filter(n => n.midi === 76).map(n => n.tick + '-' + n.end).join(' '), noStop);
+  ok(x4 === '0-480 1440-2400', 'tie without "stop" mark still joins the notes', x4);
+  const triplets = `<score-partwise><part-list><score-part id="P"><part-name>T</part-name></score-part></part-list><part id="P"><measure number="1">
+    <attributes><divisions>3</divisions></attributes>` +
+    [60, 62, 64].map(m => `<note><pitch><step>${'CDE'[(m - 60) / 2]}</step><octave>4</octave></pitch><duration>1</duration><time-modification><actual-notes>3</actual-notes><normal-notes>2</normal-notes></time-modification></note>`).join('') +
+    `<note><pitch><step>G</step><octave>4</octave></pitch><duration>2</duration></note></measure></part></score-partwise>`;
+  const x5 = await kh(t => __kh.parseMusicXml(t).tracks[0].notes.map(n => n.tick).join(','), triplets);
+  ok(x5 === '0,160,320,480', 'triplets land on the right ticks', x5);
+  const kinds = await kh(() => [
+    __kh.detectKind(new TextEncoder().encode('MThd')), __kh.detectKind(new Uint8Array([0x50, 0x4b, 3, 4])),
+    __kh.detectKind(new TextEncoder().encode('<?xml version="1.0"?><score-partwise>')), __kh.detectKind(new TextEncoder().encode('hallo')),
+  ].join(','));
+  ok(kinds === 'midi,mxl,xml,', 'file kind detected from content', kinds);
+  const pack = await kh(async b64 => {
+    const score = await __kh.parseAny(Uint8Array.from(atob(b64), c => c.charCodeAt(0)));
+    return JSON.stringify(__kh.unpackScore(JSON.parse(JSON.stringify(__kh.packScore(score))))) === JSON.stringify(score);
+  }, fs.readFileSync(path.join(FIX, 'piano.musicxml')).toString('base64'));
+  ok(pack, 'stored (packed) score unpacks to the same score');
 
   // --- import ---
-  await page.setInputFiles('#file', { name: 'Mein Stück.mid', mimeType: 'audio/midi', buffer: fs.readFileSync(MID) });
-  await page.waitForTimeout(300);
   const opts = async () => page.$$eval('#song option', o => o.map(x => x.textContent));
+  const pick = async (name, buffer) => { await page.setInputFiles('#file', { name, mimeType: 'application/octet-stream', buffer }); await page.waitForTimeout(300); };
+  await pick('Mein Stück.mid', fs.readFileSync(MID));
   ok(JSON.stringify(await opts()) === '["Herbstliebe","Mein Stück"]', 'imported song appears in the list', JSON.stringify(await opts()));
   ok(await page.$eval('#song', s => s.selectedOptions[0].textContent) === 'Mein Stück', 'imported song is opened');
   ok(await page.textContent('#pos') === 'Takt 1 · Schritt 1 von 549', 'imported song has its steps');
   ok((await page.textContent('#msg')).includes('geladen'), 'import shows a message');
-  await page.setInputFiles('#file', { name: 'Mein Stück.mid', mimeType: 'audio/midi', buffer: fs.readFileSync(MID) });
-  await page.waitForTimeout(300);
+  ok(await page.isHidden('#dlg'), 'two-track MIDI: no hand dialog');
+  await pick('Mein Stück.mid', fs.readFileSync(MID));
   ok((await opts())[2] === 'Mein Stück (2)', 'same name again gets "(2)"', (await opts())[2]);
-  await page.setInputFiles('#file', { name: 'kaputt.mid', mimeType: 'audio/midi', buffer: Buffer.from('hallo welt, keine midi') });
-  await page.waitForTimeout(300);
+  await pick('kaputt.mid', Buffer.from('hallo welt, keine midi'));
   ok((await opts()).length === 3, 'broken file is not added');
-  ok((await page.textContent('#msg')).startsWith('Laden fehlgeschlagen'), 'broken file shows an error message', await page.textContent('#msg'));
+  ok((await page.textContent('#msg')).startsWith('Laden fehlgeschlagen: Unbekanntes Dateiformat'), 'broken file shows an error message', await page.textContent('#msg'));
+
+  await pick('Übung.mxl', fs.readFileSync(path.join(FIX, 'piano.mxl')));
+  ok((await opts())[3] === 'Übung' && await page.textContent('#pos') === 'Takt 0 · Schritt 1 von 7', 'MXL import: added and opened, pickup shown as bar 0', await page.textContent('#pos'));
+  await pick('Übung2.musicxml', fs.readFileSync(path.join(FIX, 'piano.musicxml')));
+  ok((await opts())[4] === 'Übung2', 'MusicXML import works', (await opts())[4]);
+
+  // Hand dialog: single-track MIDI -> asked, split row shown, cancel adds nothing.
+  await pick('Einspurig.mid', singleTrackMidi());
+  ok(await page.isVisible('#dlg'), 'single-track MIDI: hand dialog opens');
+  ok(await page.isVisible('#dlg-split-row') && await page.$eval('#dlg-split', s => s.value) === '60', 'split row shown, preset to middle C');
+  ok((await page.textContent('#dlg-title')).includes('Einspurig.mid'), 'dialog names the file');
+  await page.click('#dlg-cancel');
+  ok(await page.isHidden('#dlg') && (await opts()).length === 5, 'Abbrechen closes the dialog and adds nothing');
+  // Again, split at C5 instead: then E4 (64) and C4 (60) are left hand too.
+  await pick('Einspurig.mid', singleTrackMidi());
+  await page.selectOption('#dlg-split', '72');
+  await page.click('#dlg-ok');
+  await page.waitForTimeout(200);
+  const sp = await kh(() => __kh.app.steps.flatMap(s => s.notes).map(n => n.hand + n.midi).join(' '));
+  ok((await opts())[5] === 'Einspurig' && sp === 'L48 L64 L60', 'chosen split point is used', sp);
+  // 3 channels: rows preset R / L / leave out; all "leave out" disables OK; Android back closes.
+  await pick('Band.mid', channelsMidi());
+  const pre = await page.$$eval('#dlg-rows select', s => s.map(x => x.value).join(''));
+  ok(pre === 'RLX', 'dialog preset: right, left, drums left out', pre);
+  ok(await page.isHidden('#dlg-split-row'), 'no split row when nothing is split');
+  for (const sel of await page.$$('#dlg-rows select')) await sel.selectOption('X');
+  ok(await page.isDisabled('#dlg-ok'), 'OK disabled when every track is left out');
+  ok(await page.evaluate(() => window.__back()) === true && await page.isHidden('#dlg'), 'Android back closes the dialog');
+  ok(await page.evaluate(() => window.__back()) === false, 'Android back without dialog is left to the app (closes it)');
+  await pick('Band.mid', channelsMidi());
+  const rows = await page.$$('#dlg-rows select');
+  await rows[0].selectOption('L'); await rows[1].selectOption('R');
+  await page.click('#dlg-ok');
+  await page.waitForTimeout(200);
+  const sw = await kh(() => __kh.app.steps[0].notes.map(n => n.hand + n.midi).join(' '));
+  ok(sw === 'L48 R72', 'swapped hands are used, drums left out', sw);
+
+  // "Öffnen mit" / "Teilen": the Android app calls window.__importShared(name, base64).
+  await page.evaluate(b64 => window.__importShared('Geteilt.mid', b64), fs.readFileSync(MID).toString('base64'));
+  await page.waitForTimeout(300);
+  ok((await opts()).includes('Geteilt') && await page.$eval('#song', s => s.selectedOptions[0].textContent) === 'Geteilt', 'shared file is imported and opened');
+
+  // Storage full: nothing is added, German message.
+  const before = (await opts()).length;
+  await page.evaluate(() => { window.__realSet = Storage.prototype.setItem; Storage.prototype.setItem = () => { throw new Error('QuotaExceededError'); }; });
+  await pick('Zuviel.mid', fs.readFileSync(MID));
+  ok((await opts()).length === before && (await page.textContent('#msg')).includes('Speicher der App ist voll'), 'full storage: not added, clear message', await page.textContent('#msg'));
+  await page.evaluate(() => { Storage.prototype.setItem = window.__realSet; });
+
+  // A song that cannot be opened: message, buttons disabled.
+  await kh(() => { __kh.library.list.push({ name: 'Leer', builtin: false, score: { tpq: 480, tempos: [], timeSig: { num: 4, den: 4 }, tracks: [{ name: 'x', drum: false, notes: [] }] }, hands: { assign: ['R'], split: 60 } }); __kh.app.fillSongs(__kh.library.list.length - 1); __kh.app.openSong(__kh.library.list.length - 1); });
+  ok(await page.textContent('#pos') === 'Kein Stück' && await page.isDisabled('#play') && await page.isDisabled('#next') && await page.isDisabled('#prev'),
+    'unplayable song: "Kein Stück", buttons disabled');
+  ok((await page.textContent('#msg')).startsWith('Stück kann nicht geöffnet werden'), 'unplayable song: message');
+  await kh(() => { __kh.library.list.pop(); });
 
   await page.reload();
-  ok(JSON.stringify(await opts()) === '["Herbstliebe","Mein Stück","Mein Stück (2)"]', 'imported songs are kept after restart');
+  const kept = await opts();
+  ok(JSON.stringify(kept) === '["Herbstliebe","Mein Stück","Mein Stück (2)","Übung","Übung2","Einspurig","Band","Geteilt"]', 'imported songs are kept after restart', JSON.stringify(kept));
   await page.selectOption('#song', '1');
-  ok(await page.textContent('#pos') === 'Takt 1 · Schritt 1 von 549', 'kept song opens after restart');
+  ok(await page.textContent('#pos') === 'Takt 1 · Schritt 1 von 549', 'kept MIDI song opens after restart');
+  await page.selectOption('#song', '3');
+  ok(await page.textContent('#pos') === 'Takt 0 · Schritt 1 von 7', 'kept MusicXML song opens after restart (bars kept)');
+  await page.selectOption('#song', '6');
+  ok(await kh(() => __kh.app.steps[0].notes.map(n => n.hand + n.midi).join(' ')) === 'L48 R72', 'kept hand choice after restart');
+
+  // Songs stored by version 1.0 ({name, data: base64 MIDI}) still load.
+  await page.evaluate(b64 => localStorage.setItem('klavierherz.songs', JSON.stringify([{ name: 'Alt', data: b64 }])), fs.readFileSync(MID).toString('base64'));
+  await page.reload();
+  ok(JSON.stringify(await opts()) === '["Herbstliebe","Alt"]', 'songs saved by version 1.0 still load');
+  await page.selectOption('#song', '1');
+  ok(await page.textContent('#pos') === 'Takt 1 · Schritt 1 von 549', 'old song opens');
 
   await page.selectOption('#song', '0');
   await page.click('#next'); await page.click('#next'); await page.click('#next');

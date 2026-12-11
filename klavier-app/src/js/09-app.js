@@ -1,6 +1,8 @@
 // ---------------------------------------------------------------------------
 // The app screen: song choice + import, step position, Weiter/Zurück,
 // auto play with speed control, sound on/off, keyboard zoom.
+// Import paths: the "Stück laden" button (file picker) and "Öffnen mit"/"Teilen"
+// from other apps (Android hands the file over via window.__importShared).
 // ---------------------------------------------------------------------------
 
 const $ = id => document.getElementById(id);
@@ -15,6 +17,7 @@ const app = {
 
   init() {
     keyboard.build();
+    handsDialog.init();
     library.load();
     this.fillSongs(0);
     this.openSong(0);
@@ -34,6 +37,8 @@ const app = {
     });
     $('zoom-in').addEventListener('click', () => { keyboard.changeZoom(1); keyboard.follow(this.steps[this.cur]); });
     $('zoom-out').addEventListener('click', () => keyboard.changeZoom(-1));
+    // App sent to the background (home button, screen off): stop auto play and sound.
+    document.addEventListener('visibilitychange', () => { if (document.hidden) this.stop(); });
     this.showSpeed();
   },
 
@@ -62,23 +67,40 @@ const app = {
     this.render();
   },
 
-  /** Reads a picked file, adds it to the library and opens it. */
+  /** Reads a picked file and imports it. */
   importFile(file) {
     $('file').value = '';                                // allows picking the same file again
     if (!file) return;
     const r = new FileReader();
-    r.onload = () => {
-      try {
-        const i = library.add(file.name, new Uint8Array(r.result));
-        this.fillSongs(i);
-        this.openSong(i);
-        this.toast('„' + library.list[i].name + '“ geladen.');
-      } catch (e) {
-        this.toast('Laden fehlgeschlagen: ' + e.message);
-      }
-    };
+    r.onload = () => this.importBytes(file.name, new Uint8Array(r.result));
     r.onerror = () => this.toast('Die Datei konnte nicht gelesen werden.');
     r.readAsArrayBuffer(file);
+  },
+
+  /**
+   * Imports a file's bytes (MIDI or MusicXML): reads it, asks for the hands if they are not
+   * obvious, stores and opens it. Errors end up as a message, nothing is stored then.
+   */
+  async importBytes(fileName, bytes) {
+    if (this.importing) { this.toast('Bitte warten, es wird schon ein Stück geladen.'); return; }
+    this.importing = true;
+    try {
+      const score = await parseAny(bytes);
+      let hands = defaultHands(score);
+      if (!handsAreClear(score)) {
+        this.stop();
+        hands = await handsDialog.ask(score, hands, 'Welche Spur spielt welche Hand? – ' + fileName);
+        if (!hands) return;                              // cancelled
+      }
+      const i = library.add(fileName, score, hands);
+      this.fillSongs(i);
+      this.openSong(i);
+      this.toast('„' + library.list[i].name + '“ geladen.');
+    } catch (e) {
+      this.toast('Laden fehlgeschlagen: ' + e.message);
+    } finally {
+      this.importing = false;
+    }
   },
 
   /** Moves to step `i` (clamped). `back` = moving backwards: earlier tones are silenced first. */
@@ -119,16 +141,20 @@ const app = {
     this.render();
     this.sing(s);
     const next = this.steps[this.cur + 1];
-    if (!next) { this.timer = setTimeout(() => this.stop(), 300); return; }
+    // At the end: switch back to "Start", but let the last notes ring out.
+    if (!next) { this.timer = setTimeout(() => this.stop(false), 300); return; }
+    // After a stall (e.g. the phone was busy) continue from now instead of rushing through missed steps.
+    if (performance.now() - this.nextAt > 250) this.nextAt = performance.now();
     this.nextAt += (next.sec - s.sec) / this.speed() * 1000;
     this.timer = setTimeout(() => { this.cur++; this.tick(); }, Math.max(0, this.nextAt - performance.now()));
   },
 
-  stop() {
+  /** Ends auto play. `silence` false lets the sounding notes ring out (used at the end of the song). */
+  stop(silence = true) {
     clearTimeout(this.timer);
     if (!this.playing) return;
     this.playing = false;
-    audio.stopAll();
+    if (silence) audio.stopAll();
     $('play').textContent = '▶ Start';
     $('play').classList.remove('active');
   },
@@ -138,7 +164,13 @@ const app = {
     this.rendered = true;
     const s = this.steps[this.cur];
     keyboard.show(s || null);
-    if (!s) { $('pos').textContent = 'Kein Stück'; $('names').innerHTML = ''; return; }
+    $('play').disabled = !s;
+    if (!s) {                                            // song could not be opened
+      $('pos').textContent = 'Kein Stück';
+      $('names').innerHTML = '';
+      $('prev').disabled = $('next').disabled = true;
+      return;
+    }
     $('pos').textContent = 'Takt ' + s.bar + ' · Schritt ' + (this.cur + 1) + ' von ' + this.steps.length;
     const names = hand => s.notes.filter(n => n.hand === hand).map(n => noteName(n.midi)).join(' ');
     const r = names('R'), l = names('L');

@@ -16,7 +16,12 @@ function buildSteps(song) {
     if (last && n.tick - last.tick <= tol) last.notes.push(n);
     else steps.push({ tick: n.tick, sec: n.sec, notes: [n], held: [] });
   }
-  for (const s of steps) s.bar = Math.floor(s.tick / song.ticksPerBar + 1e-9) + 1;
+  // Bar number: taken from the notes if the import knows it (MusicXML, also handles pickups),
+  // else counted from the time signature.
+  for (const s of steps) {
+    const known = s.notes.find(n => n.bar !== undefined);
+    s.bar = known ? known.bar : Math.floor(s.tick / song.ticksPerBar + 1e-9) + 1;
+  }
   // A note is "held" in every later step that starts before the note ends.
   for (let i = 0; i < steps.length; i++) {
     for (const n of steps[i].notes) {
