@@ -61,9 +61,9 @@ const app = {
   fillSongs(sel) {
     const s = $('song');
     s.innerHTML = '';
-    const labels = { lernen: 'Lernen', main: 'Stücke', extra: 'Extra: Kurze Melodien', melodie: 'Extra: Melodien', episch: 'Extra: Episch', spiele: 'Extra: Spielmusik',
-      fortgeschritten: 'Extra: Sehr fortgeschritten', schwer: 'Extra: Schwer', sehrschwer: 'Extra: Sehr schwer',
-      stimmung: 'Extra: Stimmungen', import: 'Geladene Stücke' };
+    // Groups by difficulty (songs.json orders the built-in songs by stars inside each group).
+    const labels = { lernen: 'Lernen', leicht: 'Leicht', mittel: 'Mittel', fortgeschritten: 'Fortgeschritten', schwer: 'Schwer',
+      import: 'Geladene Stücke' };
     const groups = {};
     library.list.forEach((e, i) => {
       const g = e.group || 'main';

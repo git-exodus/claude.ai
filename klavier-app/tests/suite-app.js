@@ -294,25 +294,32 @@ function hangingMidi() {
   const selText = async () => unstar(await page.$eval('#song', s => s.selectedOptions[0].textContent));
   const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'songs/songs.json'), 'utf8'));
   const titles = index.map(e => e.title);
-  const NB = titles.length, NX = index.filter(e => e.group === 'extra').length, NM = index.filter(e => e.group === 'melodie').length;
-  const NE = index.filter(e => e.group === 'episch').length, NS = index.filter(e => e.group === 'spiele').length;
-  const NF = index.filter(e => e.group === 'fortgeschritten').length, NH = index.filter(e => e.group === 'schwer').length;
-  const NV = index.filter(e => e.group === 'sehrschwer').length, NT = index.filter(e => e.group === 'stimmung').length;
-  const NL = index.filter(e => e.group === 'lernen').length;
+  // origin: the former group of a song (its kind: short melody, melody, epic ...); 'voll' = fuller version
+  const origins = index.map(e => e.origin);
+  const count = o => index.filter(e => e.origin === o).length;
+  const NB = titles.length, NL = count('lernen'), NV = count('voll');
   ok(NL === 14 && index.slice(0, NL).every(e => e.group === 'lernen'), '14 exercises in group Lernen, at the top of songs.json', NL);
-  ok(NB === 260 && NX === 30 && NM === 50 && NE === 20 && NS === 30 && NF === 30 && NH === 20 && NV === 20 && NT === 20,
-    '260 built-in songs: 14 exercises, 30 short melodies, 50 melodies, 20 epic, 30 game-style, 30 very advanced, 20 hard, 20 very hard, 20 moods', [NB, NX, NM, NE, NS, NF, NH, NV, NT].join(' / '));
+  const byKind = ['main', 'extra', 'melodie', 'episch', 'spiele', 'fortgeschritten', 'schwer', 'sehrschwer', 'stimmung'].map(count);
+  ok(NB === 375 && NV === 115 && byKind.join(',') === '26,30,50,20,30,30,20,20,20',
+    '375 built-in songs: 14 exercises, 246 songs (26/30/50/20/30/30/20/20/20 by kind), 115 full versions', [NB, NV, byKind.join(',')].join(' / '));
+  // Groups by stars: Leicht ½-1½, Mittel 2-2½, Fortgeschritten 3-3½, Schwer 4-5; sorted by stars inside a group.
+  const level = st => st <= 1.5 ? 'leicht' : st <= 2.5 ? 'mittel' : st <= 3.5 ? 'fortgeschritten' : 'schwer';
+  ok(index.every(e => e.group === 'lernen' || e.group === level(e.stars)), 'every song is in the group of its stars',
+    JSON.stringify(index.filter(e => e.group !== 'lernen' && e.group !== level(e.stars)).map(e => e.title).slice(0, 5)));
+  const gorder = ['lernen', 'leicht', 'mittel', 'fortgeschritten', 'schwer'];
+  ok(index.every((e, k) => !k || gorder.indexOf(e.group) > gorder.indexOf(index[k - 1].group) ||
+    (e.group === index[k - 1].group && (e.group === 'lernen' || e.stars >= index[k - 1].stars))), 'groups in order, stars rising inside each group');
   ok(new Set(titles).size === NB, 'no song title twice', NB - new Set(titles).size);
   ok(JSON.stringify((await allOpts()).slice(0, NB)) === JSON.stringify(titles), 'built-in songs shown in songs.json order with their titles');
   const groups = await page.$$eval('#song optgroup', g => g.map(x => x.label + ':' + x.children.length).join(' | '));
-  ok(groups === 'Lernen:14 | Stücke:26 | Extra: Kurze Melodien:30 | Extra: Melodien:50 | Extra: Episch:20 | Extra: Spielmusik:30 | Extra: Sehr fortgeschritten:30 | Extra: Schwer:20 | Extra: Sehr schwer:20 | Extra: Stimmungen:20',
-    'song list grouped (Lernen, Stücke, Kurze Melodien, Melodien, Episch, Spielmusik, Sehr fortgeschritten, Schwer, Sehr schwer, Stimmungen)', groups);
-  const songCheck = await kh(([n, hb]) => {
+  const expect = gorder.map(g => ({ lernen: 'Lernen', leicht: 'Leicht', mittel: 'Mittel', fortgeschritten: 'Fortgeschritten', schwer: 'Schwer' })[g] + ':' + index.filter(e => e.group === g).length).join(' | ');
+  ok(groups === expect && groups.startsWith('Lernen:14 | Leicht:'), 'song list grouped: Lernen, Leicht, Mittel, Fortgeschritten, Schwer', groups);
+  const songCheck = await kh(([n, hb, origins]) => {
     const white = m => Math.floor(m / 12) * 7 + [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6][m % 12];
     const broken = [], wide = [], short = [], wide6 = [], fast = [];
     for (let i = 0; i < n; i++) {
       __kh.app.openSong(i);
-      const st = __kh.app.steps, g = __kh.library.list[i].group, extra = g === 'extra', lern = g === 'lernen';
+      const st = __kh.app.steps, g = origins[i], extra = g === 'extra', lern = g === 'lernen';
       const has = h => st.some(x => x.notes.some(m => m.hand === h));
       // short melodies: right hand only allowed; exercises: either hand alone allowed (one is left hand only)
       if (!st || !(has('R') || has('L')) || (!lern && !has('R')) || (!extra && !lern && (st.length < 8 || !has('L')))) broken.push(i);
@@ -338,12 +345,35 @@ function hangingMidi() {
     }
     __kh.app.openSong(hb);
     return { broken, wide, short, wide6, fast };
-  }, [NB, HB]);
+  }, [NB, HB, origins]);
   ok(songCheck.broken.length === 0, 'every built-in song opens; full pieces have both hands', JSON.stringify(songCheck.broken));
   ok(songCheck.short.length === 0, 'step counts: exercises 4-40, short 8-25, melodies 15-50, epic/game 25-120, very advanced 100-450, hard 50-300, very hard 50-450, moods 50-400', JSON.stringify(songCheck.short));
   ok(songCheck.wide.length === 0, 'no built-in chord wider than 8 white keys for one hand', JSON.stringify(songCheck.wide.slice(0, 10)));
   ok(songCheck.fast.length === 0, 'advanced and mood pieces: no hand faster than 7 keys per second', JSON.stringify(songCheck.fast));
   ok(songCheck.wide6.length === 0, "'Sehr fortgeschritten': no chord wider than 6 white keys for one hand", JSON.stringify(songCheck.wide6.slice(0, 10)));
+  // Full versions ("(voll)"): same melody on top, more keys per strike, more stars than the original.
+  const fullCheck = await kh(([pairs, hb]) => {
+    const bad = [];
+    let fuller = 0;
+    const keys = st => st.reduce((a, x) => a + x.notes.length, 0) / st.length;
+    const top = song => { const m = new Map(); for (const n of song.notes) if (n.hand === 'R') m.set(n.tick, Math.max(m.get(n.tick) || 0, n.midi)); return m; };
+    for (const [f, b] of pairs) {
+      const F = __kh.library.open(__kh.library.list[f]), B = __kh.library.open(__kh.library.list[b]);
+      const tf = top(F.song), tb = top(B.song);
+      if ([...tb].some(([t, m]) => tf.get(t) !== m) || tf.size !== tb.size) bad.push(__kh.library.list[f].name);
+      if (keys(F.steps) > keys(B.steps) + 0.25) fuller++;
+    }
+    __kh.app.openSong(hb);
+    return { bad, fuller };
+  }, [index.map((e, k) => [k, e]).filter(([k, e]) => e.origin === 'voll').map(([k, e]) => [k, titles.indexOf(e.base)]), HB]);
+  const fulls = index.filter(e => e.origin === 'voll');
+  ok(fulls.every(e => e.title === e.base + ' (voll)' && index.some(o => o.title === e.base && o.stars >= 1 && o.stars <= 2)) &&
+    index.filter(e => e.origin !== 'voll' && e.origin !== 'lernen' && e.stars >= 1 && e.stars <= 2).every(e => fulls.some(f => f.base === e.title)),
+    'every song with 1 to 2 stars has a full version named "<song> (voll)"');
+  ok(fullCheck.bad.length === 0, 'full versions keep the melody as the top voice of the right hand', JSON.stringify(fullCheck.bad.slice(0, 5)));
+  ok(fullCheck.fuller === NV, 'full versions strike clearly more keys per step (at least 0.25 more on average)', fullCheck.fuller + ' / ' + NV);
+  ok(fulls.every(e => { const b = index.find(o => o.title === e.base); return e.stars >= b.stars + 0.5 && e.stars <= b.stars + 1.5; }),
+    'full versions have ½ to 1½ stars more than the original');
   const tempoChange = await kh(hb => {
     const i = __kh.library.list.findIndex(e => e.name === 'Sturm auf das Tor');
     __kh.app.openSong(i);
@@ -363,12 +393,12 @@ function hangingMidi() {
   const shownStars = await kh(() => __kh.library.list.map(e => __kh.starText(e.stars)));
   ok(raw.every((t, i) => t === shownStars[i] + ' ' + titles[i]), 'every built-in name is shown with its stars in front', raw.find((t, i) => t !== shownStars[i] + ' ' + titles[i]));
   ok(index.filter(e => e.group === 'lernen').every(e => e.stars <= 0.5), 'all Lernen exercises have 0 or ½ stars');
-  const mean = g => { const v = index.filter(e => e.group === g).map(e => e.stars); return v.reduce((a, b) => a + b, 0) / v.length; };
+  const mean = o => { const v = index.filter(e => e.origin === o).map(e => e.stars); return v.reduce((a, b) => a + b, 0) / v.length; };
   const order = ['lernen', 'extra', 'melodie', 'fortgeschritten', 'schwer', 'sehrschwer'].map(mean);
   ok(order.every((m, k) => !k || m > order[k - 1]), 'average stars rise: Lernen < short melodies < melodies < very advanced < hard < very hard', order.map(m => m.toFixed(2)).join(' < '));
-  ok(index.filter(e => e.group === 'sehrschwer').every(e => e.stars >= 4.5), "'Sehr schwer' pieces have 4½ or 5 stars");
+  ok(index.filter(e => e.origin === 'sehrschwer').every(e => e.stars >= 4.5), "'Sehr schwer' pieces have 4½ or 5 stars");
   const est = await kh(names => names.map(n => { const e = __kh.library.list.find(x => x.name === n); return __kh.estimateStars(__kh.songFromScore(e.score, e.name, e.hands)); }),
-    ['1 · Das mittlere C', 'Herbstliebe', index.find(e => e.group === 'sehrschwer').title]);
+    ['1 · Das mittlere C', 'Herbstliebe', index.filter(e => e.origin === 'sehrschwer').pop().title]);
   ok(est[0] === 0.5 && est[1] >= 1.5 && est[1] <= 3.5 && est[2] >= 3.5, 'estimate: first exercise ½, Herbstliebe middle, a very hard piece high', est.join(' / '));
   // Lernen: slow (no two steps closer than 0.8 s, i.e. quarter notes at most 72 bpm) and in the middle of the keyboard
   const lern = await kh(([nl, hb]) => {

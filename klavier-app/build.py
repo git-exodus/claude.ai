@@ -7,13 +7,12 @@ Source layout:
   src/js/*.js     app code; concatenated in name order into ONE function scope
                   (they share top-level names; the numeric prefixes define the order)
   songs/*.mid     built-in songs, embedded as base64 (BUILTIN_SONGS).
-  songs/songs.json order, shown titles and group: [{"file": "x.mid", "title": "X"}, ...]; an entry
-                  with "group": "extra" is listed under "Extra: Kurze Melodien", "melodie" under
-                  "Extra: Melodien", "episch" under "Extra: Episch", "spiele" under "Extra: Spielmusik",
-                  "fortgeschritten" under "Extra: Sehr fortgeschritten", "schwer" under "Extra: Schwer",
-                  "sehrschwer" under "Extra: Sehr schwer", "stimmung" under "Extra: Stimmungen", "lernen" under "Lernen".
-                  "stars" (0 to 5 in half steps) is the difficulty shown in the list; without it the
-                  app estimates it (src/js/10-stars.js). A .mid file
+  songs/songs.json order, shown titles, group and stars: [{"file": "x.mid", "title": "X", "group": "leicht",
+                  "stars": 1.5}, ...]. Groups: "lernen" (Lernen), "leicht" (Leicht), "mittel" (Mittel),
+                  "fortgeschritten" (Fortgeschritten), "schwer" (Schwer); "stars" (0 to 5 in half steps) is
+                  the difficulty shown in the list, without it the app estimates it (src/js/10-stars.js).
+                  "origin" (former kind of the song, "voll" for fuller versions) and "base" are only read
+                  by the tests. A .mid file
                   not listed there comes last, named after the file with a capital first letter:
                   herbstliebe.mid -> "Herbstliebe".
 """

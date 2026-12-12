@@ -13,7 +13,8 @@ const STORE_KEY = 'klavierherz.songs';
 const library = {
   /**
    * [{ name, builtin, group, stars, score, hands }] in display order: built-in first (songs.json order:
-   * group 'lernen', 'main', 'extra', 'melodie', 'episch', 'spiele', 'fortgeschritten', 'schwer', 'sehrschwer', 'stimmung'), then imports (group 'import') in load order.
+   * group 'lernen', 'leicht', 'mittel', 'fortgeschritten', 'schwer', sorted by stars inside a group),
+   * then imports (group 'import') in load order.
    * stars: difficulty from songs.json; null for imports (estimated on first use, see starsOf).
    */
   list: [],

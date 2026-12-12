@@ -4,13 +4,13 @@ Android-App zum Klavierlernen. Sie zeigt eine Klaviatur mit allen 88 Tasten und 
 welche Taste gespielt wird: **rechte Hand blau, linke Hand grün**, gehaltene Töne heller.
 Stücke werden als MIDI- oder MusicXML-Dateien importiert und bleiben in der App gespeichert.
 
-Aktuelle Version: **0.10.0**
+Aktuelle Version: **0.11.0**
 
 ## 1. Bedienung
 
 | Element | Funktion |
 |---|---|
-| Auswahlfeld oben | Stück wählen; vor jedem Namen die Schwierigkeit als Sterne (siehe Abschnitt 3). Gruppen: „Lernen“, „Stücke“, „Extra: Kurze Melodien“, „Extra: Melodien“, „Extra: Episch“, „Extra: Spielmusik“, „Extra: Sehr fortgeschritten“, „Extra: Schwer“, „Extra: Sehr schwer“, „Extra: Stimmungen“, „Geladene Stücke“ (importierte) |
+| Auswahlfeld oben | Stück wählen; vor jedem Namen die Schwierigkeit als Sterne (siehe Abschnitt 3). Gruppen nach Schwierigkeit: „Lernen“, „Leicht“, „Mittel“, „Fortgeschritten“, „Schwer“, dazu „Geladene Stücke“ (importierte) |
 | 📂 Stück laden | MIDI- oder MusicXML-Datei vom Handy wählen; sie wird geprüft, gespeichert und geöffnet |
 | ⏮ Anfang | Abspielen anhalten und zu Schritt 1 springen (auf schmalen Handys unter 720 px nur ⏮; dort fehlt auch das Wort „Tempo“) |
 | ◀ Zurück / Weiter ▶ | einen Schritt zurück / vor; die neuen Töne erklingen kurz (höchstens 3 s) |
@@ -96,8 +96,17 @@ ungenau; solche Stücke werden von Hand übertragen (wie „Herbstliebe“).
 
 ## 3. Eingebaute Stücke
 
-Reihenfolge, angezeigte Namen und Gruppe stehen in `songs/songs.json` (`[{"file": "x.mid", "title": "X"}]`,
-mit `"group": "lernen"` für die Übungen ganz oben, `"group": "extra"` für die kurzen Melodien, `"group": "melodie"` für die Melodien, `"episch"`, `"spiele"`, `"fortgeschritten"`, `"schwer"`, `"sehrschwer"` und `"stimmung"` für die weiteren Gruppen).
+Reihenfolge, angezeigte Namen, Gruppe und Sterne stehen in `songs/songs.json`
+(`[{"file": "x.mid", "title": "X", "group": "leicht", "stars": 1.5, "origin": "extra"}]`).
+
+**Gruppen (seit 0.11.0) nur nach Sternen:** „Lernen“ (die 14 Übungen, 0–½) ganz oben, dann
+„Leicht“ ½–1½, „Mittel“ 2–2½, „Fortgeschritten“ 3–3½, „Schwer“ 4–5. Innerhalb einer Gruppe
+aufsteigend nach Sternen, bei gleichen Sternen in der früheren Reihenfolge. Die früheren Gruppen
+(Stücke, Kurze Melodien, Melodien, Episch, Spielmusik, Sehr fortgeschritten, Schwer, Sehr schwer,
+Stimmungen) stehen nur noch als `"origin"` in `songs.json` (`"main"`, `"extra"`, `"melodie"`,
+`"episch"`, `"spiele"`, `"fortgeschritten"`, `"schwer"`, `"sehrschwer"`, `"stimmung"`); die Tests
+prüfen danach Länge, Tempo und Griffweite je Art. Unten in diesem Abschnitt heißen sie weiter „Art“.
+Volle Fassungen haben `"origin": "voll"` und `"base"` (Name des Originals).
 Eine `.mid` in `songs/`, die dort fehlt, kommt ans Ende; ihr Name ist der Dateiname mit großem
 Anfangsbuchstaben. Die App startet trotz der Übungen davor mit „Herbstliebe“ (Suche nach dem Namen).
 
@@ -119,8 +128,10 @@ leere Stern). Beispiel: „★★½☆☆ Herbstliebe“. 0 Sterne = „☆☆�
   Sehr fortgeschritten 3–4, Schwer 3½–4½, Stimmungen 2½–4, Sehr schwer +½ und dann 4½–5).
   Lernen von Hand: 0 für die ersten sieben Übungen, ½ ab dem ersten kleinen Lied.
   Die Bereiche und die Formel sind eigene Festlegungen.
+- Volle Fassungen: Unterschied der Schätzung zwischen voller Fassung und Original, zum Original
+  addiert, mindestens +½ und höchstens +1½.
 
-Aktuelle Werte:
+Aktuelle Werte der Originale, nach Art (die vollen Fassungen stehen im nächsten Abschnitt):
 
 **Lernen:** 0: 1 · Das mittlere C, 2 · C, D und E, 3 · Fünf Finger: C bis G, 4 · Linke Hand: C bis G, 5 · Lange und kurze Töne, 6 · Pausen zählen, 7 · Hände abwechselnd; ½: 8 · Mein erstes Lied, 9 · Im Dreivierteltakt, 10 · Melodie und Bass, 11 · Beide Hände zusammen, 12 · Erste Akkorde: C, F, G, 13 · Fünf Finger in G, 14 · Kleines Abschlussstück
 
@@ -141,6 +152,25 @@ Aktuelle Werte:
 **Extra: Sehr schwer:** 4½: Gläserne Ewigkeit, Rache des Ozeans, Hexensabbat, Ballade vom Weltenende, Sonnensturm, Perpetuum in G, Wasserspiele im Sturm, Unendlichkeit; 5: Feuersturm, Der letzte Tanz, Thron aus Blitzen, Sternenkollaps, Kristallsturm, Ikarus, Mondfinsternis, Wilde Jagd, Glutkrone, Der Drachenkönig erwacht, Der Gaukler, Totentanz der Glocken
 
 **Extra: Stimmungen:** 2½: Zärtlichkeit, Alte Postkarten, Spukhaus, Frieden, Einsamkeit, Geheimnis, Schwerelos; 3: Verträumt, Sehnsucht, Hoffnung, Trauerzug, Dankbarkeit; 3½: Übermütiger Kobold, Unruhe, Stolz, Verliebt, Kobold im Klee; 4: Zorn, Triumph, Trotz
+
+### Volle Fassungen (seit 0.11.0)
+
+Jedes Lied mit 1 bis 2 Sternen (115 Stücke, ohne Lernen) gibt es zusätzlich als „<Name> (voll)“,
+Datei `songs/voll-<datei>.mid`, erzeugt vom Hilfsskript `voll.py` (Scratchpad) aus denselben Noten:
+
+- Harmonie je halbem Takt (4/4), Takt (3/4) oder punktierter Halben (6/8) aus allen Tönen bestimmt,
+  die linke Hand zählt am meisten; erlaubt sind die Dur-/Moll-Dreiklänge der Tonart und die beiden
+  Dominanten (auch als Septakkord).
+- Rechte Hand: Melodietöne ab einem Schlag Länge auf der Zählzeit bekommen, wenn sie Akkordton sind,
+  eine Terz oder Sexte darunter; lange Töne am Abschnittsanfang und der Schlusston zwei Töne darunter
+  (drei Tasten). Die Melodie bleibt oberste Stimme, Rhythmus und Tempo bleiben gleich.
+- Linke Hand: ein leerer Abschnitt bekommt einen gehaltenen Dreiklang in Grundstellung unter der
+  Melodie; ein einzelner Grundton am Abschnittsanfang bekommt die Quinte (und bei zwei Schlägen oder
+  mehr die Terz) dazu.
+- Jede zugefügte Taste wird verworfen, wenn sie eine Taste der anderen Hand trifft, die Hände kreuzt,
+  die Handspanne über 8 weiße Tasten bringt oder gleichzeitig mit einem Ton im Halbton- oder
+  Septabstand klingt.
+- Sterne meist 2½ (Spanne 1½–3), Gruppe also meist „Mittel“.
 
 ### Lernen (seit 0.10.0)
 
@@ -329,7 +359,7 @@ Nur `src/`, `songs/`, `android/app/src/main/java` und `android/app/src/main/res`
 ## 5. Bauen, Testen, Ausliefern
 
 ```bash
-cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 132 passed, 0 failed
+cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 138 passed, 0 failed
 /home/user/claude.ai/klavier-app/build-apk.sh                          # baut Klavierherz.apk
 ```
 
@@ -346,6 +376,9 @@ Ab 0.5.0 zählt die Version unter 1.0, weil die App noch nicht fertig ist. Die f
 1.0.0–1.3.0 heißen jetzt 0.1–0.4. Der interne Android-`versionCode` steigt trotzdem weiter (0.5.0 = 5),
 damit sich die neue APK über die alte installieren lässt.
 
+- **0.11.0** – Liste neu geordnet: nur noch „Lernen“, „Leicht“, „Mittel“, „Fortgeschritten“, „Schwer“
+  (nach Sternen); 115 volle Fassungen „(voll)“ aller Lieder mit 1–2 Sternen (zweite und dritte Taste
+  in beiden Händen); 375 eingebaute Stücke; Tests umgestellt und erweitert (138).
 - **0.10.0** – Schwierigkeit als Sterne vor jedem Namen in der Liste (½ bis 5, Lernen 0–½; geladene
   Stücke geschätzt); neue Gruppe „Lernen“ ganz oben mit 14 Anfänger-Übungen; App startet weiter mit
   „Herbstliebe“; 260 eingebaute Stücke; 11 neue Prüfungen (132).
@@ -405,4 +438,4 @@ damit sich die neue APK über die alte installieren lässt.
 - Hände eines schon importierten Stücks nachträglich ändern (bisher nur beim Import).
 - Wiederholungen in MusicXML ausschreiben.
 - Schneller springen (z. B. zu einem Takt), da ein Stück Hunderte Schritte hat.
-- Nicht getestet: echtes Handy (Dateiauswahl, „Öffnen mit“/„Teilen“, Klang, Lesbarkeit der Tasten bei 1×, Darstellung der Sterne ★ ½ ☆ in der Android-Auswahlliste).
+- Nicht getestet: echtes Handy (Dateiauswahl, „Öffnen mit“/„Teilen“, Klang, Lesbarkeit der Tasten bei 1×, Darstellung der Sterne ★ ½ ☆ in der Android-Auswahlliste, Klang der vollen Fassungen).
