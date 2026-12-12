@@ -637,6 +637,111 @@
   "group": "leicht"
  },
  {
+  "file": "sc-wehmut.mid",
+  "title": "Wehmut",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-regen-auf-dem-dach.mid",
+  "title": "Regen auf dem Dach",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-kleiner-abschied.mid",
+  "title": "Kleiner Abschied",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-herbstlaub.mid",
+  "title": "Herbstlaub",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-spieluhr-dachboden.mid",
+  "title": "Spieluhr auf dem Dachboden",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-mondnacht.mid",
+  "title": "Mondnacht",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-schaukelpferd.mid",
+  "title": "Schaukelpferd",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-zinnsoldat.mid",
+  "title": "Zinnsoldat",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-leeres-zimmer.mid",
+  "title": "Leeres Zimmer",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-wiegenlied-stern.mid",
+  "title": "Wiegenlied für einen Stern",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-novemberlicht.mid",
+  "title": "Novemberlicht",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-abendglocken.mid",
+  "title": "Abendglocken",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-erinnerung-sommer.mid",
+  "title": "Erinnerung an den Sommer",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-verlorene-feder.mid",
+  "title": "Verlorene Feder",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-stiller-hafen.mid",
+  "title": "Stiller Hafen",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
   "file": "voll-mel-fallende-lichter.mid",
   "title": "Fallende Lichter (voll)",
   "origin": "voll",
@@ -1005,6 +1110,97 @@
   "file": "sp-zeitkompass.mid",
   "title": "Zeitkompass",
   "origin": "spiele",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-nocturne-in-a.mid",
+  "title": "Nocturne in a",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-grauer-sonntag.mid",
+  "title": "Grauer Sonntag",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-schattentanz.mid",
+  "title": "Schattentanz",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-laternen-am-fluss.mid",
+  "title": "Laternen am Fluss",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-blaue-stunde.mid",
+  "title": "Blaue Stunde",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-nebelspaziergang.mid",
+  "title": "Nebelspaziergang",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-brief-nie-geschrieben.mid",
+  "title": "Brief, den ich nie schrieb",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-kerzen-im-fenster.mid",
+  "title": "Kerzen im Fenster",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-graue-ballade.mid",
+  "title": "Graue Ballade",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-sternwarte.mid",
+  "title": "Sternwarte",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-tango-im-regen.mid",
+  "title": "Tango im Regen",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-leere-strassen.mid",
+  "title": "Leere Straßen",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-sommerregen.mid",
+  "title": "Sommerregen",
+  "origin": "schoen",
   "stars": 2,
   "group": "mittel"
  },
@@ -1386,6 +1582,20 @@
   "file": "st-schwerelos.mid",
   "title": "Schwerelos",
   "origin": "stimmung",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-gezeiten.mid",
+  "title": "Gezeiten",
+  "origin": "schoen",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-letzter-tanz.mid",
+  "title": "Letzter Tanz",
+  "origin": "schoen",
   "stars": 2.5,
   "group": "mittel"
  },

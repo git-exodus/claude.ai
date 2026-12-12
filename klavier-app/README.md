@@ -4,7 +4,7 @@ Android-App zum Klavierlernen. Sie zeigt eine Klaviatur mit allen 88 Tasten und 
 welche Taste gespielt wird: **rechte Hand blau, linke Hand grün**, gehaltene Töne heller.
 Stücke werden als MIDI- oder MusicXML-Dateien importiert und bleiben in der App gespeichert.
 
-Aktuelle Version: **0.11.0**
+Aktuelle Version: **0.12.0**
 
 ## 1. Bedienung
 
@@ -152,6 +152,53 @@ Aktuelle Werte der Originale, nach Art (die vollen Fassungen stehen im nächsten
 **Extra: Sehr schwer:** 4½: Gläserne Ewigkeit, Rache des Ozeans, Hexensabbat, Ballade vom Weltenende, Sonnensturm, Perpetuum in G, Wasserspiele im Sturm, Unendlichkeit; 5: Feuersturm, Der letzte Tanz, Thron aus Blitzen, Sternenkollaps, Kristallsturm, Ikarus, Mondfinsternis, Wilde Jagd, Glutkrone, Der Drachenkönig erwacht, Der Gaukler, Totentanz der Glocken
 
 **Extra: Stimmungen:** 2½: Zärtlichkeit, Alte Postkarten, Spukhaus, Frieden, Einsamkeit, Geheimnis, Schwerelos; 3: Verträumt, Sehnsucht, Hoffnung, Trauerzug, Dankbarkeit; 3½: Übermütiger Kobold, Unruhe, Stolz, Verliebt, Kobold im Klee; 4: Zorn, Triumph, Trotz
+
+### Neue Melodien für Leicht und Mittel (seit 0.12.0)
+
+30 eigene, ruhige bis melancholische Stücke (`"origin": "schoen"`, Dateien `songs/sc-*.mid`, Hilfsskript
+`schoen.py` im Scratchpad). Rechte Hand ausgeschrieben, mit gewollten Pausen (Atempausen,
+Auftakte nach Pausen, Echo-Stellen); linke Hand je Takt aus dem Akkord in einem festen Begleitrhythmus.
+Vorbilder (Recherche): Moll/äolisch, Moll-Folgen mit einem Dur-Lichtblick, kurze wiederkehrende
+Motive ohne große Sprünge, lange und kurze Töne im Wechsel, Vorhalte, Septakkorde.
+
+| Stück | Gruppe | Takt, Tempo | Begleitung |
+|---|---|---|---|
+| Wehmut | Leicht | 3/4, 84 | Walzer (Bass, Oktave+Terz) |
+| Regen auf dem Dach | Leicht | 4/4, 76 | gebrochene Akkorde in Vierteln |
+| Kleiner Abschied | Leicht | 4/4, 72 | Bass und Quinte in Halben (mit Moll-Subdominante Fm) |
+| Herbstlaub | Leicht | 3/4, 88 | Walzer |
+| Spieluhr auf dem Dachboden | Leicht | 3/4, 96 | gebrochene Akkorde in Vierteln |
+| Mondnacht | Leicht | 4/4, 66 | gehaltene Quinten |
+| Schaukelpferd | Leicht | 6/8, 90 | Viertel-Achtel-Wiegen |
+| Zinnsoldat | Leicht | 4/4, 92 | Marsch („Um-pa“) |
+| Leeres Zimmer | Leicht | 4/4, 70 | einfache Ballade (Bass, Quinte, Oktave) |
+| Wiegenlied für einen Stern | Leicht | 3/4, 80 | Walzer mit gehaltener Oberstimme |
+| Novemberlicht | Leicht | 4/4, 72 | langsamer Tresillo (3-3-2) |
+| Abendglocken | Leicht | 4/4, 84 | Bass und Oktave („Glocken“) |
+| Erinnerung an den Sommer | Leicht | 3/4, 78 | Walzer mit gehaltener Oberstimme |
+| Verlorene Feder | Leicht | 6/8, 84 | Viertel-Achtel-Wiegen |
+| Stiller Hafen | Leicht | 4/4, 68 | gehaltene Quinten |
+| Nocturne in a | Mittel | 4/4, 72 | Alberti-Bass |
+| Grauer Sonntag | Mittel | 4/4, 100 | Bossa Nova, Septakkorde, synkopierte Melodie |
+| Schattentanz | Mittel | 4/4, 76 | Habanera |
+| Laternen am Fluss | Mittel | 4/4, 84 | Tresillo, Melodie im 3-3-2 |
+| Blaue Stunde | Mittel | 4/4, 80 | Shuffle (12-Takt-Blues, zwei Durchgänge) |
+| Nebelspaziergang | Mittel | 4/4, 88 | Walking Bass |
+| Brief, den ich nie schrieb | Mittel | 4/4, 76 | Pop-Ballade mit vorgezogenem Schlag 3 |
+| Kerzen im Fenster | Mittel | 3/4, 84 | gebrochene Achtel |
+| Gezeiten | Mittel | 6/8, 96 | gebrochene Achtel |
+| Graue Ballade | Mittel | 4/4, 72 | Pop-Ballade in Achteln |
+| Sternwarte | Mittel | 4/4, 80 | Alberti-Bass |
+| Tango im Regen | Mittel | 4/4, 80 | Habanera, Melodie mit Pausen |
+| Leere Straßen | Mittel | 4/4, 84 | Walking Bass, Septakkorde |
+| Sommerregen | Mittel | 4/4, 100 | Bossa Nova |
+| Letzter Tanz | Mittel | 3/4, 112 | Walzer (Bass, Dreiklang) |
+
+Sterne: Schätzung der App, begrenzt auf Leicht 1–1½ und Mittel 2–2½ (eigene Festlegung; sechs
+Leicht-Stücke wurden von 2 auf 1½, fünf Mittel-Stücke von 1½ auf 2 gesetzt). Geprüft mit
+`check_schoen.py` (Scratchpad): lange Melodietöne auf Zählzeiten sind Akkordtöne oder lösen sich
+stufenweise auf, Hände kreuzen sich nicht, Handspanne höchstens 8 weiße Tasten, keine Doppelung von
+Phrasen oder Anfängen mit allen anderen Stücken.
 
 ### Volle Fassungen (seit 0.11.0)
 
@@ -359,7 +406,7 @@ Nur `src/`, `songs/`, `android/app/src/main/java` und `android/app/src/main/res`
 ## 5. Bauen, Testen, Ausliefern
 
 ```bash
-cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 138 passed, 0 failed
+cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 139 passed, 0 failed
 /home/user/claude.ai/klavier-app/build-apk.sh                          # baut Klavierherz.apk
 ```
 
@@ -376,6 +423,9 @@ Ab 0.5.0 zählt die Version unter 1.0, weil die App noch nicht fertig ist. Die f
 1.0.0–1.3.0 heißen jetzt 0.1–0.4. Der interne Android-`versionCode` steigt trotzdem weiter (0.5.0 = 5),
 damit sich die neue APK über die alte installieren lässt.
 
+- **0.12.0** – 30 neue, ruhige bis melancholische Melodien (15 Leicht, 15 Mittel) mit bekannten
+  Begleitrhythmen (Walzer, Marsch, Alberti, Tresillo, Habanera, Bossa Nova, Shuffle, Walking Bass,
+  Pop-Ballade) und gewollten Pausen; 405 eingebaute Stücke; 1 neue Prüfung (139).
 - **0.11.0** – Liste neu geordnet: nur noch „Lernen“, „Leicht“, „Mittel“, „Fortgeschritten“, „Schwer“
   (nach Sternen); 115 volle Fassungen „(voll)“ aller Lieder mit 1–2 Sternen (zweite und dritte Taste
   in beiden Händen); 375 eingebaute Stücke; Tests umgestellt und erweitert (138).
