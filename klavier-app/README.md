@@ -4,13 +4,13 @@ Android-App zum Klavierlernen. Sie zeigt eine Klaviatur mit allen 88 Tasten und 
 welche Taste gespielt wird: **rechte Hand blau, linke Hand grün**, gehaltene Töne heller.
 Stücke werden als MIDI- oder MusicXML-Dateien importiert und bleiben in der App gespeichert.
 
-Aktuelle Version: **0.7.0**
+Aktuelle Version: **0.8.0**
 
 ## 1. Bedienung
 
 | Element | Funktion |
 |---|---|
-| Auswahlfeld oben | Stück wählen, in Gruppen: „Stücke“, „Extra: Kurze Melodien“, „Extra: Melodien“, „Extra: Episch“, „Extra: Spielmusik“, „Geladene Stücke“ (importierte) |
+| Auswahlfeld oben | Stück wählen, in Gruppen: „Stücke“, „Extra: Kurze Melodien“, „Extra: Melodien“, „Extra: Episch“, „Extra: Spielmusik“, „Extra: Sehr fortgeschritten“, „Extra: Schwer“, „Extra: Insane“, „Geladene Stücke“ (importierte) |
 | 📂 Stück laden | MIDI- oder MusicXML-Datei vom Handy wählen; sie wird geprüft, gespeichert und geöffnet |
 | ⏮ Anfang | Abspielen anhalten und zu Schritt 1 springen (auf schmalen Handys unter 720 px nur ⏮; dort fehlt auch das Wort „Tempo“) |
 | ◀ Zurück / Weiter ▶ | einen Schritt zurück / vor; die neuen Töne erklingen kurz (höchstens 3 s) |
@@ -97,7 +97,7 @@ ungenau; solche Stücke werden von Hand übertragen (wie „Herbstliebe“).
 ## 3. Eingebaute Stücke
 
 Reihenfolge, angezeigte Namen und Gruppe stehen in `songs/songs.json` (`[{"file": "x.mid", "title": "X"}]`,
-mit `"group": "extra"` für die kurzen Melodien, `"group": "melodie"` für die Melodien, `"episch"` und `"spiele"` für die beiden neuesten Gruppen).
+mit `"group": "extra"` für die kurzen Melodien, `"group": "melodie"` für die Melodien, `"episch"`, `"spiele"`, `"fortgeschritten"`, `"schwer"` und `"insane"` für die weiteren Gruppen).
 Eine `.mid` in `songs/`, die dort fehlt, kommt ans Ende; ihr Name ist der Dateiname mit großem
 Anfangsbuchstaben.
 
@@ -186,6 +186,47 @@ Tempowechsel in: Die letzte Festung, Ritt durch die Steppe, Sturm auf das Tor, A
 Das große Tor, Letztes Gefecht, Gemälde aus Asche, Brief an die Stadt, Monolith, Reise ohne Wiederkehr,
 Lied für die Verlorenen, Kampf gegen den Wächter, Kristall erlischt, Zeitkompass.
 
+**Extra: Sehr fortgeschritten** (`songs/sf-*.mid`, 30 eigene, 21–29 Takte, etwa 140–350 Schritte),
+**Extra: Schwer** (`songs/sw-*.mid`, 20 eigene, 29–33 Takte, etwa 180–440 Schritte) und
+**Extra: Insane** (`songs/in-*.mid`, 20 eigene, 37–49 Takte, etwa 330–770 Schritte).
+So entstehen sie: Für jedes Stück sind Themen von Hand geschrieben (Melodie mit eigenem Rhythmus und
+Akkorden, je 4 Takte, meist A, B und C) und eine Form (welches Thema, wie die rechte Hand es ausschmückt,
+welche Begleitung links). Ein Hilfsprogramm setzt daraus die Noten: Melodie mit Terzen, Sexten, Oktaven
+oder Akkorden, Umspielungen in Sechzehnteln, Triolen oder Sextolen (die Melodie steht immer am Anfang jeder
+Gruppe, damit sie hörbar bleibt), Arpeggien, Tonleiterläufe in den nächsten Teil; links gebrochene Akkorde
+über eine Dezime, Stride (Bass und Akkord im Wechsel), Oktaven, Walzer, Alberti. Schwierigkeit kommt aus
+Tempo, Läufen, Sprüngen, Unabhängigkeit der Hände und 3 gegen 2, nicht aus großen Griffen:
+- Sehr fortgeschritten: Griffe einer Hand höchstens 6 weiße Tasten (Test in `run.sh`), keine Oktaven.
+- Schwer: Oktaven und Stride; gebrochene Oktaven in Sechzehnteln nur bis Tempo 126.
+- Insane: schnelle Oktaven, Sextolen, Läufe in Sextolen, gebrochene Oktaven im Bass.
+- Wo rechts Triolen/Sextolen laufen, spielt links eine Triolen-Begleitung (und umgekehrt): Die App legt
+  Töne, die weniger als eine 32stel auseinander liegen, in einen Schritt; 3 gegen 4 würde verwischen.
+- Schlägt die linke Hand eine Taste an, die die rechte gerade hält, lässt sie den Ton im Akkord weg oder
+  nimmt in gebrochenen Figuren die nächsttiefere Taste.
+- Geprüft beim Erzeugen: Melodietöne auf Schlag 1 (und 3) sind Akkordtöne; kein Takt zu lang oder kurz;
+  Handspanne; keine Doppelungen von Phrasen und Anfängen (gegen alle 226 Stücke).
+
+Stücke, Sehr fortgeschritten: Glasregen, Zinnsoldaten, Lampionnacht, Spiegelwasser, Uhrwerk, Wanderer im
+Schnee, Kerzenmenuett, Neonregen, Lied ohne Hafen, Glutwind, Mondscheinbrücke, Steppenfuchs,
+Wolkenbibliothek, Asche und Rosen, Seidenstraße (5/4, phrygisch), Taschenuhr, Hafen im Nebel,
+Sternschnuppenfang, Verlassene Station, Libellentanz, Bergkapelle, Zahnräder, Abendbrief, Kompassnadel,
+Schattentheater, Spieluhr im Dachboden, Weiße Schwingen, Kirmes, Tiefseeleuchten, Aufbruch.
+
+Schwer: Kathedrale aus Eis, Tarantella der Schatten, Turm der sieben Glocken, Wüstensturm, Erinnerung an
+Lichter, Mitternachtszug, Lied der Leuchttürme, Gewitter über dem Moor, Sonnenwende, Klagelied der Wellen,
+Eisenherz, Mottenflug, Chronik der Zeit (5/4), Galopp der Funken, Requiem für einen Stern, Labyrinth aus
+Spiegeln, Flügelschlag, Nordlichtwalzer, Der gefallene König, Himmelssturm.
+
+Insane: Feuersturm, Der letzte Tanz, Gläserne Ewigkeit, Rache des Ozeans, Thron aus Blitzen, Hexensabbat,
+Sternenkollaps, Ballade vom Weltenende, Kristallsturm, Ikarus, Mondfinsternis, Wilde Jagd, Sonnensturm,
+Glutkrone, Perpetuum in G, Der Drachenkönig erwacht, Wasserspiele im Sturm, Der Gaukler, Totentanz der
+Glocken, Unendlichkeit.
+
+Tempowechsel in: Lied ohne Hafen, Steppenfuchs, Hafen im Nebel, Bergkapelle, Kathedrale aus Eis,
+Tarantella der Schatten, Turm der sieben Glocken, Erinnerung an Lichter, Mitternachtszug, Gewitter über
+dem Moor, Klagelied der Wellen, Requiem für einen Stern, Der gefallene König, Feuersturm, Der letzte Tanz,
+Gläserne Ewigkeit, Ballade vom Weltenende, Ikarus, Sonnensturm, Der Drachenkönig erwacht, Unendlichkeit.
+
 **Handspanne:** In keinem eingebauten Stück liegen angeschlagene und noch gehaltene Tasten einer Hand
 weiter als 8 weiße Tasten (eine Oktave) auseinander (Test in `run.sh`). Dafür wurden in 0.5.0 die
 Akkorde der linken Hand in „Stille Felder“ und „Morgenstimmung“ enger gelegt.
@@ -229,7 +270,7 @@ Nur `src/`, `songs/`, `android/app/src/main/java` und `android/app/src/main/res`
 ## 5. Bauen, Testen, Ausliefern
 
 ```bash
-cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 119 passed, 0 failed
+cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 120 passed, 0 failed
 /home/user/claude.ai/klavier-app/build-apk.sh                          # baut Klavierherz.apk
 ```
 
@@ -245,6 +286,11 @@ cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet:
 Ab 0.5.0 zählt die Version unter 1.0, weil die App noch nicht fertig ist. Die früheren Versionen
 1.0.0–1.3.0 heißen jetzt 0.1–0.4. Der interne Android-`versionCode` steigt trotzdem weiter (0.5.0 = 5),
 damit sich die neue APK über die alte installieren lässt.
+
+- **0.8.0** – 70 neue eigene, lange Stücke ganz unten in drei Gruppen: „Extra: Sehr fortgeschritten“ (30),
+  „Extra: Schwer“ (20), „Extra: Insane“ (20); Themen von Hand, Ausschmückung mit einem Hilfsprogramm
+  (siehe Abschnitt 3); Handspanne höchstens 8 weiße Tasten, in „Sehr fortgeschritten“ höchstens 6;
+  neuer Test für die 6-Tasten-Grenze und die Schrittzahlen.
 
 - **0.7.0** – 50 neue eigene Stücke in zwei Gruppen: „Extra: Episch“ (20) und „Extra: Spielmusik“ (30),
   viele mit Tempowechsel; neue Begleitarten der linken Hand (Power-Akkorde, Oktaven, Alberti-Bass);

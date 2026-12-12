@@ -752,5 +752,355 @@
   "file": "sp-zeitkompass.mid",
   "title": "Zeitkompass",
   "group": "spiele"
+ },
+ {
+  "file": "sf-glasregen.mid",
+  "title": "Glasregen",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-zinnsoldaten.mid",
+  "title": "Zinnsoldaten",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-lampionnacht.mid",
+  "title": "Lampionnacht",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-spiegelwasser.mid",
+  "title": "Spiegelwasser",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-uhrwerk.mid",
+  "title": "Uhrwerk",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-wanderer-im-schnee.mid",
+  "title": "Wanderer im Schnee",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-kerzenmenuett.mid",
+  "title": "Kerzenmenuett",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-neonregen.mid",
+  "title": "Neonregen",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-lied-ohne-hafen.mid",
+  "title": "Lied ohne Hafen",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-glutwind.mid",
+  "title": "Glutwind",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-mondscheinbruecke.mid",
+  "title": "Mondscheinbrücke",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-steppenfuchs.mid",
+  "title": "Steppenfuchs",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-wolkenbibliothek.mid",
+  "title": "Wolkenbibliothek",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-asche-und-rosen.mid",
+  "title": "Asche und Rosen",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-seidenstrasse.mid",
+  "title": "Seidenstraße",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-taschenuhr.mid",
+  "title": "Taschenuhr",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-hafen-im-nebel.mid",
+  "title": "Hafen im Nebel",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-sternschnuppenfang.mid",
+  "title": "Sternschnuppenfang",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-verlassene-station.mid",
+  "title": "Verlassene Station",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-libellentanz.mid",
+  "title": "Libellentanz",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-bergkapelle.mid",
+  "title": "Bergkapelle",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-zahnraeder.mid",
+  "title": "Zahnräder",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-abendbrief.mid",
+  "title": "Abendbrief",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-kompassnadel.mid",
+  "title": "Kompassnadel",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-schattentheater.mid",
+  "title": "Schattentheater",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-spieluhr-im-dachboden.mid",
+  "title": "Spieluhr im Dachboden",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-weisse-schwingen.mid",
+  "title": "Weiße Schwingen",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-kirmes.mid",
+  "title": "Kirmes",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-tiefseeleuchten.mid",
+  "title": "Tiefseeleuchten",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-aufbruch.mid",
+  "title": "Aufbruch",
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sw-kathedrale-aus-eis.mid",
+  "title": "Kathedrale aus Eis",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-tarantella-der-schatten.mid",
+  "title": "Tarantella der Schatten",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-turm-der-sieben-glocken.mid",
+  "title": "Turm der sieben Glocken",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-wuestensturm.mid",
+  "title": "Wüstensturm",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-erinnerung-an-lichter.mid",
+  "title": "Erinnerung an Lichter",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-mitternachtszug.mid",
+  "title": "Mitternachtszug",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-lied-der-leuchttuerme.mid",
+  "title": "Lied der Leuchttürme",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-gewitter-ueber-dem-moor.mid",
+  "title": "Gewitter über dem Moor",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-sonnenwende.mid",
+  "title": "Sonnenwende",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-klagelied-der-wellen.mid",
+  "title": "Klagelied der Wellen",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-eisenherz.mid",
+  "title": "Eisenherz",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-mottenflug.mid",
+  "title": "Mottenflug",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-chronik-der-zeit.mid",
+  "title": "Chronik der Zeit",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-galopp-der-funken.mid",
+  "title": "Galopp der Funken",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-requiem-fuer-einen-stern.mid",
+  "title": "Requiem für einen Stern",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-labyrinth-aus-spiegeln.mid",
+  "title": "Labyrinth aus Spiegeln",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-fluegelschlag.mid",
+  "title": "Flügelschlag",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-nordlichtwalzer.mid",
+  "title": "Nordlichtwalzer",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-der-gefallene-koenig.mid",
+  "title": "Der gefallene König",
+  "group": "schwer"
+ },
+ {
+  "file": "sw-himmelssturm.mid",
+  "title": "Himmelssturm",
+  "group": "schwer"
+ },
+ {
+  "file": "in-feuersturm.mid",
+  "title": "Feuersturm",
+  "group": "insane"
+ },
+ {
+  "file": "in-der-letzte-tanz.mid",
+  "title": "Der letzte Tanz",
+  "group": "insane"
+ },
+ {
+  "file": "in-glaeserne-ewigkeit.mid",
+  "title": "Gläserne Ewigkeit",
+  "group": "insane"
+ },
+ {
+  "file": "in-rache-des-ozeans.mid",
+  "title": "Rache des Ozeans",
+  "group": "insane"
+ },
+ {
+  "file": "in-thron-aus-blitzen.mid",
+  "title": "Thron aus Blitzen",
+  "group": "insane"
+ },
+ {
+  "file": "in-hexensabbat.mid",
+  "title": "Hexensabbat",
+  "group": "insane"
+ },
+ {
+  "file": "in-sternenkollaps.mid",
+  "title": "Sternenkollaps",
+  "group": "insane"
+ },
+ {
+  "file": "in-ballade-vom-weltenende.mid",
+  "title": "Ballade vom Weltenende",
+  "group": "insane"
+ },
+ {
+  "file": "in-kristallsturm.mid",
+  "title": "Kristallsturm",
+  "group": "insane"
+ },
+ {
+  "file": "in-ikarus.mid",
+  "title": "Ikarus",
+  "group": "insane"
+ },
+ {
+  "file": "in-mondfinsternis.mid",
+  "title": "Mondfinsternis",
+  "group": "insane"
+ },
+ {
+  "file": "in-wilde-jagd.mid",
+  "title": "Wilde Jagd",
+  "group": "insane"
+ },
+ {
+  "file": "in-sonnensturm.mid",
+  "title": "Sonnensturm",
+  "group": "insane"
+ },
+ {
+  "file": "in-glutkrone.mid",
+  "title": "Glutkrone",
+  "group": "insane"
+ },
+ {
+  "file": "in-perpetuum-in-g.mid",
+  "title": "Perpetuum in G",
+  "group": "insane"
+ },
+ {
+  "file": "in-der-drachenkoenig-erwacht.mid",
+  "title": "Der Drachenkönig erwacht",
+  "group": "insane"
+ },
+ {
+  "file": "in-wasserspiele-im-sturm.mid",
+  "title": "Wasserspiele im Sturm",
+  "group": "insane"
+ },
+ {
+  "file": "in-der-gaukler.mid",
+  "title": "Der Gaukler",
+  "group": "insane"
+ },
+ {
+  "file": "in-totentanz-der-glocken.mid",
+  "title": "Totentanz der Glocken",
+  "group": "insane"
+ },
+ {
+  "file": "in-unendlichkeit.mid",
+  "title": "Unendlichkeit",
+  "group": "insane"
  }
 ]

@@ -9,7 +9,9 @@ Source layout:
   songs/*.mid     built-in songs, embedded as base64 (BUILTIN_SONGS).
   songs/songs.json order, shown titles and group: [{"file": "x.mid", "title": "X"}, ...]; an entry
                   with "group": "extra" is listed under "Extra: Kurze Melodien", "melodie" under
-                  "Extra: Melodien", "episch" under "Extra: Episch", "spiele" under "Extra: Spielmusik".
+                  "Extra: Melodien", "episch" under "Extra: Episch", "spiele" under "Extra: Spielmusik",
+                  "fortgeschritten" under "Extra: Sehr fortgeschritten", "schwer" under "Extra: Schwer",
+                  "insane" under "Extra: Insane".
                   A .mid file
                   not listed there comes last, named after the file with a capital first letter:
                   herbstliebe.mid -> "Herbstliebe".

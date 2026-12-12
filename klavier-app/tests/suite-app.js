@@ -289,14 +289,17 @@ function hangingMidi() {
   const titles = index.map(e => e.title);
   const NB = titles.length, NX = index.filter(e => e.group === 'extra').length, NM = index.filter(e => e.group === 'melodie').length;
   const NE = index.filter(e => e.group === 'episch').length, NS = index.filter(e => e.group === 'spiele').length;
-  ok(NB === 156 && NX === 30 && NM === 50 && NE === 20 && NS === 30, '156 built-in songs: 30 short melodies, 50 melodies, 20 epic, 30 game-style', [NB, NX, NM, NE, NS].join(' / '));
+  const NF = index.filter(e => e.group === 'fortgeschritten').length, NH = index.filter(e => e.group === 'schwer').length, NI = index.filter(e => e.group === 'insane').length;
+  ok(NB === 226 && NX === 30 && NM === 50 && NE === 20 && NS === 30 && NF === 30 && NH === 20 && NI === 20,
+    '226 built-in songs: 30 short melodies, 50 melodies, 20 epic, 30 game-style, 30 very advanced, 20 hard, 20 insane', [NB, NX, NM, NE, NS, NF, NH, NI].join(' / '));
   ok(new Set(titles).size === NB, 'no song title twice', NB - new Set(titles).size);
   ok(JSON.stringify((await allOpts()).slice(0, NB)) === JSON.stringify(titles), 'built-in songs shown in songs.json order with their titles');
   const groups = await page.$$eval('#song optgroup', g => g.map(x => x.label + ':' + x.children.length).join(' | '));
-  ok(groups === 'Stücke:26 | Extra: Kurze Melodien:30 | Extra: Melodien:50 | Extra: Episch:20 | Extra: Spielmusik:30', 'song list grouped (Stücke, Kurze Melodien, Melodien, Episch, Spielmusik)', groups);
+  ok(groups === 'Stücke:26 | Extra: Kurze Melodien:30 | Extra: Melodien:50 | Extra: Episch:20 | Extra: Spielmusik:30 | Extra: Sehr fortgeschritten:30 | Extra: Schwer:20 | Extra: Insane:20',
+    'song list grouped (Stücke, Kurze Melodien, Melodien, Episch, Spielmusik, Sehr fortgeschritten, Schwer, Insane)', groups);
   const songCheck = await kh(n => {
     const white = m => Math.floor(m / 12) * 7 + [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6][m % 12];
-    const broken = [], wide = [], short = [];
+    const broken = [], wide = [], short = [], wide6 = [];
     for (let i = 0; i < n; i++) {
       __kh.app.openSong(i);
       const st = __kh.app.steps, g = __kh.library.list[i].group, extra = g === 'extra';
@@ -305,18 +308,24 @@ function hangingMidi() {
       if (extra && (st.length < 8 || st.length > 25)) short.push(i + ':' + st.length);
       if (g === 'melodie' && (st.length < 15 || st.length > 50)) short.push(i + ':' + st.length);
       if ((g === 'episch' || g === 'spiele') && (st.length < 25 || st.length > 120 || !has('L'))) short.push(i + ':' + st.length);
+      // advanced groups: long pieces with both hands (steps: very advanced 100-450, hard 150-600, insane 250-1000)
+      const bounds = { fortgeschritten: [100, 450], schwer: [150, 600], insane: [250, 1000] }[g];
+      if (bounds && (st.length < bounds[0] || st.length > bounds[1] || !has('L'))) short.push(i + ':' + st.length);
       // Hand span: struck plus still held keys of one hand within 8 white keys (one octave).
       st.forEach((x, k) => { for (const h of ['R', 'L']) {
         const ms = x.notes.concat(x.held).filter(m => m.hand === h).map(m => m.midi);
-        if (ms.length > 1 && white(Math.max(...ms)) - white(Math.min(...ms)) + 1 > 8) wide.push(i + '/' + (k + 1) + h);
+        const span = ms.length > 1 ? white(Math.max(...ms)) - white(Math.min(...ms)) + 1 : 1;
+        if (span > 8) wide.push(i + '/' + (k + 1) + h);
+        if (g === 'fortgeschritten' && span > 6) wide6.push(i + '/' + (k + 1) + h);   // 'Sehr fortgeschritten': at most 6
       } });
     }
     __kh.app.openSong(0);
-    return { broken, wide, short };
+    return { broken, wide, short, wide6 };
   }, NB);
   ok(songCheck.broken.length === 0, 'every built-in song opens; full pieces have both hands', JSON.stringify(songCheck.broken));
-  ok(songCheck.short.length === 0, 'step counts: short melodies 8-25, melodies 15-50, epic and game pieces 25-120 with both hands', JSON.stringify(songCheck.short));
+  ok(songCheck.short.length === 0, 'step counts: short 8-25, melodies 15-50, epic/game 25-120, very advanced 100-450, hard 150-600, insane 250-1000', JSON.stringify(songCheck.short));
   ok(songCheck.wide.length === 0, 'no built-in chord wider than 8 white keys for one hand', JSON.stringify(songCheck.wide.slice(0, 10)));
+  ok(songCheck.wide6.length === 0, "'Sehr fortgeschritten': no chord wider than 6 white keys for one hand", JSON.stringify(songCheck.wide6.slice(0, 10)));
   const tempoChange = await kh(() => {
     const i = __kh.library.list.findIndex(e => e.name === 'Sturm auf das Tor');
     __kh.app.openSong(i);
