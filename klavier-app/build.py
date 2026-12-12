@@ -11,7 +11,7 @@ Source layout:
                   with "group": "extra" is listed under "Extra: Kurze Melodien", "melodie" under
                   "Extra: Melodien", "episch" under "Extra: Episch", "spiele" under "Extra: Spielmusik",
                   "fortgeschritten" under "Extra: Sehr fortgeschritten", "schwer" under "Extra: Schwer",
-                  "insane" under "Extra: Insane".
+                  "sehrschwer" under "Extra: Sehr schwer", "stimmung" under "Extra: Stimmungen".
                   A .mid file
                   not listed there comes last, named after the file with a capital first letter:
                   herbstliebe.mid -> "Herbstliebe".

@@ -60,7 +60,8 @@ const app = {
     const s = $('song');
     s.innerHTML = '';
     const labels = { main: 'Stücke', extra: 'Extra: Kurze Melodien', melodie: 'Extra: Melodien', episch: 'Extra: Episch', spiele: 'Extra: Spielmusik',
-      fortgeschritten: 'Extra: Sehr fortgeschritten', schwer: 'Extra: Schwer', insane: 'Extra: Insane', import: 'Geladene Stücke' };
+      fortgeschritten: 'Extra: Sehr fortgeschritten', schwer: 'Extra: Schwer', sehrschwer: 'Extra: Sehr schwer',
+      stimmung: 'Extra: Stimmungen', import: 'Geladene Stücke' };
     const groups = {};
     library.list.forEach((e, i) => {
       const g = e.group || 'main';

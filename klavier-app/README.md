@@ -4,13 +4,13 @@ Android-App zum Klavierlernen. Sie zeigt eine Klaviatur mit allen 88 Tasten und 
 welche Taste gespielt wird: **rechte Hand blau, linke Hand grün**, gehaltene Töne heller.
 Stücke werden als MIDI- oder MusicXML-Dateien importiert und bleiben in der App gespeichert.
 
-Aktuelle Version: **0.8.0**
+Aktuelle Version: **0.9.0**
 
 ## 1. Bedienung
 
 | Element | Funktion |
 |---|---|
-| Auswahlfeld oben | Stück wählen, in Gruppen: „Stücke“, „Extra: Kurze Melodien“, „Extra: Melodien“, „Extra: Episch“, „Extra: Spielmusik“, „Extra: Sehr fortgeschritten“, „Extra: Schwer“, „Extra: Insane“, „Geladene Stücke“ (importierte) |
+| Auswahlfeld oben | Stück wählen, in Gruppen: „Stücke“, „Extra: Kurze Melodien“, „Extra: Melodien“, „Extra: Episch“, „Extra: Spielmusik“, „Extra: Sehr fortgeschritten“, „Extra: Schwer“, „Extra: Sehr schwer“, „Extra: Stimmungen“, „Geladene Stücke“ (importierte) |
 | 📂 Stück laden | MIDI- oder MusicXML-Datei vom Handy wählen; sie wird geprüft, gespeichert und geöffnet |
 | ⏮ Anfang | Abspielen anhalten und zu Schritt 1 springen (auf schmalen Handys unter 720 px nur ⏮; dort fehlt auch das Wort „Tempo“) |
 | ◀ Zurück / Weiter ▶ | einen Schritt zurück / vor; die neuen Töne erklingen kurz (höchstens 3 s) |
@@ -97,7 +97,7 @@ ungenau; solche Stücke werden von Hand übertragen (wie „Herbstliebe“).
 ## 3. Eingebaute Stücke
 
 Reihenfolge, angezeigte Namen und Gruppe stehen in `songs/songs.json` (`[{"file": "x.mid", "title": "X"}]`,
-mit `"group": "extra"` für die kurzen Melodien, `"group": "melodie"` für die Melodien, `"episch"`, `"spiele"`, `"fortgeschritten"`, `"schwer"` und `"insane"` für die weiteren Gruppen).
+mit `"group": "extra"` für die kurzen Melodien, `"group": "melodie"` für die Melodien, `"episch"`, `"spiele"`, `"fortgeschritten"`, `"schwer"`, `"sehrschwer"` und `"stimmung"` für die weiteren Gruppen).
 Eine `.mid` in `songs/`, die dort fehlt, kommt ans Ende; ihr Name ist der Dateiname mit großem
 Anfangsbuchstaben.
 
@@ -186,25 +186,29 @@ Tempowechsel in: Die letzte Festung, Ritt durch die Steppe, Sturm auf das Tor, A
 Das große Tor, Letztes Gefecht, Gemälde aus Asche, Brief an die Stadt, Monolith, Reise ohne Wiederkehr,
 Lied für die Verlorenen, Kampf gegen den Wächter, Kristall erlischt, Zeitkompass.
 
-**Extra: Sehr fortgeschritten** (`songs/sf-*.mid`, 30 eigene, 21–29 Takte, etwa 140–350 Schritte),
-**Extra: Schwer** (`songs/sw-*.mid`, 20 eigene, 29–33 Takte, etwa 180–440 Schritte) und
-**Extra: Insane** (`songs/in-*.mid`, 20 eigene, 37–49 Takte, etwa 330–770 Schritte).
+**Extra: Sehr fortgeschritten** (`songs/sf-*.mid`, 30 eigene, 21–29 Takte, etwa 110–350 Schritte),
+**Extra: Schwer** (`songs/sw-*.mid`, 20 eigene, 21 Takte, etwa 60–240 Schritte),
+**Extra: Sehr schwer** (`songs/ss-*.mid`, 20 eigene, 25 Takte, etwa 70–390 Schritte; bis 0.8.0 „Insane“) und
+**Extra: Stimmungen** (`songs/st-*.mid`, 20 eigene, 17–21 Takte, etwa 70–320 Schritte, je eine Gemütslage).
 So entstehen sie: Für jedes Stück sind Themen von Hand geschrieben (Melodie mit eigenem Rhythmus und
 Akkorden, je 4 Takte, meist A, B und C) und eine Form (welches Thema, wie die rechte Hand es ausschmückt,
 welche Begleitung links). Ein Hilfsprogramm setzt daraus die Noten: Melodie mit Terzen, Sexten, Oktaven
-oder Akkorden, Umspielungen in Sechzehnteln, Triolen oder Sextolen (die Melodie steht immer am Anfang jeder
-Gruppe, damit sie hörbar bleibt), Arpeggien, Tonleiterläufe in den nächsten Teil; links gebrochene Akkorde
-über eine Dezime, Stride (Bass und Akkord im Wechsel), Oktaven, Walzer, Alberti. Schwierigkeit kommt aus
-Tempo, Läufen, Sprüngen, Unabhängigkeit der Hände und 3 gegen 2, nicht aus großen Griffen:
+oder Akkorden, Umspielungen in Sechzehnteln oder Triolen (die Melodie steht immer am Anfang jeder
+Gruppe), Arpeggien, Tonleiterläufe in den nächsten Teil; links gebrochene Akkorde, Stride (Bass und
+Akkord im Wechsel), Oktaven, Walzer, Alberti. Schwierigkeit kommt aus Sprüngen, vollen Akkorden, Oktaven
+und Unabhängigkeit der Hände, nicht aus Tempo:
+- **Tempo-Grenze (seit 0.9.0):** höchstens 6 neue Töne pro Sekunde in einer Hand, also Sechzehntel nur bis
+  Tempo 90, Triolen bis 120, Achtel bis 180 (bei Tempowechseln zählt das schnellste Tempo des Teils).
+  Schnellere Figuren ersetzt das Hilfsprogramm durch langsamere (Sechzehntel → Triolen → Akkorde), Läufe
+  fallen weg; Sextolen gibt es nicht mehr. `run.sh` prüft: höchstens 7 neue Tasten je Hand in jeder Sekunde.
 - Sehr fortgeschritten: Griffe einer Hand höchstens 6 weiße Tasten (Test in `run.sh`), keine Oktaven.
-- Schwer: Oktaven und Stride; gebrochene Oktaven in Sechzehnteln nur bis Tempo 126.
-- Insane: schnelle Oktaven, Sextolen, Läufe in Sextolen, gebrochene Oktaven im Bass.
-- Wo rechts Triolen/Sextolen laufen, spielt links eine Triolen-Begleitung (und umgekehrt): Die App legt
-  Töne, die weniger als eine 32stel auseinander liegen, in einen Schritt; 3 gegen 4 würde verwischen.
+- Schwer, Sehr schwer, Stimmungen: höchstens 8 weiße Tasten; Oktaven und Stride.
+- Wo rechts Triolen laufen, spielt links eine Triolen-Begleitung (und umgekehrt): Die App legt Töne, die
+  weniger als eine 32stel auseinander liegen, in einen Schritt; 3 gegen 4 würde verwischen.
 - Schlägt die linke Hand eine Taste an, die die rechte gerade hält, lässt sie den Ton im Akkord weg oder
   nimmt in gebrochenen Figuren die nächsttiefere Taste.
 - Geprüft beim Erzeugen: Melodietöne auf Schlag 1 (und 3) sind Akkordtöne; kein Takt zu lang oder kurz;
-  Handspanne; keine Doppelungen von Phrasen und Anfängen (gegen alle 226 Stücke).
+  Handspanne; Tempo-Grenze; keine Doppelungen von Phrasen und Anfängen (gegen alle 246 Stücke).
 
 Stücke, Sehr fortgeschritten: Glasregen, Zinnsoldaten, Lampionnacht, Spiegelwasser, Uhrwerk, Wanderer im
 Schnee, Kerzenmenuett, Neonregen, Lied ohne Hafen, Glutwind, Mondscheinbrücke, Steppenfuchs,
@@ -217,15 +221,19 @@ Lichter, Mitternachtszug, Lied der Leuchttürme, Gewitter über dem Moor, Sonnen
 Eisenherz, Mottenflug, Chronik der Zeit (5/4), Galopp der Funken, Requiem für einen Stern, Labyrinth aus
 Spiegeln, Flügelschlag, Nordlichtwalzer, Der gefallene König, Himmelssturm.
 
-Insane: Feuersturm, Der letzte Tanz, Gläserne Ewigkeit, Rache des Ozeans, Thron aus Blitzen, Hexensabbat,
+Sehr schwer: Feuersturm, Der letzte Tanz, Gläserne Ewigkeit, Rache des Ozeans, Thron aus Blitzen, Hexensabbat,
 Sternenkollaps, Ballade vom Weltenende, Kristallsturm, Ikarus, Mondfinsternis, Wilde Jagd, Sonnensturm,
 Glutkrone, Perpetuum in G, Der Drachenkönig erwacht, Wasserspiele im Sturm, Der Gaukler, Totentanz der
 Glocken, Unendlichkeit.
 
+Stimmungen: Zärtlichkeit, Zorn, Verträumt, Alte Postkarten (nostalgisch), Triumph, Spukhaus (unheimlich),
+Übermütiger Kobold, Sehnsucht, Frieden (6/8), Unruhe, Hoffnung, Trauerzug, Stolz, Verliebt (Walzer),
+Einsamkeit, Kobold im Klee (Jig, 6/8), Geheimnis (5/4, dorisch), Dankbarkeit, Trotz, Schwerelos.
+
 Tempowechsel in: Lied ohne Hafen, Steppenfuchs, Hafen im Nebel, Bergkapelle, Kathedrale aus Eis,
 Tarantella der Schatten, Turm der sieben Glocken, Erinnerung an Lichter, Mitternachtszug, Gewitter über
 dem Moor, Klagelied der Wellen, Requiem für einen Stern, Der gefallene König, Feuersturm, Der letzte Tanz,
-Gläserne Ewigkeit, Ballade vom Weltenende, Ikarus, Sonnensturm, Der Drachenkönig erwacht, Unendlichkeit.
+Gläserne Ewigkeit, Ballade vom Weltenende, Ikarus, Mondfinsternis, Der Drachenkönig erwacht, Unendlichkeit.
 
 **Handspanne:** In keinem eingebauten Stück liegen angeschlagene und noch gehaltene Tasten einer Hand
 weiter als 8 weiße Tasten (eine Oktave) auseinander (Test in `run.sh`). Dafür wurden in 0.5.0 die
@@ -270,7 +278,7 @@ Nur `src/`, `songs/`, `android/app/src/main/java` und `android/app/src/main/res`
 ## 5. Bauen, Testen, Ausliefern
 
 ```bash
-cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 120 passed, 0 failed
+cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 121 passed, 0 failed
 /home/user/claude.ai/klavier-app/build-apk.sh                          # baut Klavierherz.apk
 ```
 
@@ -286,6 +294,12 @@ cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet:
 Ab 0.5.0 zählt die Version unter 1.0, weil die App noch nicht fertig ist. Die früheren Versionen
 1.0.0–1.3.0 heißen jetzt 0.1–0.4. Der interne Android-`versionCode` steigt trotzdem weiter (0.5.0 = 5),
 damit sich die neue APK über die alte installieren lässt.
+
+- **0.9.0** – Keine sehr schnellen Stellen mehr in den drei schweren Gruppen (Tempo-Grenze, siehe
+  Abschnitt 3; „Zahnräder“, „Uhrwerk“, „Steppenfuchs“, „Perpetuum in G“ und „Wasserspiele im Sturm“
+  langsamer, damit ihre Sechzehntel bleiben); „Schwer“ auf 21 und „Insane“ auf 25 Takte gekürzt;
+  „Insane“ heißt jetzt „Extra: Sehr schwer“ (Dateien `ss-*.mid`); 20 neue Stücke „Extra: Stimmungen“;
+  neuer Test für die Tempo-Grenze.
 
 - **0.8.0** – 70 neue eigene, lange Stücke ganz unten in drei Gruppen: „Extra: Sehr fortgeschritten“ (30),
   „Extra: Schwer“ (20), „Extra: Insane“ (20); Themen von Hand, Ausschmückung mit einem Hilfsprogramm

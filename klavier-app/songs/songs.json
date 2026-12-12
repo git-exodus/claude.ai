@@ -1004,103 +1004,203 @@
   "group": "schwer"
  },
  {
-  "file": "in-feuersturm.mid",
+  "file": "ss-feuersturm.mid",
   "title": "Feuersturm",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-der-letzte-tanz.mid",
+  "file": "ss-der-letzte-tanz.mid",
   "title": "Der letzte Tanz",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-glaeserne-ewigkeit.mid",
+  "file": "ss-glaeserne-ewigkeit.mid",
   "title": "Gläserne Ewigkeit",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-rache-des-ozeans.mid",
+  "file": "ss-rache-des-ozeans.mid",
   "title": "Rache des Ozeans",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-thron-aus-blitzen.mid",
+  "file": "ss-thron-aus-blitzen.mid",
   "title": "Thron aus Blitzen",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-hexensabbat.mid",
+  "file": "ss-hexensabbat.mid",
   "title": "Hexensabbat",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-sternenkollaps.mid",
+  "file": "ss-sternenkollaps.mid",
   "title": "Sternenkollaps",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-ballade-vom-weltenende.mid",
+  "file": "ss-ballade-vom-weltenende.mid",
   "title": "Ballade vom Weltenende",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-kristallsturm.mid",
+  "file": "ss-kristallsturm.mid",
   "title": "Kristallsturm",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-ikarus.mid",
+  "file": "ss-ikarus.mid",
   "title": "Ikarus",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-mondfinsternis.mid",
+  "file": "ss-mondfinsternis.mid",
   "title": "Mondfinsternis",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-wilde-jagd.mid",
+  "file": "ss-wilde-jagd.mid",
   "title": "Wilde Jagd",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-sonnensturm.mid",
+  "file": "ss-sonnensturm.mid",
   "title": "Sonnensturm",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-glutkrone.mid",
+  "file": "ss-glutkrone.mid",
   "title": "Glutkrone",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-perpetuum-in-g.mid",
+  "file": "ss-perpetuum-ss-g.mid",
   "title": "Perpetuum in G",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-der-drachenkoenig-erwacht.mid",
+  "file": "ss-der-drachenkoenig-erwacht.mid",
   "title": "Der Drachenkönig erwacht",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-wasserspiele-im-sturm.mid",
+  "file": "ss-wasserspiele-im-sturm.mid",
   "title": "Wasserspiele im Sturm",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-der-gaukler.mid",
+  "file": "ss-der-gaukler.mid",
   "title": "Der Gaukler",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-totentanz-der-glocken.mid",
+  "file": "ss-totentanz-der-glocken.mid",
   "title": "Totentanz der Glocken",
-  "group": "insane"
+  "group": "sehrschwer"
  },
  {
-  "file": "in-unendlichkeit.mid",
+  "file": "ss-unendlichkeit.mid",
   "title": "Unendlichkeit",
-  "group": "insane"
+  "group": "sehrschwer"
+ },
+ {
+  "file": "st-zaertlichkeit.mid",
+  "title": "Zärtlichkeit",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-zorn.mid",
+  "title": "Zorn",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-vertraeumt.mid",
+  "title": "Verträumt",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-alte-postkarten.mid",
+  "title": "Alte Postkarten",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-triumph.mid",
+  "title": "Triumph",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-spukhaus.mid",
+  "title": "Spukhaus",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-uebermuetiger-kobold.mid",
+  "title": "Übermütiger Kobold",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-sehnsucht.mid",
+  "title": "Sehnsucht",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-frieden.mid",
+  "title": "Frieden",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-unruhe.mid",
+  "title": "Unruhe",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-hoffnung.mid",
+  "title": "Hoffnung",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-trauerzug.mid",
+  "title": "Trauerzug",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-stolz.mid",
+  "title": "Stolz",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-verliebt.mid",
+  "title": "Verliebt",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-einsamkeit.mid",
+  "title": "Einsamkeit",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-kobold-im-klee.mid",
+  "title": "Kobold im Klee",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-geheimnis.mid",
+  "title": "Geheimnis",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-dankbarkeit.mid",
+  "title": "Dankbarkeit",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-trotz.mid",
+  "title": "Trotz",
+  "group": "stimmung"
+ },
+ {
+  "file": "st-schwerelos.mid",
+  "title": "Schwerelos",
+  "group": "stimmung"
  }
 ]
