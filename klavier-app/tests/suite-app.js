@@ -70,7 +70,10 @@ function hangingMidi() {
   const gradle = fs.readFileSync(path.join(ROOT, 'android/app/build.gradle'), 'utf8');
   ok(credit === 'v' + version, 'version in footer matches VERSION', credit + ' / ' + version);
   ok(gradle.includes("versionName '" + version + "'"), 'version in build.gradle matches VERSION');
-  ok(await page.textContent('#song option') === 'Herbstliebe', 'built-in song Herbstliebe is listed first');
+  const HB = await kh(() => __kh.library.list.findIndex(e => e.name === 'Herbstliebe'));   // index of Herbstliebe
+  ok(await page.$eval('#song', s => s.selectedOptions[0].textContent) === '★★½☆☆ Herbstliebe' && await kh(() => __kh.app.steps.length) === 549,
+    'app starts with Herbstliebe (2½ stars), not with the first exercise', await page.$eval('#song', s => s.selectedOptions[0].textContent));
+  ok(await page.$eval('#song optgroup', g => g.label) === 'Lernen', 'group Lernen comes first in the list');
 
   // --- Herbstliebe steps ---
   const info = await kh(() => {
@@ -284,28 +287,36 @@ function hangingMidi() {
   ok(pack, 'stored (packed) score unpacks to the same score');
 
   // --- built-in songs: count, titles, order, groups, every one opens with steps ---
-  const allOpts = async () => page.$$eval('#song option', o => o.map(x => x.textContent));
+  // allOpts(): shown names without the star prefix; rawOpts(): the texts as shown.
+  const rawOpts = async () => page.$$eval('#song option', o => o.map(x => x.textContent));
+  const unstar = t => t.replace(/^[★½☆]+ /, '');
+  const allOpts = async () => (await rawOpts()).map(unstar);
+  const selText = async () => unstar(await page.$eval('#song', s => s.selectedOptions[0].textContent));
   const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'songs/songs.json'), 'utf8'));
   const titles = index.map(e => e.title);
   const NB = titles.length, NX = index.filter(e => e.group === 'extra').length, NM = index.filter(e => e.group === 'melodie').length;
   const NE = index.filter(e => e.group === 'episch').length, NS = index.filter(e => e.group === 'spiele').length;
   const NF = index.filter(e => e.group === 'fortgeschritten').length, NH = index.filter(e => e.group === 'schwer').length;
   const NV = index.filter(e => e.group === 'sehrschwer').length, NT = index.filter(e => e.group === 'stimmung').length;
-  ok(NB === 246 && NX === 30 && NM === 50 && NE === 20 && NS === 30 && NF === 30 && NH === 20 && NV === 20 && NT === 20,
-    '246 built-in songs: 30 short melodies, 50 melodies, 20 epic, 30 game-style, 30 very advanced, 20 hard, 20 very hard, 20 moods', [NB, NX, NM, NE, NS, NF, NH, NV, NT].join(' / '));
+  const NL = index.filter(e => e.group === 'lernen').length;
+  ok(NL === 14 && index.slice(0, NL).every(e => e.group === 'lernen'), '14 exercises in group Lernen, at the top of songs.json', NL);
+  ok(NB === 260 && NX === 30 && NM === 50 && NE === 20 && NS === 30 && NF === 30 && NH === 20 && NV === 20 && NT === 20,
+    '260 built-in songs: 14 exercises, 30 short melodies, 50 melodies, 20 epic, 30 game-style, 30 very advanced, 20 hard, 20 very hard, 20 moods', [NB, NX, NM, NE, NS, NF, NH, NV, NT].join(' / '));
   ok(new Set(titles).size === NB, 'no song title twice', NB - new Set(titles).size);
   ok(JSON.stringify((await allOpts()).slice(0, NB)) === JSON.stringify(titles), 'built-in songs shown in songs.json order with their titles');
   const groups = await page.$$eval('#song optgroup', g => g.map(x => x.label + ':' + x.children.length).join(' | '));
-  ok(groups === 'Stücke:26 | Extra: Kurze Melodien:30 | Extra: Melodien:50 | Extra: Episch:20 | Extra: Spielmusik:30 | Extra: Sehr fortgeschritten:30 | Extra: Schwer:20 | Extra: Sehr schwer:20 | Extra: Stimmungen:20',
-    'song list grouped (Stücke, Kurze Melodien, Melodien, Episch, Spielmusik, Sehr fortgeschritten, Schwer, Sehr schwer, Stimmungen)', groups);
-  const songCheck = await kh(n => {
+  ok(groups === 'Lernen:14 | Stücke:26 | Extra: Kurze Melodien:30 | Extra: Melodien:50 | Extra: Episch:20 | Extra: Spielmusik:30 | Extra: Sehr fortgeschritten:30 | Extra: Schwer:20 | Extra: Sehr schwer:20 | Extra: Stimmungen:20',
+    'song list grouped (Lernen, Stücke, Kurze Melodien, Melodien, Episch, Spielmusik, Sehr fortgeschritten, Schwer, Sehr schwer, Stimmungen)', groups);
+  const songCheck = await kh(([n, hb]) => {
     const white = m => Math.floor(m / 12) * 7 + [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6][m % 12];
     const broken = [], wide = [], short = [], wide6 = [], fast = [];
     for (let i = 0; i < n; i++) {
       __kh.app.openSong(i);
-      const st = __kh.app.steps, g = __kh.library.list[i].group, extra = g === 'extra';
+      const st = __kh.app.steps, g = __kh.library.list[i].group, extra = g === 'extra', lern = g === 'lernen';
       const has = h => st.some(x => x.notes.some(m => m.hand === h));
-      if (!st || !has('R') || (!extra && (st.length < 8 || !has('L')))) broken.push(i);
+      // short melodies: right hand only allowed; exercises: either hand alone allowed (one is left hand only)
+      if (!st || !(has('R') || has('L')) || (!lern && !has('R')) || (!extra && !lern && (st.length < 8 || !has('L')))) broken.push(i);
+      if (lern && (st.length < 4 || st.length > 40)) short.push(i + ':' + st.length);
       if (extra && (st.length < 8 || st.length > 25)) short.push(i + ':' + st.length);
       if (g === 'melodie' && (st.length < 15 || st.length > 50)) short.push(i + ':' + st.length);
       if ((g === 'episch' || g === 'spiele') && (st.length < 25 || st.length > 120 || !has('L'))) short.push(i + ':' + st.length);
@@ -325,24 +336,56 @@ function hangingMidi() {
         if (g === 'fortgeschritten' && span > 6) wide6.push(i + '/' + (k + 1) + h);   // 'Sehr fortgeschritten': at most 6
       } });
     }
-    __kh.app.openSong(0);
+    __kh.app.openSong(hb);
     return { broken, wide, short, wide6, fast };
-  }, NB);
+  }, [NB, HB]);
   ok(songCheck.broken.length === 0, 'every built-in song opens; full pieces have both hands', JSON.stringify(songCheck.broken));
-  ok(songCheck.short.length === 0, 'step counts: short 8-25, melodies 15-50, epic/game 25-120, very advanced 100-450, hard 50-300, very hard 50-450, moods 50-400', JSON.stringify(songCheck.short));
+  ok(songCheck.short.length === 0, 'step counts: exercises 4-40, short 8-25, melodies 15-50, epic/game 25-120, very advanced 100-450, hard 50-300, very hard 50-450, moods 50-400', JSON.stringify(songCheck.short));
   ok(songCheck.wide.length === 0, 'no built-in chord wider than 8 white keys for one hand', JSON.stringify(songCheck.wide.slice(0, 10)));
   ok(songCheck.fast.length === 0, 'advanced and mood pieces: no hand faster than 7 keys per second', JSON.stringify(songCheck.fast));
   ok(songCheck.wide6.length === 0, "'Sehr fortgeschritten': no chord wider than 6 white keys for one hand", JSON.stringify(songCheck.wide6.slice(0, 10)));
-  const tempoChange = await kh(() => {
+  const tempoChange = await kh(hb => {
     const i = __kh.library.list.findIndex(e => e.name === 'Sturm auf das Tor');
     __kh.app.openSong(i);
     const st = __kh.app.steps, gap = bar => { const k = st.findIndex(x => x.bar === bar); return st[k + 1].sec - st[k].sec; };
     const r = gap(1) / gap(9);
-    __kh.app.openSong(0);
+    __kh.app.openSong(hb);
     return r;
-  });
+  }, HB);
   ok(Math.abs(tempoChange - 144 / 132) < 0.01, 'tempo change inside a song is used (Sturm auf das Tor: 132 -> 144 at bar 9)', tempoChange.toFixed(3));
-  await page.selectOption('#song', '0');
+
+  // --- difficulty stars in the list ---
+  ok(await kh(() => [__kh.starText(0), __kh.starText(0.5), __kh.starText(2.5), __kh.starText(5)].join(' ')) === '☆☆☆☆☆ ½☆☆☆☆ ★★½☆☆ ★★★★★',
+    'star text: 0, ½, 2½ and 5 stars, always five places');
+  ok(index.every(e => typeof e.stars === 'number' && e.stars >= 0 && e.stars <= 5 && e.stars * 2 === Math.round(e.stars * 2)),
+    'every built-in song has stars 0-5 in half steps in songs.json', JSON.stringify(index.filter(e => typeof e.stars !== 'number').map(e => e.title).slice(0, 5)));
+  const raw = (await rawOpts()).slice(0, NB);
+  const shownStars = await kh(() => __kh.library.list.map(e => __kh.starText(e.stars)));
+  ok(raw.every((t, i) => t === shownStars[i] + ' ' + titles[i]), 'every built-in name is shown with its stars in front', raw.find((t, i) => t !== shownStars[i] + ' ' + titles[i]));
+  ok(index.filter(e => e.group === 'lernen').every(e => e.stars <= 0.5), 'all Lernen exercises have 0 or ½ stars');
+  const mean = g => { const v = index.filter(e => e.group === g).map(e => e.stars); return v.reduce((a, b) => a + b, 0) / v.length; };
+  const order = ['lernen', 'extra', 'melodie', 'fortgeschritten', 'schwer', 'sehrschwer'].map(mean);
+  ok(order.every((m, k) => !k || m > order[k - 1]), 'average stars rise: Lernen < short melodies < melodies < very advanced < hard < very hard', order.map(m => m.toFixed(2)).join(' < '));
+  ok(index.filter(e => e.group === 'sehrschwer').every(e => e.stars >= 4.5), "'Sehr schwer' pieces have 4½ or 5 stars");
+  const est = await kh(names => names.map(n => { const e = __kh.library.list.find(x => x.name === n); return __kh.estimateStars(__kh.songFromScore(e.score, e.name, e.hands)); }),
+    ['1 · Das mittlere C', 'Herbstliebe', index.find(e => e.group === 'sehrschwer').title]);
+  ok(est[0] === 0.5 && est[1] >= 1.5 && est[1] <= 3.5 && est[2] >= 3.5, 'estimate: first exercise ½, Herbstliebe middle, a very hard piece high', est.join(' / '));
+  // Lernen: slow (no two steps closer than 0.8 s, i.e. quarter notes at most 72 bpm) and in the middle of the keyboard
+  const lern = await kh(([nl, hb]) => {
+    const bad = [];
+    for (let i = 0; i < nl; i++) {
+      __kh.app.openSong(i);
+      const st = __kh.app.steps;
+      st.forEach((x, k) => {
+        if (k && x.sec - st[k - 1].sec < 0.79) bad.push(i + ':fast' + (k + 1));
+        if (x.notes.some(m => m.midi < 48 || m.midi > 74)) bad.push(i + ':range' + (k + 1));
+      });
+    }
+    __kh.app.openSong(hb);
+    return bad;
+  }, [NL, HB]);
+  ok(lern.length === 0, 'Lernen exercises: slow (steps at least 0.8 s apart) and between C3 and D5', JSON.stringify(lern.slice(0, 10)));
+  await page.selectOption('#song', String(HB));
 
   // --- Anfang ---
   await kh(() => __kh.app.go(0));
@@ -387,9 +430,9 @@ function hangingMidi() {
   await page.fill('#loop-from', ''); await page.dispatchEvent('#loop-from', 'change');
   ok(await kh(() => !__kh.app.loopOn), 'emptying a loop field switches the loop off');
   await page.fill('#loop-from', '3'); await page.fill('#loop-to', '4'); await page.click('#loop');
-  await page.selectOption('#song', '1');
+  await page.selectOption('#song', String(HB + 1));
   ok(await kh(() => !__kh.app.loopOn) && await page.inputValue('#loop-from') === '', 'another song: loop off and fields cleared');
-  await page.selectOption('#song', '0');
+  await page.selectOption('#song', String(HB));
 
   // --- import ---
   // opts(): only the imported songs (the built-ins come first in the list).
@@ -398,7 +441,10 @@ function hangingMidi() {
   const pick = async (name, buffer) => { await page.setInputFiles('#file', { name, mimeType: 'application/octet-stream', buffer }); await page.waitForTimeout(300); };
   await pick('Mein Stück.mid', fs.readFileSync(MID));
   ok(JSON.stringify(await opts()) === '["Mein Stück"]', 'imported song appears in the list', JSON.stringify(await opts()));
-  ok(await page.$eval('#song', s => s.selectedOptions[0].textContent) === 'Mein Stück', 'imported song is opened');
+  const impStars = await kh(() => __kh.library.list[__kh.library.list.length - 1].stars);
+  ok(typeof impStars === 'number' && impStars >= 0.5 && impStars <= 5 && (await rawOpts())[NB].startsWith(await kh(s => __kh.starText(s), impStars) + ' '),
+    'imported song gets estimated stars in front of its name', impStars + ' ' + (await rawOpts())[NB]);
+  ok(await selText() === 'Mein Stück', 'imported song is opened');
   ok(await page.textContent('#pos') === 'Takt 1 · Schritt 1 von 549', 'imported song has its steps');
   ok((await page.textContent('#msg')).includes('geladen'), 'import shows a message');
   ok(await page.isHidden('#dlg'), 'two-track MIDI: no hand dialog');
@@ -447,7 +493,7 @@ function hangingMidi() {
   // "Öffnen mit" / "Teilen": the Android app calls window.__importShared(name, base64).
   await page.evaluate(b64 => window.__importShared('Geteilt.mid', b64), fs.readFileSync(MID).toString('base64'));
   await page.waitForTimeout(300);
-  ok((await opts()).includes('Geteilt') && await page.$eval('#song', s => s.selectedOptions[0].textContent) === 'Geteilt', 'shared file is imported and opened');
+  ok((await opts()).includes('Geteilt') && await selText() === 'Geteilt', 'shared file is imported and opened');
 
   // Storage full: nothing is added, German message.
   const before = (await opts()).length;
@@ -480,7 +526,7 @@ function hangingMidi() {
   await sel(0);
   ok(await page.textContent('#pos') === 'Takt 1 · Schritt 1 von 549', 'old song opens');
 
-  await page.selectOption('#song', '0');
+  await page.selectOption('#song', String(HB));
   await page.click('#next'); await page.click('#next'); await page.click('#next');
   await page.screenshot({ path: 'app.png' });
   ok(errors.length === 0, 'no script errors', errors.join(' | '));

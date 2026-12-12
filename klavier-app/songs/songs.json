@@ -1,1206 +1,1536 @@
 [
  {
+  "file": "le-01-mittleres-c.mid",
+  "title": "1 · Das mittlere C",
+  "group": "lernen",
+  "stars": 0
+ },
+ {
+  "file": "le-02-c-d-e.mid",
+  "title": "2 · C, D und E",
+  "group": "lernen",
+  "stars": 0
+ },
+ {
+  "file": "le-03-fuenf-finger.mid",
+  "title": "3 · Fünf Finger: C bis G",
+  "group": "lernen",
+  "stars": 0
+ },
+ {
+  "file": "le-04-linke-hand.mid",
+  "title": "4 · Linke Hand: C bis G",
+  "group": "lernen",
+  "stars": 0
+ },
+ {
+  "file": "le-05-lange-und-kurze.mid",
+  "title": "5 · Lange und kurze Töne",
+  "group": "lernen",
+  "stars": 0
+ },
+ {
+  "file": "le-06-pausen.mid",
+  "title": "6 · Pausen zählen",
+  "group": "lernen",
+  "stars": 0
+ },
+ {
+  "file": "le-07-haende-abwechselnd.mid",
+  "title": "7 · Hände abwechselnd",
+  "group": "lernen",
+  "stars": 0
+ },
+ {
+  "file": "le-08-erstes-lied.mid",
+  "title": "8 · Mein erstes Lied",
+  "group": "lernen",
+  "stars": 0.5
+ },
+ {
+  "file": "le-09-dreivierteltakt.mid",
+  "title": "9 · Im Dreivierteltakt",
+  "group": "lernen",
+  "stars": 0.5
+ },
+ {
+  "file": "le-10-melodie-und-bass.mid",
+  "title": "10 · Melodie und Bass",
+  "group": "lernen",
+  "stars": 0.5
+ },
+ {
+  "file": "le-11-beide-haende.mid",
+  "title": "11 · Beide Hände zusammen",
+  "group": "lernen",
+  "stars": 0.5
+ },
+ {
+  "file": "le-12-erste-akkorde.mid",
+  "title": "12 · Erste Akkorde: C, F, G",
+  "group": "lernen",
+  "stars": 0.5
+ },
+ {
+  "file": "le-13-fuenf-finger-in-g.mid",
+  "title": "13 · Fünf Finger in G",
+  "group": "lernen",
+  "stars": 0.5
+ },
+ {
+  "file": "le-14-abschlussstueck.mid",
+  "title": "14 · Kleines Abschlussstück",
+  "group": "lernen",
+  "stars": 0.5
+ },
+ {
   "file": "herbstliebe.mid",
-  "title": "Herbstliebe"
+  "title": "Herbstliebe",
+  "stars": 2.5
  },
  {
   "file": "nebelmorgen.mid",
-  "title": "Nebelmorgen"
+  "title": "Nebelmorgen",
+  "stars": 2
  },
  {
   "file": "stille-felder.mid",
-  "title": "Stille Felder"
+  "title": "Stille Felder",
+  "stars": 2
  },
  {
   "file": "regen-am-fenster.mid",
-  "title": "Regen am Fenster"
+  "title": "Regen am Fenster",
+  "stars": 2
  },
  {
   "file": "abschied.mid",
-  "title": "Abschied"
+  "title": "Abschied",
+  "stars": 2
  },
  {
   "file": "laternen-im-schnee.mid",
-  "title": "Laternen im Schnee"
+  "title": "Laternen im Schnee",
+  "stars": 1.5
  },
  {
   "file": "alle-meine-entchen.mid",
-  "title": "Alle meine Entchen"
+  "title": "Alle meine Entchen",
+  "stars": 1
  },
  {
   "file": "haenschen-klein.mid",
-  "title": "Hänschen klein"
+  "title": "Hänschen klein",
+  "stars": 1
  },
  {
   "file": "bruder-jakob.mid",
-  "title": "Bruder Jakob"
+  "title": "Bruder Jakob",
+  "stars": 2
  },
  {
   "file": "morgen-kommt-der-weihnachtsmann.mid",
-  "title": "Morgen kommt der Weihnachtsmann"
+  "title": "Morgen kommt der Weihnachtsmann",
+  "stars": 1
  },
  {
   "file": "happy-birthday.mid",
-  "title": "Happy Birthday"
+  "title": "Happy Birthday",
+  "stars": 2
  },
  {
   "file": "ode-an-die-freude.mid",
-  "title": "Ode an die Freude"
+  "title": "Ode an die Freude",
+  "stars": 2
  },
  {
   "file": "we-wish-you.mid",
-  "title": "We Wish You a Merry Christmas"
+  "title": "We Wish You a Merry Christmas",
+  "stars": 2.5
  },
  {
   "file": "stille-nacht.mid",
-  "title": "Stille Nacht"
+  "title": "Stille Nacht",
+  "stars": 1.5
  },
  {
   "file": "jingle-bells.mid",
-  "title": "Jingle Bells"
+  "title": "Jingle Bells",
+  "stars": 2.5
  },
  {
   "file": "oh-when-the-saints.mid",
-  "title": "Oh When the Saints"
+  "title": "Oh When the Saints",
+  "stars": 2
  },
  {
   "file": "amazing-grace.mid",
-  "title": "Amazing Grace"
+  "title": "Amazing Grace",
+  "stars": 2
  },
  {
   "file": "auld-lang-syne.mid",
-  "title": "Auld Lang Syne"
+  "title": "Auld Lang Syne",
+  "stars": 2
  },
  {
   "file": "greensleeves.mid",
-  "title": "Greensleeves"
+  "title": "Greensleeves",
+  "stars": 2.5
  },
  {
   "file": "wiegenlied-brahms.mid",
-  "title": "Guten Abend, gut’ Nacht (Brahms)"
+  "title": "Guten Abend, gut’ Nacht (Brahms)",
+  "stars": 2.5
  },
  {
   "file": "menuett-g-dur.mid",
-  "title": "Menuett G-Dur (Petzold)"
+  "title": "Menuett G-Dur (Petzold)",
+  "stars": 2
  },
  {
   "file": "kleine-nachtmusik.mid",
-  "title": "Eine kleine Nachtmusik (Thema)"
+  "title": "Eine kleine Nachtmusik (Thema)",
+  "stars": 2
  },
  {
   "file": "kanon-in-d.mid",
-  "title": "Kanon in D (Pachelbel)"
+  "title": "Kanon in D (Pachelbel)",
+  "stars": 1.5
  },
  {
   "file": "morgenstimmung.mid",
-  "title": "Morgenstimmung (Grieg)"
+  "title": "Morgenstimmung (Grieg)",
+  "stars": 2.5
  },
  {
   "file": "halle-des-bergkoenigs.mid",
-  "title": "In der Halle des Bergkönigs (Grieg)"
+  "title": "In der Halle des Bergkönigs (Grieg)",
+  "stars": 2.5
  },
  {
   "file": "fuer-elise.mid",
-  "title": "Für Elise (Anfang)"
+  "title": "Für Elise (Anfang)",
+  "stars": 2.5
  },
  {
   "file": "kurz-erster-schritt.mid",
   "title": "Erster Schritt",
-  "group": "extra"
+  "group": "extra",
+  "stars": 0.5
  },
  {
   "file": "kurz-treppe-hinab.mid",
   "title": "Treppe hinab",
-  "group": "extra"
+  "group": "extra",
+  "stars": 0.5
  },
  {
   "file": "kurz-kleiner-walzer.mid",
   "title": "Kleiner Walzer",
-  "group": "extra"
+  "group": "extra",
+  "stars": 0.5
  },
  {
   "file": "kurz-abendlicht.mid",
   "title": "Abendlicht",
-  "group": "extra"
+  "group": "extra",
+  "stars": 0.5
  },
  {
   "file": "kurz-glockenturm.mid",
   "title": "Glockenturm",
-  "group": "extra"
+  "group": "extra",
+  "stars": 0.5
  },
  {
   "file": "kurz-tropfen.mid",
   "title": "Tropfen",
-  "group": "extra"
+  "group": "extra",
+  "stars": 0.5
  },
  {
   "file": "kurz-fuenf-finger.mid",
   "title": "Fünf Finger",
-  "group": "extra"
+  "group": "extra",
+  "stars": 0.5
  },
  {
   "file": "kurz-wiegenschritt.mid",
   "title": "Wiegenschritt",
-  "group": "extra"
+  "group": "extra",
+  "stars": 0.5
  },
  {
   "file": "kurz-mondweg.mid",
   "title": "Mondweg",
-  "group": "extra"
+  "group": "extra",
+  "stars": 0.5
  },
  {
   "file": "kurz-vogelruf.mid",
   "title": "Vogelruf",
-  "group": "extra"
+  "group": "extra",
+  "stars": 0.5
  },
  {
   "file": "kurz-leise-schritte.mid",
   "title": "Leise Schritte",
-  "group": "extra"
+  "group": "extra",
+  "stars": 0.5
  },
  {
   "file": "kurz-sternfunkeln.mid",
   "title": "Sternfunkeln",
-  "group": "extra"
+  "group": "extra",
+  "stars": 0.5
  },
  {
   "file": "kurz-heimweg.mid",
   "title": "Heimweg",
-  "group": "extra"
+  "group": "extra",
+  "stars": 0.5
  },
  {
   "file": "kurz-spieluhr.mid",
   "title": "Spieluhr",
-  "group": "extra"
+  "group": "extra",
+  "stars": 0.5
  },
  {
   "file": "kurz-wellen.mid",
   "title": "Wellen",
-  "group": "extra"
+  "group": "extra",
+  "stars": 1
  },
  {
   "file": "kurz-zwei-haende.mid",
   "title": "Zwei Hände",
-  "group": "extra"
+  "group": "extra",
+  "stars": 1
  },
  {
   "file": "kurz-schaukel.mid",
   "title": "Schaukel",
-  "group": "extra"
+  "group": "extra",
+  "stars": 1.5
  },
  {
   "file": "kurz-regentag.mid",
   "title": "Regentag",
-  "group": "extra"
+  "group": "extra",
+  "stars": 1.5
  },
  {
   "file": "kurz-morgenrot.mid",
   "title": "Morgenrot",
-  "group": "extra"
+  "group": "extra",
+  "stars": 1
  },
  {
   "file": "kurz-abschiedsbrief.mid",
   "title": "Abschiedsbrief",
-  "group": "extra"
+  "group": "extra",
+  "stars": 1.5
  },
  {
   "file": "kurz-nachtfalter.mid",
   "title": "Nachtfalter",
-  "group": "extra"
+  "group": "extra",
+  "stars": 1
  },
  {
   "file": "kurz-kerzenschein.mid",
   "title": "Kerzenschein",
-  "group": "extra"
+  "group": "extra",
+  "stars": 1
  },
  {
   "file": "kurz-hirtenlied.mid",
   "title": "Hirtenlied",
-  "group": "extra"
+  "group": "extra",
+  "stars": 1
  },
  {
   "file": "kurz-graue-wolken.mid",
   "title": "Graue Wolken",
-  "group": "extra"
+  "group": "extra",
+  "stars": 1.5
  },
  {
   "file": "kurz-kleine-fanfare.mid",
   "title": "Kleine Fanfare",
-  "group": "extra"
+  "group": "extra",
+  "stars": 1.5
  },
  {
   "file": "kurz-am-see.mid",
   "title": "Am See",
-  "group": "extra"
+  "group": "extra",
+  "stars": 1
  },
  {
   "file": "kurz-zwielicht.mid",
   "title": "Zwielicht",
-  "group": "extra"
+  "group": "extra",
+  "stars": 1.5
  },
  {
   "file": "kurz-sonnenuhr.mid",
   "title": "Sonnenuhr",
-  "group": "extra"
+  "group": "extra",
+  "stars": 1
  },
  {
   "file": "kurz-schneeflocken.mid",
   "title": "Schneeflocken",
-  "group": "extra"
+  "group": "extra",
+  "stars": 1.5
  },
  {
   "file": "kurz-gute-nacht-klavier.mid",
   "title": "Gute Nacht, Klavier",
-  "group": "extra"
+  "group": "extra",
+  "stars": 1.5
  },
  {
   "file": "mel-herbstwind.mid",
   "title": "Herbstwind",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-kleiner-bach.mid",
   "title": "Kleiner Bach",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-mondlicht-dorf.mid",
   "title": "Mondlicht über dem Dorf",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-spiegelsee.mid",
   "title": "Spiegelsee",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1.5
  },
  {
   "file": "mel-wanderlied.mid",
   "title": "Wanderlied",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-regenbogen.mid",
   "title": "Regenbogen",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-schattenspiel.mid",
   "title": "Schattenspiel",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-turmuhr.mid",
   "title": "Turmuhr",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1.5
  },
  {
   "file": "mel-fernweh.mid",
   "title": "Fernweh",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1.5
  },
  {
   "file": "mel-laternenfest.mid",
   "title": "Laternenfest",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-nachtzug.mid",
   "title": "Nachtzug",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-sommerabend.mid",
   "title": "Sommerabend",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-kleine-uhr.mid",
   "title": "Kleine Uhr",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1.5
  },
  {
   "file": "mel-weidenbaum.mid",
   "title": "Weidenbaum",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1
  },
  {
   "file": "mel-lichtung.mid",
   "title": "Lichtung",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-federleicht.mid",
   "title": "Federleicht",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-eisblumen.mid",
   "title": "Eisblumen",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-huegelland.mid",
   "title": "Hügelland",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1.5
  },
  {
   "file": "mel-kaminfeuer.mid",
   "title": "Kaminfeuer",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-daemmerstunde.mid",
   "title": "Dämmerstunde",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-moewenflug.mid",
   "title": "Möwenflug",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1
  },
  {
   "file": "mel-wolkenschiff.mid",
   "title": "Wolkenschiff",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-morgentau.mid",
   "title": "Morgentau",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-sternschnuppe.mid",
   "title": "Sternschnuppe",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1.5
  },
  {
   "file": "mel-altes-foto.mid",
   "title": "Altes Foto",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1.5
  },
  {
   "file": "mel-fischerboot.mid",
   "title": "Fischerboot",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1
  },
  {
   "file": "mel-brunnenplatz.mid",
   "title": "Brunnenplatz",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-nebelhorn.mid",
   "title": "Nebelhorn",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1.5
  },
  {
   "file": "mel-ballonfahrt.mid",
   "title": "Ballonfahrt",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-ritterburg.mid",
   "title": "Ritterburg",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-hirsch-im-wald.mid",
   "title": "Hirsch im Wald",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-seidenfaden.mid",
   "title": "Seidenfaden",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-kirschbluete.mid",
   "title": "Kirschblüte",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1.5
  },
  {
   "file": "mel-schaukelstuhl.mid",
   "title": "Schaukelstuhl",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-feierabend.mid",
   "title": "Feierabend",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-ruinen-im-abendrot.mid",
   "title": "Ruinen im Abendrot",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1
  },
  {
   "file": "mel-letzte-faehre.mid",
   "title": "Letzte Fähre",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1
  },
  {
   "file": "mel-leuchtfeuer.mid",
   "title": "Leuchtfeuer am Meer",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1
  },
  {
   "file": "mel-blaue-erinnerung.mid",
   "title": "Blaue Erinnerung",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1
  },
  {
   "file": "mel-stille-ebene.mid",
   "title": "Stille Ebene",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1
  },
  {
   "file": "mel-wasser-und-stein.mid",
   "title": "Wasser und Stein",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1
  },
  {
   "file": "mel-funken-im-dunkel.mid",
   "title": "Funken im Dunkel",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1
  },
  {
   "file": "mel-tiefblau.mid",
   "title": "Tiefblau",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2
  },
  {
   "file": "mel-walzer-am-kanal.mid",
   "title": "Walzer am Kanal",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 2.5
  },
  {
   "file": "mel-fallende-lichter.mid",
   "title": "Fallende Lichter",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1
  },
  {
   "file": "mel-salzwasser.mid",
   "title": "Salzwasser",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1.5
  },
  {
   "file": "mel-gemaltes-echo.mid",
   "title": "Gemaltes Echo",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1.5
  },
  {
   "file": "mel-leuchtende-quallen.mid",
   "title": "Leuchtende Quallen",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1
  },
  {
   "file": "mel-roter-faecher.mid",
   "title": "Roter Fächer",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1.5
  },
  {
   "file": "mel-verblasstes-gemaelde.mid",
   "title": "Verblasstes Gemälde",
-  "group": "melodie"
+  "group": "melodie",
+  "stars": 1
  },
  {
   "file": "ep-letzte-festung.mid",
   "title": "Die letzte Festung",
-  "group": "episch"
+  "group": "episch",
+  "stars": 3
  },
  {
   "file": "ep-hoerner-im-nebel.mid",
   "title": "Hörner im Nebel",
-  "group": "episch"
+  "group": "episch",
+  "stars": 2.5
  },
  {
   "file": "ep-schildwall.mid",
   "title": "Schildwall",
-  "group": "episch"
+  "group": "episch",
+  "stars": 2
  },
  {
   "file": "ep-drachenschatten.mid",
   "title": "Drachenschatten",
-  "group": "episch"
+  "group": "episch",
+  "stars": 2
  },
  {
   "file": "ep-kroenung.mid",
   "title": "Krönung",
-  "group": "episch"
+  "group": "episch",
+  "stars": 2.5
  },
  {
   "file": "ep-ritt-durch-die-steppe.mid",
   "title": "Ritt durch die Steppe",
-  "group": "episch"
+  "group": "episch",
+  "stars": 3.5
  },
  {
   "file": "ep-feuer-auf-den-zinnen.mid",
   "title": "Feuer auf den Zinnen",
-  "group": "episch"
+  "group": "episch",
+  "stars": 1.5
  },
  {
   "file": "ep-eid-der-waechter.mid",
   "title": "Eid der Wächter",
-  "group": "episch"
+  "group": "episch",
+  "stars": 2.5
  },
  {
   "file": "ep-sturm-auf-das-tor.mid",
   "title": "Sturm auf das Tor",
-  "group": "episch"
+  "group": "episch",
+  "stars": 2.5
  },
  {
   "file": "ep-abschied-der-helden.mid",
   "title": "Abschied der Helden",
-  "group": "episch"
+  "group": "episch",
+  "stars": 1
  },
  {
   "file": "ep-kriegstrommeln.mid",
   "title": "Kriegstrommeln",
-  "group": "episch"
+  "group": "episch",
+  "stars": 2
  },
  {
   "file": "ep-ruf-des-nordens.mid",
   "title": "Ruf des Nordens",
-  "group": "episch"
+  "group": "episch",
+  "stars": 2
  },
  {
   "file": "ep-das-grosse-tor.mid",
   "title": "Das große Tor",
-  "group": "episch"
+  "group": "episch",
+  "stars": 2.5
  },
  {
   "file": "ep-klingen-im-mondlicht.mid",
   "title": "Klingen im Mondlicht",
-  "group": "episch"
+  "group": "episch",
+  "stars": 3
  },
  {
   "file": "ep-nach-der-schlacht.mid",
   "title": "Nach der Schlacht",
-  "group": "episch"
+  "group": "episch",
+  "stars": 1
  },
  {
   "file": "ep-koenigreich-unter-dem-berg.mid",
   "title": "Königreich unter dem Berg",
-  "group": "episch"
+  "group": "episch",
+  "stars": 2.5
  },
  {
   "file": "ep-flammenschwinge.mid",
   "title": "Flammenschwinge",
-  "group": "episch"
+  "group": "episch",
+  "stars": 2.5
  },
  {
   "file": "ep-banner-im-wind.mid",
   "title": "Banner im Wind",
-  "group": "episch"
+  "group": "episch",
+  "stars": 2
  },
  {
   "file": "ep-letztes-gefecht.mid",
   "title": "Letztes Gefecht",
-  "group": "episch"
+  "group": "episch",
+  "stars": 2
  },
  {
   "file": "ep-der-lange-marsch.mid",
   "title": "Der lange Marsch",
-  "group": "episch"
+  "group": "episch",
+  "stars": 1.5
  },
  {
   "file": "sp-gemaelde-aus-asche.mid",
   "title": "Gemälde aus Asche",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 2
  },
  {
   "file": "sp-pinselstrich.mid",
   "title": "Pinselstrich",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 2
  },
  {
   "file": "sp-mimen-im-regen.mid",
   "title": "Mimen im Regen",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 2.5
  },
  {
   "file": "sp-laterne-der-expedition.mid",
   "title": "Laterne der Expedition",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 2.5
  },
  {
   "file": "sp-brief-an-die-stadt.mid",
   "title": "Brief an die Stadt",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 1.5
  },
  {
   "file": "sp-tanz-der-farben.mid",
   "title": "Tanz der Farben",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 2.5
  },
  {
   "file": "sp-monolith.mid",
   "title": "Monolith",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 2
  },
  {
   "file": "sp-sommernachtsfest.mid",
   "title": "Sommernachtsfest",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 3
  },
  {
   "file": "sp-zerbrochene-leinwand.mid",
   "title": "Zerbrochene Leinwand",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 1.5
  },
  {
   "file": "sp-reise-ohne-wiederkehr.mid",
   "title": "Reise ohne Wiederkehr",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 1.5
  },
  {
   "file": "sp-seidenweberin.mid",
   "title": "Seidenweberin",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 2.5
  },
  {
   "file": "sp-glockenkaefig.mid",
   "title": "Glockenkäfig",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 1
  },
  {
   "file": "sp-moosgrotte.mid",
   "title": "Moosgrotte",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 1
  },
  {
   "file": "sp-dornenkoenigin.mid",
   "title": "Dornenkönigin",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 3
  },
  {
   "file": "sp-pilger-der-tiefe.mid",
   "title": "Pilger der Tiefe",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 1
  },
  {
   "file": "sp-spinnenfaden.mid",
   "title": "Spinnenfaden",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 2
  },
  {
   "file": "sp-mondpfad.mid",
   "title": "Mondpfad",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 1.5
  },
  {
   "file": "sp-uhrwerkstadt.mid",
   "title": "Uhrwerkstadt",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 2
  },
  {
   "file": "sp-asche-und-seide.mid",
   "title": "Asche und Seide",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 2
  },
  {
   "file": "sp-stille-hoehlenstadt.mid",
   "title": "Stille Höhlenstadt",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 1.5
  },
  {
   "file": "sp-kristallvorspiel.mid",
   "title": "Kristallvorspiel",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 1.5
  },
  {
   "file": "sp-luftschiff.mid",
   "title": "Luftschiff über den Wolken",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 2
  },
  {
   "file": "sp-lied-fuer-die-verlorenen.mid",
   "title": "Lied für die Verlorenen",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 1
  },
  {
   "file": "sp-federtanz.mid",
   "title": "Federtanz am Feldweg",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 3.5
  },
  {
   "file": "sp-kampf-gegen-den-waechter.mid",
   "title": "Kampf gegen den Wächter",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 3.5
  },
  {
   "file": "sp-heimatdorf-am-meer.mid",
   "title": "Heimatdorf am Meer",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 2
  },
  {
   "file": "sp-kristall-erlischt.mid",
   "title": "Kristall erlischt",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 1
  },
  {
   "file": "sp-turm-der-magier.mid",
   "title": "Turm der Magier",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 1
  },
  {
   "file": "sp-siegeslied.mid",
   "title": "Siegeslied der Gefährten",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 2
  },
  {
   "file": "sp-zeitkompass.mid",
   "title": "Zeitkompass",
-  "group": "spiele"
+  "group": "spiele",
+  "stars": 2
  },
  {
   "file": "sf-glasregen.mid",
   "title": "Glasregen",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3
  },
  {
   "file": "sf-zinnsoldaten.mid",
   "title": "Zinnsoldaten",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 4
  },
  {
   "file": "sf-lampionnacht.mid",
   "title": "Lampionnacht",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3.5
  },
  {
   "file": "sf-spiegelwasser.mid",
   "title": "Spiegelwasser",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3
  },
  {
   "file": "sf-uhrwerk.mid",
   "title": "Uhrwerk",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3.5
  },
  {
   "file": "sf-wanderer-im-schnee.mid",
   "title": "Wanderer im Schnee",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3.5
  },
  {
   "file": "sf-kerzenmenuett.mid",
   "title": "Kerzenmenuett",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3.5
  },
  {
   "file": "sf-neonregen.mid",
   "title": "Neonregen",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3.5
  },
  {
   "file": "sf-lied-ohne-hafen.mid",
   "title": "Lied ohne Hafen",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3
  },
  {
   "file": "sf-glutwind.mid",
   "title": "Glutwind",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3.5
  },
  {
   "file": "sf-mondscheinbruecke.mid",
   "title": "Mondscheinbrücke",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3
  },
  {
   "file": "sf-steppenfuchs.mid",
   "title": "Steppenfuchs",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 4
  },
  {
   "file": "sf-wolkenbibliothek.mid",
   "title": "Wolkenbibliothek",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3.5
  },
  {
   "file": "sf-asche-und-rosen.mid",
   "title": "Asche und Rosen",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3.5
  },
  {
   "file": "sf-seidenstrasse.mid",
   "title": "Seidenstraße",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3.5
  },
  {
   "file": "sf-taschenuhr.mid",
   "title": "Taschenuhr",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3.5
  },
  {
   "file": "sf-hafen-im-nebel.mid",
   "title": "Hafen im Nebel",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3
  },
  {
   "file": "sf-sternschnuppenfang.mid",
   "title": "Sternschnuppenfang",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3.5
  },
  {
   "file": "sf-verlassene-station.mid",
   "title": "Verlassene Station",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3.5
  },
  {
   "file": "sf-libellentanz.mid",
   "title": "Libellentanz",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3.5
  },
  {
   "file": "sf-bergkapelle.mid",
   "title": "Bergkapelle",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3
  },
  {
   "file": "sf-zahnraeder.mid",
   "title": "Zahnräder",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3.5
  },
  {
   "file": "sf-abendbrief.mid",
   "title": "Abendbrief",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3.5
  },
  {
   "file": "sf-kompassnadel.mid",
   "title": "Kompassnadel",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3
  },
  {
   "file": "sf-schattentheater.mid",
   "title": "Schattentheater",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3.5
  },
  {
   "file": "sf-spieluhr-im-dachboden.mid",
   "title": "Spieluhr im Dachboden",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3
  },
  {
   "file": "sf-weisse-schwingen.mid",
   "title": "Weiße Schwingen",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3.5
  },
  {
   "file": "sf-kirmes.mid",
   "title": "Kirmes",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3.5
  },
  {
   "file": "sf-tiefseeleuchten.mid",
   "title": "Tiefseeleuchten",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 3
  },
  {
   "file": "sf-aufbruch.mid",
   "title": "Aufbruch",
-  "group": "fortgeschritten"
+  "group": "fortgeschritten",
+  "stars": 4
  },
  {
   "file": "sw-kathedrale-aus-eis.mid",
   "title": "Kathedrale aus Eis",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 4
  },
  {
   "file": "sw-tarantella-der-schatten.mid",
   "title": "Tarantella der Schatten",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 4.5
  },
  {
   "file": "sw-turm-der-sieben-glocken.mid",
   "title": "Turm der sieben Glocken",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 4
  },
  {
   "file": "sw-wuestensturm.mid",
   "title": "Wüstensturm",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 3.5
  },
  {
   "file": "sw-erinnerung-an-lichter.mid",
   "title": "Erinnerung an Lichter",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 3.5
  },
  {
   "file": "sw-mitternachtszug.mid",
   "title": "Mitternachtszug",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 4.5
  },
  {
   "file": "sw-lied-der-leuchttuerme.mid",
   "title": "Lied der Leuchttürme",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 4
  },
  {
   "file": "sw-gewitter-ueber-dem-moor.mid",
   "title": "Gewitter über dem Moor",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 4
  },
  {
   "file": "sw-sonnenwende.mid",
   "title": "Sonnenwende",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 3.5
  },
  {
   "file": "sw-klagelied-der-wellen.mid",
   "title": "Klagelied der Wellen",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 3.5
  },
  {
   "file": "sw-eisenherz.mid",
   "title": "Eisenherz",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 4.5
  },
  {
   "file": "sw-mottenflug.mid",
   "title": "Mottenflug",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 4
  },
  {
   "file": "sw-chronik-der-zeit.mid",
   "title": "Chronik der Zeit",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 3.5
  },
  {
   "file": "sw-galopp-der-funken.mid",
   "title": "Galopp der Funken",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 4
  },
  {
   "file": "sw-requiem-fuer-einen-stern.mid",
   "title": "Requiem für einen Stern",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 3.5
  },
  {
   "file": "sw-labyrinth-aus-spiegeln.mid",
   "title": "Labyrinth aus Spiegeln",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 3.5
  },
  {
   "file": "sw-fluegelschlag.mid",
   "title": "Flügelschlag",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 4
  },
  {
   "file": "sw-nordlichtwalzer.mid",
   "title": "Nordlichtwalzer",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 3.5
  },
  {
   "file": "sw-der-gefallene-koenig.mid",
   "title": "Der gefallene König",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 4
  },
  {
   "file": "sw-himmelssturm.mid",
   "title": "Himmelssturm",
-  "group": "schwer"
+  "group": "schwer",
+  "stars": 4.5
  },
  {
   "file": "ss-feuersturm.mid",
   "title": "Feuersturm",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 5
  },
  {
   "file": "ss-der-letzte-tanz.mid",
   "title": "Der letzte Tanz",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 5
  },
  {
   "file": "ss-glaeserne-ewigkeit.mid",
   "title": "Gläserne Ewigkeit",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 4.5
  },
  {
   "file": "ss-rache-des-ozeans.mid",
   "title": "Rache des Ozeans",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 4.5
  },
  {
   "file": "ss-thron-aus-blitzen.mid",
   "title": "Thron aus Blitzen",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 5
  },
  {
   "file": "ss-hexensabbat.mid",
   "title": "Hexensabbat",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 4.5
  },
  {
   "file": "ss-sternenkollaps.mid",
   "title": "Sternenkollaps",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 5
  },
  {
   "file": "ss-ballade-vom-weltenende.mid",
   "title": "Ballade vom Weltenende",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 4.5
  },
  {
   "file": "ss-kristallsturm.mid",
   "title": "Kristallsturm",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 5
  },
  {
   "file": "ss-ikarus.mid",
   "title": "Ikarus",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 5
  },
  {
   "file": "ss-mondfinsternis.mid",
   "title": "Mondfinsternis",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 5
  },
  {
   "file": "ss-wilde-jagd.mid",
   "title": "Wilde Jagd",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 5
  },
  {
   "file": "ss-sonnensturm.mid",
   "title": "Sonnensturm",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 4.5
  },
  {
   "file": "ss-glutkrone.mid",
   "title": "Glutkrone",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 5
  },
  {
   "file": "ss-perpetuum-ss-g.mid",
   "title": "Perpetuum in G",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 4.5
  },
  {
   "file": "ss-der-drachenkoenig-erwacht.mid",
   "title": "Der Drachenkönig erwacht",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 5
  },
  {
   "file": "ss-wasserspiele-im-sturm.mid",
   "title": "Wasserspiele im Sturm",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 4.5
  },
  {
   "file": "ss-der-gaukler.mid",
   "title": "Der Gaukler",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 5
  },
  {
   "file": "ss-totentanz-der-glocken.mid",
   "title": "Totentanz der Glocken",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 5
  },
  {
   "file": "ss-unendlichkeit.mid",
   "title": "Unendlichkeit",
-  "group": "sehrschwer"
+  "group": "sehrschwer",
+  "stars": 4.5
  },
  {
   "file": "st-zaertlichkeit.mid",
   "title": "Zärtlichkeit",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 2.5
  },
  {
   "file": "st-zorn.mid",
   "title": "Zorn",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 4
  },
  {
   "file": "st-vertraeumt.mid",
   "title": "Verträumt",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 3
  },
  {
   "file": "st-alte-postkarten.mid",
   "title": "Alte Postkarten",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 2.5
  },
  {
   "file": "st-triumph.mid",
   "title": "Triumph",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 4
  },
  {
   "file": "st-spukhaus.mid",
   "title": "Spukhaus",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 2.5
  },
  {
   "file": "st-uebermuetiger-kobold.mid",
   "title": "Übermütiger Kobold",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 3.5
  },
  {
   "file": "st-sehnsucht.mid",
   "title": "Sehnsucht",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 3
  },
  {
   "file": "st-frieden.mid",
   "title": "Frieden",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 2.5
  },
  {
   "file": "st-unruhe.mid",
   "title": "Unruhe",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 3.5
  },
  {
   "file": "st-hoffnung.mid",
   "title": "Hoffnung",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 3
  },
  {
   "file": "st-trauerzug.mid",
   "title": "Trauerzug",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 3
  },
  {
   "file": "st-stolz.mid",
   "title": "Stolz",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 3.5
  },
  {
   "file": "st-verliebt.mid",
   "title": "Verliebt",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 3.5
  },
  {
   "file": "st-einsamkeit.mid",
   "title": "Einsamkeit",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 2.5
  },
  {
   "file": "st-kobold-im-klee.mid",
   "title": "Kobold im Klee",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 3.5
  },
  {
   "file": "st-geheimnis.mid",
   "title": "Geheimnis",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 2.5
  },
  {
   "file": "st-dankbarkeit.mid",
   "title": "Dankbarkeit",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 3
  },
  {
   "file": "st-trotz.mid",
   "title": "Trotz",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 4
  },
  {
   "file": "st-schwerelos.mid",
   "title": "Schwerelos",
-  "group": "stimmung"
+  "group": "stimmung",
+  "stars": 2.5
  }
 ]

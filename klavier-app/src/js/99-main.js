@@ -16,6 +16,7 @@ window.__back = () => {
 window.__kh = {
   app, audio, keyboard, library, handsDialog, parseMidi, parseMusicXml, parseAny, detectKind, songFromScore,
   defaultHands, handsAreClear, packScore, unpackScore, buildSteps, noteName, VERSION,
+  difficultyFeatures, estimateStars, starText, starsOf,
   /** Classes of the key `midi`, e.g. "key white on R". */
   keyClass: midi => keyboard.keys.get(midi).className,
 };

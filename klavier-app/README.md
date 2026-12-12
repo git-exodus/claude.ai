@@ -4,13 +4,13 @@ Android-App zum Klavierlernen. Sie zeigt eine Klaviatur mit allen 88 Tasten und 
 welche Taste gespielt wird: **rechte Hand blau, linke Hand grün**, gehaltene Töne heller.
 Stücke werden als MIDI- oder MusicXML-Dateien importiert und bleiben in der App gespeichert.
 
-Aktuelle Version: **0.9.0**
+Aktuelle Version: **0.10.0**
 
 ## 1. Bedienung
 
 | Element | Funktion |
 |---|---|
-| Auswahlfeld oben | Stück wählen, in Gruppen: „Stücke“, „Extra: Kurze Melodien“, „Extra: Melodien“, „Extra: Episch“, „Extra: Spielmusik“, „Extra: Sehr fortgeschritten“, „Extra: Schwer“, „Extra: Sehr schwer“, „Extra: Stimmungen“, „Geladene Stücke“ (importierte) |
+| Auswahlfeld oben | Stück wählen; vor jedem Namen die Schwierigkeit als Sterne (siehe Abschnitt 3). Gruppen: „Lernen“, „Stücke“, „Extra: Kurze Melodien“, „Extra: Melodien“, „Extra: Episch“, „Extra: Spielmusik“, „Extra: Sehr fortgeschritten“, „Extra: Schwer“, „Extra: Sehr schwer“, „Extra: Stimmungen“, „Geladene Stücke“ (importierte) |
 | 📂 Stück laden | MIDI- oder MusicXML-Datei vom Handy wählen; sie wird geprüft, gespeichert und geöffnet |
 | ⏮ Anfang | Abspielen anhalten und zu Schritt 1 springen (auf schmalen Handys unter 720 px nur ⏮; dort fehlt auch das Wort „Tempo“) |
 | ◀ Zurück / Weiter ▶ | einen Schritt zurück / vor; die neuen Töne erklingen kurz (höchstens 3 s) |
@@ -97,9 +97,59 @@ ungenau; solche Stücke werden von Hand übertragen (wie „Herbstliebe“).
 ## 3. Eingebaute Stücke
 
 Reihenfolge, angezeigte Namen und Gruppe stehen in `songs/songs.json` (`[{"file": "x.mid", "title": "X"}]`,
-mit `"group": "extra"` für die kurzen Melodien, `"group": "melodie"` für die Melodien, `"episch"`, `"spiele"`, `"fortgeschritten"`, `"schwer"`, `"sehrschwer"` und `"stimmung"` für die weiteren Gruppen).
+mit `"group": "lernen"` für die Übungen ganz oben, `"group": "extra"` für die kurzen Melodien, `"group": "melodie"` für die Melodien, `"episch"`, `"spiele"`, `"fortgeschritten"`, `"schwer"`, `"sehrschwer"` und `"stimmung"` für die weiteren Gruppen).
 Eine `.mid` in `songs/`, die dort fehlt, kommt ans Ende; ihr Name ist der Dateiname mit großem
-Anfangsbuchstaben.
+Anfangsbuchstaben. Die App startet trotz der Übungen davor mit „Herbstliebe“ (Suche nach dem Namen).
+
+### Schwierigkeit in Sternen (seit 0.10.0)
+
+Vor jedem Namen in der Liste stehen fünf Sternplätze als Text, weil das Auswahlfeld des Handys keine
+Farben oder Bilder in Einträgen erlaubt: `★` voll, `½` halber Stern, `☆` leer (ausgegraut wirkt nur der
+leere Stern). Beispiel: „★★½☆☆ Herbstliebe“. 0 Sterne = „☆☆☆☆☆“.
+
+- Eingebaute Stücke: Wert `"stars"` in `songs/songs.json` (0 bis 5 in halben Schritten).
+- Geladene Stücke (und eine eingebaute `.mid` ohne Wert): Schätzung in `src/js/10-stars.js`
+  (`estimateStars`), beim ersten Anzeigen berechnet. Sie misst: dichteste Stelle (Anschläge pro
+  Sekunde in einer Hand, 2-s-Fenster), Anteil gleichzeitig spielender Hände, Akkordgröße, weiteste
+  Griffweite, schnelle Sprünge über eine Oktave, Länge. Formel: 0,4 × (Rate − 1) + 0,8 × beide Hände
+  + 1,0 × (Akkordgröße − 1) + 0,08 × (Griff − 7 Halbtöne) + 0,03 × Sprünge/min (höchstens 30)
+  + bis 0,3 für Länge über 30 s; gerundet auf halbe Sterne, ½ bis 5.
+- So entstanden die Werte der eingebauten Stücke: Schätzung für jedes Stück, dann je Gruppe auf einen
+  Bereich begrenzt (Kurze Melodien ½–1½, Stücke 1–3, Melodien 1–2½, Episch und Spielmusik 1–3½,
+  Sehr fortgeschritten 3–4, Schwer 3½–4½, Stimmungen 2½–4, Sehr schwer +½ und dann 4½–5).
+  Lernen von Hand: 0 für die ersten sieben Übungen, ½ ab dem ersten kleinen Lied.
+  Die Bereiche und die Formel sind eigene Festlegungen.
+
+Aktuelle Werte:
+
+**Lernen:** 0: 1 · Das mittlere C, 2 · C, D und E, 3 · Fünf Finger: C bis G, 4 · Linke Hand: C bis G, 5 · Lange und kurze Töne, 6 · Pausen zählen, 7 · Hände abwechselnd; ½: 8 · Mein erstes Lied, 9 · Im Dreivierteltakt, 10 · Melodie und Bass, 11 · Beide Hände zusammen, 12 · Erste Akkorde: C, F, G, 13 · Fünf Finger in G, 14 · Kleines Abschlussstück
+
+**Stücke:** 1: Alle meine Entchen, Hänschen klein, Morgen kommt der Weihnachtsmann; 1½: Laternen im Schnee, Stille Nacht, Kanon in D (Pachelbel); 2: Nebelmorgen, Stille Felder, Regen am Fenster, Abschied, Bruder Jakob, Happy Birthday, Ode an die Freude, Oh When the Saints, Amazing Grace, Auld Lang Syne, Menuett G-Dur (Petzold), Eine kleine Nachtmusik (Thema); 2½: Herbstliebe, We Wish You a Merry Christmas, Jingle Bells, Greensleeves, Guten Abend, gut’ Nacht (Brahms), Morgenstimmung (Grieg), In der Halle des Bergkönigs (Grieg), Für Elise (Anfang)
+
+**Extra: Kurze Melodien:** ½: Erster Schritt, Treppe hinab, Kleiner Walzer, Abendlicht, Glockenturm, Tropfen, Fünf Finger, Wiegenschritt, Mondweg, Vogelruf, Leise Schritte, Sternfunkeln, Heimweg, Spieluhr; 1: Wellen, Zwei Hände, Morgenrot, Nachtfalter, Kerzenschein, Hirtenlied, Am See, Sonnenuhr; 1½: Schaukel, Regentag, Abschiedsbrief, Graue Wolken, Kleine Fanfare, Zwielicht, Schneeflocken, Gute Nacht, Klavier
+
+**Extra: Melodien:** 1: Weidenbaum, Möwenflug, Fischerboot, Ruinen im Abendrot, Letzte Fähre, Leuchtfeuer am Meer, Blaue Erinnerung, Stille Ebene, Wasser und Stein, Funken im Dunkel, Fallende Lichter, Leuchtende Quallen, Verblasstes Gemälde; 1½: Spiegelsee, Turmuhr, Fernweh, Kleine Uhr, Hügelland, Sternschnuppe, Altes Foto, Nebelhorn, Kirschblüte, Salzwasser, Gemaltes Echo, Roter Fächer; 2: Herbstwind, Kleiner Bach, Mondlicht über dem Dorf, Wanderlied, Regenbogen, Schattenspiel, Laternenfest, Nachtzug, Sommerabend, Lichtung, Federleicht, Eisblumen, Kaminfeuer, Dämmerstunde, Wolkenschiff, Morgentau, Brunnenplatz, Ballonfahrt, Ritterburg, Hirsch im Wald, Seidenfaden, Schaukelstuhl, Feierabend, Tiefblau; 2½: Walzer am Kanal
+
+**Extra: Episch:** 1: Abschied der Helden, Nach der Schlacht; 1½: Feuer auf den Zinnen, Der lange Marsch; 2: Schildwall, Drachenschatten, Kriegstrommeln, Ruf des Nordens, Banner im Wind, Letztes Gefecht; 2½: Hörner im Nebel, Krönung, Eid der Wächter, Sturm auf das Tor, Das große Tor, Königreich unter dem Berg, Flammenschwinge; 3: Die letzte Festung, Klingen im Mondlicht; 3½: Ritt durch die Steppe
+
+**Extra: Spielmusik:** 1: Glockenkäfig, Moosgrotte, Pilger der Tiefe, Lied für die Verlorenen, Kristall erlischt, Turm der Magier; 1½: Brief an die Stadt, Zerbrochene Leinwand, Reise ohne Wiederkehr, Mondpfad, Stille Höhlenstadt, Kristallvorspiel; 2: Gemälde aus Asche, Pinselstrich, Monolith, Spinnenfaden, Uhrwerkstadt, Asche und Seide, Luftschiff über den Wolken, Heimatdorf am Meer, Siegeslied der Gefährten, Zeitkompass; 2½: Mimen im Regen, Laterne der Expedition, Tanz der Farben, Seidenweberin; 3: Sommernachtsfest, Dornenkönigin; 3½: Federtanz am Feldweg, Kampf gegen den Wächter
+
+**Extra: Sehr fortgeschritten:** 3: Glasregen, Spiegelwasser, Lied ohne Hafen, Mondscheinbrücke, Hafen im Nebel, Bergkapelle, Kompassnadel, Spieluhr im Dachboden, Tiefseeleuchten; 3½: Lampionnacht, Uhrwerk, Wanderer im Schnee, Kerzenmenuett, Neonregen, Glutwind, Wolkenbibliothek, Asche und Rosen, Seidenstraße, Taschenuhr, Sternschnuppenfang, Verlassene Station, Libellentanz, Zahnräder, Abendbrief, Schattentheater, Weiße Schwingen, Kirmes; 4: Zinnsoldaten, Steppenfuchs, Aufbruch
+
+**Extra: Schwer:** 3½: Wüstensturm, Erinnerung an Lichter, Sonnenwende, Klagelied der Wellen, Chronik der Zeit, Requiem für einen Stern, Labyrinth aus Spiegeln, Nordlichtwalzer; 4: Kathedrale aus Eis, Turm der sieben Glocken, Lied der Leuchttürme, Gewitter über dem Moor, Mottenflug, Galopp der Funken, Flügelschlag, Der gefallene König; 4½: Tarantella der Schatten, Mitternachtszug, Eisenherz, Himmelssturm
+
+**Extra: Sehr schwer:** 4½: Gläserne Ewigkeit, Rache des Ozeans, Hexensabbat, Ballade vom Weltenende, Sonnensturm, Perpetuum in G, Wasserspiele im Sturm, Unendlichkeit; 5: Feuersturm, Der letzte Tanz, Thron aus Blitzen, Sternenkollaps, Kristallsturm, Ikarus, Mondfinsternis, Wilde Jagd, Glutkrone, Der Drachenkönig erwacht, Der Gaukler, Totentanz der Glocken
+
+**Extra: Stimmungen:** 2½: Zärtlichkeit, Alte Postkarten, Spukhaus, Frieden, Einsamkeit, Geheimnis, Schwerelos; 3: Verträumt, Sehnsucht, Hoffnung, Trauerzug, Dankbarkeit; 3½: Übermütiger Kobold, Unruhe, Stolz, Verliebt, Kobold im Klee; 4: Zorn, Triumph, Trotz
+
+### Lernen (seit 0.10.0)
+
+14 kurze Übungen für völlige Anfänger, eigene Melodien, Tempo 60–72, nur Viertel und längere Noten,
+alle zwischen C3 und D5: 1 Das mittlere C · 2 C, D und E · 3 Fünf Finger: C bis G (rechts) ·
+4 Linke Hand: C bis G · 5 Lange und kurze Töne (Ganze, Halbe, Viertel) · 6 Pausen zählen ·
+7 Hände abwechselnd · 8 Mein erstes Lied · 9 Im Dreivierteltakt · 10 Melodie und Bass ·
+11 Beide Hände zusammen · 12 Erste Akkorde: C, F, G · 13 Fünf Finger in G · 14 Kleines Abschlussstück.
+Erzeugt mit dem Hilfsskript `lernen.py` (Scratchpad, nicht im Repository), Dateien `songs/le-*.mid`.
 
 | Stück | Schritte | Herkunft |
 |---|---|---|
@@ -260,10 +310,11 @@ klavier-app/
     06-keyboard.js     88 Tasten, Markierung, Zoom, Mitlaufen, Tastenproportionen
     07-library.js      eingebaute + importierte Stücke, Speichern
     08-hands.js        Hände-Dialog beim Import
-    09-app.js          Bedienung: Auswahl, Import, Weiter/Zurück, Abspielen, Tempo, Ton
+    09-app.js          Bedienung: Auswahl (mit Sternen), Import, Weiter/Zurück, Abspielen, Tempo, Ton
+    10-stars.js        Schwierigkeit: Merkmale messen, Sterne schätzen, Sterntext
     99-main.js         Start, Übergabe von Android (__importShared, __back), Test-Zugang window.__kh
   songs/*.mid          eingebaute Stücke (build.py bettet sie ein)
-  songs/songs.json     Reihenfolge und Namen der eingebauten Stücke
+  songs/songs.json     Reihenfolge, Namen, Gruppe und Sterne der eingebauten Stücke
   build.py             src/ + songs/ -> android/app/src/main/assets/index.html (erzeugt, nicht bearbeiten)
   build-apk.sh         build.py + Gradle -> Klavierherz.apk
   android/             Android-Hülle: WebView, die index.html lädt; MainActivity öffnet die Dateiauswahl,
@@ -278,7 +329,7 @@ Nur `src/`, `songs/`, `android/app/src/main/java` und `android/app/src/main/res`
 ## 5. Bauen, Testen, Ausliefern
 
 ```bash
-cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 121 passed, 0 failed
+cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 132 passed, 0 failed
 /home/user/claude.ai/klavier-app/build-apk.sh                          # baut Klavierherz.apk
 ```
 
@@ -295,6 +346,9 @@ Ab 0.5.0 zählt die Version unter 1.0, weil die App noch nicht fertig ist. Die f
 1.0.0–1.3.0 heißen jetzt 0.1–0.4. Der interne Android-`versionCode` steigt trotzdem weiter (0.5.0 = 5),
 damit sich die neue APK über die alte installieren lässt.
 
+- **0.10.0** – Schwierigkeit als Sterne vor jedem Namen in der Liste (½ bis 5, Lernen 0–½; geladene
+  Stücke geschätzt); neue Gruppe „Lernen“ ganz oben mit 14 Anfänger-Übungen; App startet weiter mit
+  „Herbstliebe“; 260 eingebaute Stücke; 11 neue Prüfungen (132).
 - **0.9.0** – Keine sehr schnellen Stellen mehr in den drei schweren Gruppen (Tempo-Grenze, siehe
   Abschnitt 3; „Zahnräder“, „Uhrwerk“, „Steppenfuchs“, „Perpetuum in G“ und „Wasserspiele im Sturm“
   langsamer, damit ihre Sechzehntel bleiben); „Schwer“ auf 21 und „Insane“ auf 25 Takte gekürzt;
@@ -351,4 +405,4 @@ damit sich die neue APK über die alte installieren lässt.
 - Hände eines schon importierten Stücks nachträglich ändern (bisher nur beim Import).
 - Wiederholungen in MusicXML ausschreiben.
 - Schneller springen (z. B. zu einem Takt), da ein Stück Hunderte Schritte hat.
-- Nicht getestet: echtes Handy (Dateiauswahl, „Öffnen mit“/„Teilen“, Klang, Lesbarkeit der Tasten bei 1×).
+- Nicht getestet: echtes Handy (Dateiauswahl, „Öffnen mit“/„Teilen“, Klang, Lesbarkeit der Tasten bei 1×, Darstellung der Sterne ★ ½ ☆ in der Android-Auswahlliste).

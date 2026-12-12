@@ -11,8 +11,9 @@ Source layout:
                   with "group": "extra" is listed under "Extra: Kurze Melodien", "melodie" under
                   "Extra: Melodien", "episch" under "Extra: Episch", "spiele" under "Extra: Spielmusik",
                   "fortgeschritten" under "Extra: Sehr fortgeschritten", "schwer" under "Extra: Schwer",
-                  "sehrschwer" under "Extra: Sehr schwer", "stimmung" under "Extra: Stimmungen".
-                  A .mid file
+                  "sehrschwer" under "Extra: Sehr schwer", "stimmung" under "Extra: Stimmungen", "lernen" under "Lernen".
+                  "stars" (0 to 5 in half steps) is the difficulty shown in the list; without it the
+                  app estimates it (src/js/10-stars.js). A .mid file
                   not listed there comes last, named after the file with a capital first letter:
                   herbstliebe.mid -> "Herbstliebe".
 """
@@ -36,7 +37,7 @@ def builtin_songs():
         if name not in known:
             stem = os.path.splitext(name)[0]
             entries.append({'file': name, 'title': stem[:1].upper() + stem[1:]})
-    return [{'name': e['title'], 'group': e.get('group', 'main'),
+    return [{'name': e['title'], 'group': e.get('group', 'main'), 'stars': e.get('stars'),
              'data': base64.b64encode(open(os.path.join(folder, e['file']), 'rb').read()).decode()}
             for e in entries]
 

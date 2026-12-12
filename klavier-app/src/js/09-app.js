@@ -21,8 +21,10 @@ const app = {
     keyboard.build();
     handsDialog.init();
     library.load();
-    this.fillSongs(0);
-    this.openSong(0);
+    // Start with "Herbstliebe" (the "Lernen" exercises come before it in the list).
+    const first = Math.max(0, library.list.findIndex(e => e.name === 'Herbstliebe'));
+    this.fillSongs(first);
+    this.openSong(first);
 
     $('song').addEventListener('change', e => this.openSong(+e.target.value));
     $('load').addEventListener('click', () => $('file').click());
@@ -59,7 +61,7 @@ const app = {
   fillSongs(sel) {
     const s = $('song');
     s.innerHTML = '';
-    const labels = { main: 'Stücke', extra: 'Extra: Kurze Melodien', melodie: 'Extra: Melodien', episch: 'Extra: Episch', spiele: 'Extra: Spielmusik',
+    const labels = { lernen: 'Lernen', main: 'Stücke', extra: 'Extra: Kurze Melodien', melodie: 'Extra: Melodien', episch: 'Extra: Episch', spiele: 'Extra: Spielmusik',
       fortgeschritten: 'Extra: Sehr fortgeschritten', schwer: 'Extra: Schwer', sehrschwer: 'Extra: Sehr schwer',
       stimmung: 'Extra: Stimmungen', import: 'Geladene Stücke' };
     const groups = {};
@@ -72,7 +74,7 @@ const app = {
       }
       const o = document.createElement('option');
       o.value = i;
-      o.textContent = e.name;
+      o.textContent = starText(starsOf(e)) + ' ' + e.name;   // difficulty first, e.g. "★★½☆☆ Name"
       groups[g].appendChild(o);
     });
     s.value = sel;
