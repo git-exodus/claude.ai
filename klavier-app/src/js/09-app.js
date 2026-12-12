@@ -59,7 +59,7 @@ const app = {
   fillSongs(sel) {
     const s = $('song');
     s.innerHTML = '';
-    const labels = { main: 'Stücke', extra: 'Extra: Kurze Melodien', melodie: 'Extra: Melodien', import: 'Geladene Stücke' };
+    const labels = { main: 'Stücke', extra: 'Extra: Kurze Melodien', melodie: 'Extra: Melodien', episch: 'Extra: Episch', spiele: 'Extra: Spielmusik', import: 'Geladene Stücke' };
     const groups = {};
     library.list.forEach((e, i) => {
       const g = e.group || 'main';

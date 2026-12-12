@@ -502,5 +502,255 @@
   "file": "mel-verblasstes-gemaelde.mid",
   "title": "Verblasstes Gemälde",
   "group": "melodie"
+ },
+ {
+  "file": "ep-letzte-festung.mid",
+  "title": "Die letzte Festung",
+  "group": "episch"
+ },
+ {
+  "file": "ep-hoerner-im-nebel.mid",
+  "title": "Hörner im Nebel",
+  "group": "episch"
+ },
+ {
+  "file": "ep-schildwall.mid",
+  "title": "Schildwall",
+  "group": "episch"
+ },
+ {
+  "file": "ep-drachenschatten.mid",
+  "title": "Drachenschatten",
+  "group": "episch"
+ },
+ {
+  "file": "ep-kroenung.mid",
+  "title": "Krönung",
+  "group": "episch"
+ },
+ {
+  "file": "ep-ritt-durch-die-steppe.mid",
+  "title": "Ritt durch die Steppe",
+  "group": "episch"
+ },
+ {
+  "file": "ep-feuer-auf-den-zinnen.mid",
+  "title": "Feuer auf den Zinnen",
+  "group": "episch"
+ },
+ {
+  "file": "ep-eid-der-waechter.mid",
+  "title": "Eid der Wächter",
+  "group": "episch"
+ },
+ {
+  "file": "ep-sturm-auf-das-tor.mid",
+  "title": "Sturm auf das Tor",
+  "group": "episch"
+ },
+ {
+  "file": "ep-abschied-der-helden.mid",
+  "title": "Abschied der Helden",
+  "group": "episch"
+ },
+ {
+  "file": "ep-kriegstrommeln.mid",
+  "title": "Kriegstrommeln",
+  "group": "episch"
+ },
+ {
+  "file": "ep-ruf-des-nordens.mid",
+  "title": "Ruf des Nordens",
+  "group": "episch"
+ },
+ {
+  "file": "ep-das-grosse-tor.mid",
+  "title": "Das große Tor",
+  "group": "episch"
+ },
+ {
+  "file": "ep-klingen-im-mondlicht.mid",
+  "title": "Klingen im Mondlicht",
+  "group": "episch"
+ },
+ {
+  "file": "ep-nach-der-schlacht.mid",
+  "title": "Nach der Schlacht",
+  "group": "episch"
+ },
+ {
+  "file": "ep-koenigreich-unter-dem-berg.mid",
+  "title": "Königreich unter dem Berg",
+  "group": "episch"
+ },
+ {
+  "file": "ep-flammenschwinge.mid",
+  "title": "Flammenschwinge",
+  "group": "episch"
+ },
+ {
+  "file": "ep-banner-im-wind.mid",
+  "title": "Banner im Wind",
+  "group": "episch"
+ },
+ {
+  "file": "ep-letztes-gefecht.mid",
+  "title": "Letztes Gefecht",
+  "group": "episch"
+ },
+ {
+  "file": "ep-der-lange-marsch.mid",
+  "title": "Der lange Marsch",
+  "group": "episch"
+ },
+ {
+  "file": "sp-gemaelde-aus-asche.mid",
+  "title": "Gemälde aus Asche",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-pinselstrich.mid",
+  "title": "Pinselstrich",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-mimen-im-regen.mid",
+  "title": "Mimen im Regen",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-laterne-der-expedition.mid",
+  "title": "Laterne der Expedition",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-brief-an-die-stadt.mid",
+  "title": "Brief an die Stadt",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-tanz-der-farben.mid",
+  "title": "Tanz der Farben",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-monolith.mid",
+  "title": "Monolith",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-sommernachtsfest.mid",
+  "title": "Sommernachtsfest",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-zerbrochene-leinwand.mid",
+  "title": "Zerbrochene Leinwand",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-reise-ohne-wiederkehr.mid",
+  "title": "Reise ohne Wiederkehr",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-seidenweberin.mid",
+  "title": "Seidenweberin",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-glockenkaefig.mid",
+  "title": "Glockenkäfig",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-moosgrotte.mid",
+  "title": "Moosgrotte",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-dornenkoenigin.mid",
+  "title": "Dornenkönigin",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-pilger-der-tiefe.mid",
+  "title": "Pilger der Tiefe",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-spinnenfaden.mid",
+  "title": "Spinnenfaden",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-mondpfad.mid",
+  "title": "Mondpfad",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-uhrwerkstadt.mid",
+  "title": "Uhrwerkstadt",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-asche-und-seide.mid",
+  "title": "Asche und Seide",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-stille-hoehlenstadt.mid",
+  "title": "Stille Höhlenstadt",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-kristallvorspiel.mid",
+  "title": "Kristallvorspiel",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-luftschiff.mid",
+  "title": "Luftschiff über den Wolken",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-lied-fuer-die-verlorenen.mid",
+  "title": "Lied für die Verlorenen",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-federtanz.mid",
+  "title": "Federtanz am Feldweg",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-kampf-gegen-den-waechter.mid",
+  "title": "Kampf gegen den Wächter",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-heimatdorf-am-meer.mid",
+  "title": "Heimatdorf am Meer",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-kristall-erlischt.mid",
+  "title": "Kristall erlischt",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-turm-der-magier.mid",
+  "title": "Turm der Magier",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-siegeslied.mid",
+  "title": "Siegeslied der Gefährten",
+  "group": "spiele"
+ },
+ {
+  "file": "sp-zeitkompass.mid",
+  "title": "Zeitkompass",
+  "group": "spiele"
  }
 ]

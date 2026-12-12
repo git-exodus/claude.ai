@@ -4,13 +4,13 @@ Android-App zum Klavierlernen. Sie zeigt eine Klaviatur mit allen 88 Tasten und 
 welche Taste gespielt wird: **rechte Hand blau, linke Hand grün**, gehaltene Töne heller.
 Stücke werden als MIDI- oder MusicXML-Dateien importiert und bleiben in der App gespeichert.
 
-Aktuelle Version: **0.6.1**
+Aktuelle Version: **0.7.0**
 
 ## 1. Bedienung
 
 | Element | Funktion |
 |---|---|
-| Auswahlfeld oben | Stück wählen, in Gruppen: „Stücke“, „Extra: Kurze Melodien“, „Extra: Melodien“, „Geladene Stücke“ (importierte) |
+| Auswahlfeld oben | Stück wählen, in Gruppen: „Stücke“, „Extra: Kurze Melodien“, „Extra: Melodien“, „Extra: Episch“, „Extra: Spielmusik“, „Geladene Stücke“ (importierte) |
 | 📂 Stück laden | MIDI- oder MusicXML-Datei vom Handy wählen; sie wird geprüft, gespeichert und geöffnet |
 | ⏮ Anfang | Abspielen anhalten und zu Schritt 1 springen (auf schmalen Handys unter 720 px nur ⏮; dort fehlt auch das Wort „Tempo“) |
 | ◀ Zurück / Weiter ▶ | einen Schritt zurück / vor; die neuen Töne erklingen kurz (höchstens 3 s) |
@@ -97,7 +97,7 @@ ungenau; solche Stücke werden von Hand übertragen (wie „Herbstliebe“).
 ## 3. Eingebaute Stücke
 
 Reihenfolge, angezeigte Namen und Gruppe stehen in `songs/songs.json` (`[{"file": "x.mid", "title": "X"}]`,
-mit `"group": "extra"` für die kurzen Melodien, `"group": "melodie"` für die Melodien).
+mit `"group": "extra"` für die kurzen Melodien, `"group": "melodie"` für die Melodien, `"episch"` und `"spiele"` für die beiden neuesten Gruppen).
 Eine `.mid` in `songs/`, die dort fehlt, kommt ans Ende; ihr Name ist der Dateiname mit großem
 Anfangsbuchstaben.
 
@@ -157,9 +157,34 @@ Anfangsbuchstaben.
   Akkordeon-Walzer), Fallende Lichter (6/8, fallende Linie), Salzwasser (rechte Hand zweistimmig),
   Gemaltes Echo (linke Hand antwortet), Leuchtende Quallen (hoch, viele Pausen, lydisch),
   Roter Fächer (Habanera-Rhythmus, 2/4), Verblasstes Gemälde (Spieluhr, geborgtes b-Moll).
-- Doppelt-Prüfung beim Erzeugen (nicht in `run.sh`): kein Titel doppelt; keine zwei Stücke mit gleichem
+- Doppelt-Prüfung beim Erzeugen (nicht in `run.sh`, gilt für alle Gruppen): kein Titel doppelt; keine zwei Stücke mit gleichem
   Anfang (erste 7 Töne gleich geformt) oder einer gemeinsamen Phrase von 8 Tönen mit gleichen Abständen
   und Längen, in jeder Tonart. `run.sh` prüft die Titel.
+
+**Extra: Episch** (`songs/ep-*.mid`, 20 eigene, 12–13 Takte, 32–78 Schritte) – heroische Film- und
+Schlachtmusik: Moll, Hornrufe, punktierte Marschrhythmen, Oktaven, linke Hand mit Grundton-Quint-Oktav-
+Akkorden („power“) oder pochenden Oktaven („octave“); einige werden schneller (Tempowechsel in der Datei):
+Die letzte Festung, Hörner im Nebel, Schildwall, Drachenschatten, Krönung, Ritt durch die Steppe, Feuer auf
+den Zinnen, Eid der Wächter, Sturm auf das Tor, Abschied der Helden, Kriegstrommeln, Ruf des Nordens,
+Das große Tor, Klingen im Mondlicht, Nach der Schlacht, Königreich unter dem Berg, Flammenschwinge,
+Banner im Wind, Letztes Gefecht, Der lange Marsch.
+
+**Extra: Spielmusik** (`songs/sp-*.mid`, 30 eigene, 28–118 Schritte) – im Stil von Spiele-Soundtracks,
+eigene Melodien, nichts übernommen:
+
+- Französisch-neoromantisch (Walzer, Chanson, Akkordeon), angeregt von „Clair Obscur“: Gemälde aus Asche,
+  Pinselstrich, Mimen im Regen, Laterne der Expedition, Brief an die Stadt, Tanz der Farben, Monolith,
+  Sommernachtsfest, Zerbrochene Leinwand, Reise ohne Wiederkehr.
+- Düster-barocke Kammermusik (Ostinato, Verzierungen, Alberti-Bass, Orgelpunkt), angeregt von „Silksong“:
+  Seidenweberin, Glockenkäfig, Moosgrotte, Dornenkönigin, Pilger der Tiefe, Spinnenfaden, Mondpfad,
+  Uhrwerkstadt, Asche und Seide, Stille Höhlenstadt.
+- Klassische JRPG-Stücke, angeregt von „Final Fantasy“: Kristallvorspiel (eigenes Arpeggio-Muster),
+  Luftschiff über den Wolken, Lied für die Verlorenen, Federtanz am Feldweg, Kampf gegen den Wächter,
+  Heimatdorf am Meer, Kristall erlischt, Turm der Magier, Siegeslied der Gefährten, Zeitkompass.
+
+Tempowechsel in: Die letzte Festung, Ritt durch die Steppe, Sturm auf das Tor, Abschied der Helden,
+Das große Tor, Letztes Gefecht, Gemälde aus Asche, Brief an die Stadt, Monolith, Reise ohne Wiederkehr,
+Lied für die Verlorenen, Kampf gegen den Wächter, Kristall erlischt, Zeitkompass.
 
 **Handspanne:** In keinem eingebauten Stück liegen angeschlagene und noch gehaltene Tasten einer Hand
 weiter als 8 weiße Tasten (eine Oktave) auseinander (Test in `run.sh`). Dafür wurden in 0.5.0 die
@@ -204,7 +229,7 @@ Nur `src/`, `songs/`, `android/app/src/main/java` und `android/app/src/main/res`
 ## 5. Bauen, Testen, Ausliefern
 
 ```bash
-cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 118 passed, 0 failed
+cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 119 passed, 0 failed
 /home/user/claude.ai/klavier-app/build-apk.sh                          # baut Klavierherz.apk
 ```
 
@@ -220,6 +245,10 @@ cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet:
 Ab 0.5.0 zählt die Version unter 1.0, weil die App noch nicht fertig ist. Die früheren Versionen
 1.0.0–1.3.0 heißen jetzt 0.1–0.4. Der interne Android-`versionCode` steigt trotzdem weiter (0.5.0 = 5),
 damit sich die neue APK über die alte installieren lässt.
+
+- **0.7.0** – 50 neue eigene Stücke in zwei Gruppen: „Extra: Episch“ (20) und „Extra: Spielmusik“ (30),
+  viele mit Tempowechsel; neue Begleitarten der linken Hand (Power-Akkorde, Oktaven, Alberti-Bass);
+  Doppelt-Prüfung gegen alle Stücke.
 
 - **0.6.1** – Die 8 letzten Melodien („Am alten Pier“ bis „Was bleibt“) klangen zu gleich und sind durch
   8 neue mit je eigener Idee ersetzt (Takt, Rhythmus, Begleitung, Lage), siehe Abschnitt 3.

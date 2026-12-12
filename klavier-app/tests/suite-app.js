@@ -288,11 +288,12 @@ function hangingMidi() {
   const index = JSON.parse(fs.readFileSync(path.join(ROOT, 'songs/songs.json'), 'utf8'));
   const titles = index.map(e => e.title);
   const NB = titles.length, NX = index.filter(e => e.group === 'extra').length, NM = index.filter(e => e.group === 'melodie').length;
-  ok(NB === 106 && NX === 30 && NM === 50, '106 built-in songs in songs.json: 30 short melodies, 50 melodies', NB + ' / ' + NX + ' / ' + NM);
+  const NE = index.filter(e => e.group === 'episch').length, NS = index.filter(e => e.group === 'spiele').length;
+  ok(NB === 156 && NX === 30 && NM === 50 && NE === 20 && NS === 30, '156 built-in songs: 30 short melodies, 50 melodies, 20 epic, 30 game-style', [NB, NX, NM, NE, NS].join(' / '));
   ok(new Set(titles).size === NB, 'no song title twice', NB - new Set(titles).size);
   ok(JSON.stringify((await allOpts()).slice(0, NB)) === JSON.stringify(titles), 'built-in songs shown in songs.json order with their titles');
   const groups = await page.$$eval('#song optgroup', g => g.map(x => x.label + ':' + x.children.length).join(' | '));
-  ok(groups === 'Stücke:26 | Extra: Kurze Melodien:30 | Extra: Melodien:50', 'song list grouped: Stücke, Extra: Kurze Melodien, Extra: Melodien', groups);
+  ok(groups === 'Stücke:26 | Extra: Kurze Melodien:30 | Extra: Melodien:50 | Extra: Episch:20 | Extra: Spielmusik:30', 'song list grouped (Stücke, Kurze Melodien, Melodien, Episch, Spielmusik)', groups);
   const songCheck = await kh(n => {
     const white = m => Math.floor(m / 12) * 7 + [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6][m % 12];
     const broken = [], wide = [], short = [];
@@ -303,6 +304,7 @@ function hangingMidi() {
       if (!st || !has('R') || (!extra && (st.length < 8 || !has('L')))) broken.push(i);
       if (extra && (st.length < 8 || st.length > 25)) short.push(i + ':' + st.length);
       if (g === 'melodie' && (st.length < 15 || st.length > 50)) short.push(i + ':' + st.length);
+      if ((g === 'episch' || g === 'spiele') && (st.length < 25 || st.length > 120 || !has('L'))) short.push(i + ':' + st.length);
       // Hand span: struck plus still held keys of one hand within 8 white keys (one octave).
       st.forEach((x, k) => { for (const h of ['R', 'L']) {
         const ms = x.notes.concat(x.held).filter(m => m.hand === h).map(m => m.midi);
@@ -313,8 +315,17 @@ function hangingMidi() {
     return { broken, wide, short };
   }, NB);
   ok(songCheck.broken.length === 0, 'every built-in song opens; full pieces have both hands', JSON.stringify(songCheck.broken));
-  ok(songCheck.short.length === 0, 'short melodies have 8 to 25 steps, melodies 15 to 50', JSON.stringify(songCheck.short));
+  ok(songCheck.short.length === 0, 'step counts: short melodies 8-25, melodies 15-50, epic and game pieces 25-120 with both hands', JSON.stringify(songCheck.short));
   ok(songCheck.wide.length === 0, 'no built-in chord wider than 8 white keys for one hand', JSON.stringify(songCheck.wide.slice(0, 10)));
+  const tempoChange = await kh(() => {
+    const i = __kh.library.list.findIndex(e => e.name === 'Sturm auf das Tor');
+    __kh.app.openSong(i);
+    const st = __kh.app.steps, gap = bar => { const k = st.findIndex(x => x.bar === bar); return st[k + 1].sec - st[k].sec; };
+    const r = gap(1) / gap(9);
+    __kh.app.openSong(0);
+    return r;
+  });
+  ok(Math.abs(tempoChange - 144 / 132) < 0.01, 'tempo change inside a song is used (Sturm auf das Tor: 132 -> 144 at bar 9)', tempoChange.toFixed(3));
   await page.selectOption('#song', '0');
 
   // --- Anfang ---
