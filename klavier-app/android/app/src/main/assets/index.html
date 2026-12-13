@@ -56,7 +56,7 @@ button { padding: 8px 10px; }
 #speed-box { display: flex; align-items: center; gap: 4px; font-size: 14px; flex: 1; min-width: 0; }
 #speed { flex: 1; min-width: 50px; margin: 0; accent-color: #ff6b8b; }  /* no default side margins: the % sits close */
 #speed-val { min-width: 48px; flex-shrink: 0; text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums; }
-#sound { width: 44px; padding: 8px 0; }
+#opts { padding: 6px 9px; font-size: 17px; }
 #zoom-box { display: flex; align-items: center; gap: 4px; }
 #zoom-box button { width: 38px; padding: 8px 0; }
 #zoom-val { width: 28px; text-align: center; font-weight: 700; }
@@ -94,7 +94,7 @@ button { padding: 8px 10px; }
   padding: 10px 16px; border-radius: 10px; font-size: 15px; z-index: 10; max-width: 90%; }
 
 /* Hand dialog: full-screen dim layer, scrollable box (the phone is landscape, so little height). */
-#dlg { position: fixed; inset: 0; background: #000a; display: flex; align-items: center; justify-content: center; z-index: 20; }
+#dlg, #opts-panel { position: fixed; inset: 0; background: #000a; display: flex; align-items: center; justify-content: center; z-index: 20; }
 .dlg-box { background: #2a2640; border-radius: 14px; padding: 12px 16px; width: min(560px, 94vw); max-height: 94vh;
   overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
 #dlg-title { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
@@ -112,6 +112,11 @@ button { padding: 8px 10px; }
 .mark svg { display: block; width: 100%; height: 100%; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
 .mark.R svg { stroke: #6fb2ff; }
 .mark.L svg { stroke: #6ee08f; }
+
+/* Options window: one switch per row (a large checkbox on the right). */
+.opts-box h2 { margin: 0; font-size: 16px; }
+.opt { cursor: pointer; }
+.opt input { width: 26px; height: 26px; accent-color: #c8456a; flex: none; }
 </style>
 <div id="app">
   <header id="top">
@@ -119,7 +124,8 @@ button { padding: 8px 10px; }
     <select id="song" aria-label="Stück"></select>
     <button id="load">📂 Stück laden</button>
     <input id="file" type="file" accept=".mid,.midi,.kar,.musicxml,.xml,.mxl,audio/midi,audio/x-midi,application/vnd.recordare.musicxml+xml,application/vnd.recordare.musicxml" hidden>
-    <span id="credit">v0.12.0</span>
+    <button id="opts" aria-label="Optionen">⚙️</button>
+    <span id="credit">v0.13.0</span>
   </header>
   <div id="info">
     <span id="pos"></span>
@@ -145,7 +151,6 @@ button { padding: 8px 10px; }
       <input id="speed" type="range" min="20" max="150" step="10" value="100">
       <span id="speed-val"></span>
     </label>
-    <button id="sound" aria-label="Ton an">🔊</button>
     <span id="zoom-box">
       <button id="zoom-out" aria-label="Verkleinern">−</button>
       <span id="zoom-val">1×</span>
@@ -154,6 +159,17 @@ button { padding: 8px 10px; }
   </div>
   <div id="kbd-scroll"><div id="kbd"></div></div>
   <div id="msg" hidden></div>
+  <!-- Options (09-app.js): small fold-out window; the choices are kept in localStorage. -->
+  <div id="opts-panel" hidden>
+    <div class="dlg-box opts-box">
+      <h2>Optionen</h2>
+      <label class="dlg-row opt"><span class="dlg-info"><b>Ton</b><small>Klavierklang beim Spielen</small></span>
+        <input id="opt-sound" type="checkbox"></label>
+      <label class="dlg-row opt"><span class="dlg-info"><b>Pause nach der Schleife</b><small>1 Sekunde, bevor die Schleife wieder von vorn beginnt</small></span>
+        <input id="opt-loop-pause" type="checkbox"></label>
+      <div class="dlg-btns"><button id="opts-close">Schließen</button></div>
+    </div>
+  </div>
   <!-- Hand dialog (08-hands.js): shown on import when the hands are not obvious. -->
   <div id="dlg" hidden>
     <div class="dlg-box">
@@ -181,7 +197,7 @@ const BUILTIN_SONGS = [{"name": "1 \u00b7 Das mittlere C", "group": "lernen", "s
 // MIDI reading: Standard MIDI File (format 0 and 1) -> score (see 03-score.js).
 // ---------------------------------------------------------------------------
 
-const VERSION = '0.12.0';
+const VERSION = '0.13.0';
 
 /** Lowest and highest key of an 88-key piano (A0 and C8) as MIDI numbers. */
 const KEY_LOW = 21, KEY_HIGH = 108;
@@ -609,8 +625,8 @@ function buildSteps(song) {
   return steps;
 }
 
-/** German note name, e.g. 61 -> "Cis4" (octave numbers as in the usual C4 = middle C). */
-const NOTE_NAMES = ['C', 'Cis', 'D', 'Dis', 'E', 'F', 'Fis', 'G', 'Gis', 'A', 'Ais', 'H'];
+/** American note name, e.g. 61 -> "C#4", 71 -> "B4" (octave numbers as in the usual C4 = middle C). */
+const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 function noteName(midi, withOctave = true) {
   return NOTE_NAMES[midi % 12] + (withOctave ? Math.floor(midi / 12) - 1 : '');
 }
@@ -1010,13 +1026,16 @@ const handsDialog = {
 /* ===== 09-app.js ===== */
 // ---------------------------------------------------------------------------
 // The app screen: song choice (grouped) + import, step position, Anfang/Weiter/Zurück,
-// auto play with speed control, loop between two steps, sound on/off, keyboard zoom
+// auto play with speed control, loop between two steps (optional 1 s pause before it starts over),
+// options window (sound, loop pause; kept in localStorage), keyboard zoom
 // and "Mitlaufen" (follow the keys again after moving the keyboard by hand).
 // Import paths: the "Stück laden" button (file picker) and "Öffnen mit"/"Teilen"
 // from other apps (Android hands the file over via window.__importShared).
 // ---------------------------------------------------------------------------
 
 const $ = id => document.getElementById(id);
+const SETTINGS_KEY = 'klavierherz.settings';
+const LOOP_PAUSE_MS = 1000;   // pause after the loop's last step, so the new start is easy to hear
 
 const app = {
   steps: [],
@@ -1024,7 +1043,8 @@ const app = {
   playing: false,
   timer: 0,
   nextAt: 0,           // performance.now() time the next auto-play step is due
-  sound: true,
+  sound: true,         // option "Ton"
+  loopPause: true,     // option "Pause nach der Schleife"
   loopOn: false,       // repeat the steps in the "Schleife" fields (see loopRange)
 
   init() {
@@ -1044,14 +1064,17 @@ const app = {
     $('next').addEventListener('click', () => { audio.unlock(); this.stop(); this.go(this.nextIndex(), false); });
     $('play').addEventListener('click', () => { audio.unlock(); this.playing ? this.stop() : this.play(); });
     $('speed').addEventListener('input', () => this.showSpeed());
-    $('sound').addEventListener('click', () => {
-      this.sound = !this.sound;
+    // Options window: ⚙️ opens it; "Schließen" or a tap beside the box closes it.
+    this.loadSettings();
+    $('opts').addEventListener('click', () => this.openOptions());
+    $('opts-close').addEventListener('click', () => this.closeOptions());
+    $('opts-panel').addEventListener('click', e => { if (e.target === $('opts-panel')) this.closeOptions(); });
+    $('opt-sound').addEventListener('change', e => {
+      this.sound = e.target.checked;
       if (!this.sound) audio.stopAll();
-      // Symbol only (the control row is full); the label is for screen readers.
-      $('sound').textContent = this.sound ? '🔊' : '🔇';
-      $('sound').setAttribute('aria-label', this.sound ? 'Ton an' : 'Ton aus');
-      $('sound').classList.toggle('off', !this.sound);
+      this.saveSettings();
     });
+    $('opt-loop-pause').addEventListener('change', e => { this.loopPause = e.target.checked; this.saveSettings(); });
     $('zoom-in').addEventListener('click', () => { keyboard.changeZoom(1); keyboard.follow(this.steps[this.cur]); });
     $('zoom-out').addEventListener('click', () => keyboard.changeZoom(-1));
     // Keyboard moved by hand: show "Mitlaufen"; tapping it follows the current keys again.
@@ -1228,6 +1251,25 @@ const app = {
     $('loop-box').classList.toggle('on', this.loopOn);
   },
 
+  /** Reads the options kept from the last run (missing or broken: the defaults, sound and pause on). */
+  loadSettings() {
+    let o = {};
+    try { o = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {}; } catch (e) { o = {}; }
+    this.sound = o.sound !== false;
+    this.loopPause = o.loopPause !== false;
+    $('opt-sound').checked = this.sound;
+    $('opt-loop-pause').checked = this.loopPause;
+  },
+
+  saveSettings() {
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ sound: this.sound, loopPause: this.loopPause })); }
+    catch (e) { /* storage full: the choice still holds until the app is closed */ }
+  },
+
+  openOptions() { $('opts-panel').hidden = false; },
+  closeOptions() { $('opts-panel').hidden = true; },
+  optionsOpen() { return !$('opts-panel').hidden; },
+
   speed() { return +$('speed').value / 100; },
   showSpeed() { $('speed-val').textContent = $('speed').value + ' %'; },
 
@@ -1246,7 +1288,8 @@ const app = {
   /**
    * Auto play: shows and sounds the current step, then waits for the next one. With the loop on,
    * the loop's last step is followed by its first; the wait is as long as the last step would
-   * last in the song (its distance to the following step, or its longest note at the song's end).
+   * last in the song (its distance to the following step, or its longest note at the song's end),
+   * plus LOOP_PAUSE_MS when the option "Pause nach der Schleife" is on (not scaled by the speed).
    */
   tick() {
     const s = this.steps[this.cur];
@@ -1260,7 +1303,7 @@ const app = {
     const gap = after ? after.sec - s.sec : Math.max(0.3, ...s.notes.map(n => n.endSec - n.sec));
     // After a stall (e.g. the phone was busy) continue from now instead of rushing through missed steps.
     if (performance.now() - this.nextAt > 250) this.nextAt = performance.now();
-    this.nextAt += gap / this.speed() * 1000;
+    this.nextAt += gap / this.speed() * 1000 + (wraps && this.loopPause ? LOOP_PAUSE_MS : 0);
     this.timer = setTimeout(() => { this.cur = ni; this.tick(); }, Math.max(0, this.nextAt - performance.now()));
   },
 
@@ -1397,9 +1440,10 @@ app.init();
 /** Called by the Android app when a file arrives via "Öffnen mit" or "Teilen" (bytes as base64). */
 window.__importShared = (fileName, b64) => app.importBytes(fileName, fromBase64(b64));
 
-/** Android back button: closes the hand dialog if open. Returns true if it handled the press. */
+/** Android back button: closes the hand dialog or the options window if open. Returns true if it handled the press. */
 window.__back = () => {
   if (handsDialog.isOpen()) { handsDialog.close(null); return true; }
+  if (app.optionsOpen()) { app.closeOptions(); return true; }
   return false;
 };
 

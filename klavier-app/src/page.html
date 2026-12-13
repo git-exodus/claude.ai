@@ -4,7 +4,8 @@
     <select id="song" aria-label="Stück"></select>
     <button id="load">📂 Stück laden</button>
     <input id="file" type="file" accept=".mid,.midi,.kar,.musicxml,.xml,.mxl,audio/midi,audio/x-midi,application/vnd.recordare.musicxml+xml,application/vnd.recordare.musicxml" hidden>
-    <span id="credit">v0.12.0</span>
+    <button id="opts" aria-label="Optionen">⚙️</button>
+    <span id="credit">v0.13.0</span>
   </header>
   <div id="info">
     <span id="pos"></span>
@@ -30,7 +31,6 @@
       <input id="speed" type="range" min="20" max="150" step="10" value="100">
       <span id="speed-val"></span>
     </label>
-    <button id="sound" aria-label="Ton an">🔊</button>
     <span id="zoom-box">
       <button id="zoom-out" aria-label="Verkleinern">−</button>
       <span id="zoom-val">1×</span>
@@ -39,6 +39,17 @@
   </div>
   <div id="kbd-scroll"><div id="kbd"></div></div>
   <div id="msg" hidden></div>
+  <!-- Options (09-app.js): small fold-out window; the choices are kept in localStorage. -->
+  <div id="opts-panel" hidden>
+    <div class="dlg-box opts-box">
+      <h2>Optionen</h2>
+      <label class="dlg-row opt"><span class="dlg-info"><b>Ton</b><small>Klavierklang beim Spielen</small></span>
+        <input id="opt-sound" type="checkbox"></label>
+      <label class="dlg-row opt"><span class="dlg-info"><b>Pause nach der Schleife</b><small>1 Sekunde, bevor die Schleife wieder von vorn beginnt</small></span>
+        <input id="opt-loop-pause" type="checkbox"></label>
+      <div class="dlg-btns"><button id="opts-close">Schließen</button></div>
+    </div>
+  </div>
   <!-- Hand dialog (08-hands.js): shown on import when the hands are not obvious. -->
   <div id="dlg" hidden>
     <div class="dlg-box">

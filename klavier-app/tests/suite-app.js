@@ -85,7 +85,7 @@ function hangingMidi() {
   ok(info.first === 'L30,L42,R57', 'step 1 = left F#1+F#2, right A3', info.first);
   ok(info.lastBar === 155, 'last step is in bar 155 (the final A is tied into bar 156)', info.lastBar);
   ok(await page.textContent('#pos') === 'Takt 1 · Schritt 1 von 549', 'position text at start');
-  ok(await page.textContent('#names') === 'Rechts: A3Links: Fis1 Fis2', 'note names of step 1', await page.textContent('#names'));
+  ok(await page.textContent('#names') === 'Rechts: A3Links: F#1 F#2', 'note names of step 1', await page.textContent('#names'));
   ok(await page.isDisabled('#prev'), 'Zurück is disabled on step 1');
 
   // --- keyboard ---
@@ -176,7 +176,7 @@ function hangingMidi() {
     await page.setViewportSize({ width: w, height: 360 });
     const t = await kh(() => {
       const r = id => document.getElementById(id).getBoundingClientRect();
-      const v = r('speed-val'), sl = r('speed'), snd = r('sound'), el = document.getElementById('speed-val');
+      const v = r('speed-val'), sl = r('speed'), snd = r('zoom-out'), el = document.getElementById('speed-val');
       return { gap: v.left - sl.right, free: snd.left - v.right, fits: el.scrollWidth <= el.clientWidth, oneRow: r('start').top === r('zoom-in').top };
     });
     ok(t.gap >= 0 && t.gap <= 8 && t.free >= 0 && t.fits && t.oneRow, 'tempo number next to the slider, fully visible, one control row at ' + w + ' px', JSON.stringify(t));
@@ -194,9 +194,22 @@ function hangingMidi() {
   ok(await kh(() => __kh.app.cur) === stopped && await page.textContent('#play') === '▶ Start', 'Stopp halts auto play');
   await page.click('#next');
   ok(await kh(() => __kh.app.cur) === stopped + 1, 'Weiter works after auto play');
-  await page.click('#sound');
-  ok(await page.textContent('#sound') === '🔇' && await page.getAttribute('#sound', 'aria-label') === 'Ton aus', 'sound can be switched off');
-  await page.click('#sound');
+  // --- options window (⚙️): sound and loop pause, kept after a restart ---
+  ok(await page.isHidden('#opts-panel') && await page.isHidden('#sound'), 'options window closed at start; no sound button in the control row');
+  await page.click('#opts');
+  ok(await page.isVisible('#opts-panel') && await page.isChecked('#opt-sound') && await page.isChecked('#opt-loop-pause'),
+    'options window opens; sound and loop pause on by default');
+  await page.click('#opt-sound');
+  ok(await kh(() => !__kh.app.sound), 'sound can be switched off in the options');
+  ok(await page.evaluate(() => window.__back()) === true && await page.isHidden('#opts-panel'), 'Android back closes the options window');
+  await page.click('#opts');
+  await page.click('#opts-panel', { position: { x: 5, y: 5 } });
+  ok(await page.isHidden('#opts-panel'), 'tap beside the box closes the options window');
+  ok(JSON.parse(await page.evaluate(() => localStorage.getItem('klavierherz.settings'))).sound === false, 'sound choice is stored');
+  await page.click('#opts'); await page.click('#opt-sound'); await page.click('#opts-close');
+  ok(await kh(() => __kh.app.sound) && await page.isHidden('#opts-panel'), 'sound on again; Schließen closes the window');
+  ok(await kh(() => [61, 63, 66, 68, 70, 71].map(m => __kh.noteName(m)).join(' ')) === 'C#4 D#4 F#4 G#4 A#4 B4',
+    'note names are American (C#, D#, F#, G#, A#, B)');
 
   // --- end of auto play: last notes ring out, button back to Start ---
   await kh(() => __kh.app.go(__kh.app.steps.length - 2));
@@ -454,6 +467,20 @@ function hangingMidi() {
   for (let k = 0; k < 20; k++) { seen.add(await kh(() => __kh.app.cur)); await page.waitForTimeout(100); }
   await page.click('#play');
   ok([...seen].every(c => c >= 19 && c <= 21) && seen.has(19) && seen.has(21) && seen.size === 3, 'auto play repeats the loop', JSON.stringify([...seen]));
+  // Pause after the loop: the wait from the last loop step back to the first is 1 s longer when on.
+  const wrapWait = async on => {
+    await kh(p => { __kh.app.loopPause = p; }, on);
+    await kh(() => __kh.app.go(21));
+    await page.click('#play');
+    const t0 = Date.now();
+    await page.waitForFunction(() => __kh.app.cur === 19, null, { timeout: 5000, polling: 20 });
+    const ms = Date.now() - t0;
+    await page.click('#play');
+    return ms;
+  };
+  const wOff = await wrapWait(false), wOn = await wrapWait(true);
+  ok(wOn - wOff >= 850 && wOn - wOff <= 1300, 'pause after the loop: about 1 s longer before it starts over (option on)', wOff + ' / ' + wOn + ' ms');
+  await kh(() => { __kh.app.loopPause = true; });
   // Loop at the song's end: Weiter on the last step goes back instead of being disabled.
   const last = await kh(() => __kh.app.steps.length);
   await page.fill('#loop-from', String(last - 1)); await page.fill('#loop-to', String(last + 50)); await page.dispatchEvent('#loop-to', 'change');
@@ -544,7 +571,11 @@ function hangingMidi() {
   ok((await page.textContent('#msg')).startsWith('Stück kann nicht geöffnet werden'), 'unplayable song: message');
   await kh(() => { __kh.library.list.pop(); });
 
+  await page.click('#opts'); await page.click('#opt-loop-pause'); await page.click('#opts-close');
   await page.reload();
+  ok(!(await page.isChecked('#opt-loop-pause')) && await page.isChecked('#opt-sound') && await kh(() => !__kh.app.loopPause && __kh.app.sound),
+    'options are kept after a restart (loop pause off, sound on)');
+  await page.click('#opts'); await page.click('#opt-loop-pause'); await page.click('#opts-close');
   const kept = await opts();
   ok(JSON.stringify(kept) === '["Mein Stück","Mein Stück (2)","Übung","Übung2","Einspurig","Band","Geteilt"]', 'imported songs are kept after restart', JSON.stringify(kept));
   await sel(0);

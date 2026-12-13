@@ -1,12 +1,15 @@
 // ---------------------------------------------------------------------------
 // The app screen: song choice (grouped) + import, step position, Anfang/Weiter/Zurück,
-// auto play with speed control, loop between two steps, sound on/off, keyboard zoom
+// auto play with speed control, loop between two steps (optional 1 s pause before it starts over),
+// options window (sound, loop pause; kept in localStorage), keyboard zoom
 // and "Mitlaufen" (follow the keys again after moving the keyboard by hand).
 // Import paths: the "Stück laden" button (file picker) and "Öffnen mit"/"Teilen"
 // from other apps (Android hands the file over via window.__importShared).
 // ---------------------------------------------------------------------------
 
 const $ = id => document.getElementById(id);
+const SETTINGS_KEY = 'klavierherz.settings';
+const LOOP_PAUSE_MS = 1000;   // pause after the loop's last step, so the new start is easy to hear
 
 const app = {
   steps: [],
@@ -14,7 +17,8 @@ const app = {
   playing: false,
   timer: 0,
   nextAt: 0,           // performance.now() time the next auto-play step is due
-  sound: true,
+  sound: true,         // option "Ton"
+  loopPause: true,     // option "Pause nach der Schleife"
   loopOn: false,       // repeat the steps in the "Schleife" fields (see loopRange)
 
   init() {
@@ -34,14 +38,17 @@ const app = {
     $('next').addEventListener('click', () => { audio.unlock(); this.stop(); this.go(this.nextIndex(), false); });
     $('play').addEventListener('click', () => { audio.unlock(); this.playing ? this.stop() : this.play(); });
     $('speed').addEventListener('input', () => this.showSpeed());
-    $('sound').addEventListener('click', () => {
-      this.sound = !this.sound;
+    // Options window: ⚙️ opens it; "Schließen" or a tap beside the box closes it.
+    this.loadSettings();
+    $('opts').addEventListener('click', () => this.openOptions());
+    $('opts-close').addEventListener('click', () => this.closeOptions());
+    $('opts-panel').addEventListener('click', e => { if (e.target === $('opts-panel')) this.closeOptions(); });
+    $('opt-sound').addEventListener('change', e => {
+      this.sound = e.target.checked;
       if (!this.sound) audio.stopAll();
-      // Symbol only (the control row is full); the label is for screen readers.
-      $('sound').textContent = this.sound ? '🔊' : '🔇';
-      $('sound').setAttribute('aria-label', this.sound ? 'Ton an' : 'Ton aus');
-      $('sound').classList.toggle('off', !this.sound);
+      this.saveSettings();
     });
+    $('opt-loop-pause').addEventListener('change', e => { this.loopPause = e.target.checked; this.saveSettings(); });
     $('zoom-in').addEventListener('click', () => { keyboard.changeZoom(1); keyboard.follow(this.steps[this.cur]); });
     $('zoom-out').addEventListener('click', () => keyboard.changeZoom(-1));
     // Keyboard moved by hand: show "Mitlaufen"; tapping it follows the current keys again.
@@ -218,6 +225,25 @@ const app = {
     $('loop-box').classList.toggle('on', this.loopOn);
   },
 
+  /** Reads the options kept from the last run (missing or broken: the defaults, sound and pause on). */
+  loadSettings() {
+    let o = {};
+    try { o = JSON.parse(localStorage.getItem(SETTINGS_KEY) || '{}') || {}; } catch (e) { o = {}; }
+    this.sound = o.sound !== false;
+    this.loopPause = o.loopPause !== false;
+    $('opt-sound').checked = this.sound;
+    $('opt-loop-pause').checked = this.loopPause;
+  },
+
+  saveSettings() {
+    try { localStorage.setItem(SETTINGS_KEY, JSON.stringify({ sound: this.sound, loopPause: this.loopPause })); }
+    catch (e) { /* storage full: the choice still holds until the app is closed */ }
+  },
+
+  openOptions() { $('opts-panel').hidden = false; },
+  closeOptions() { $('opts-panel').hidden = true; },
+  optionsOpen() { return !$('opts-panel').hidden; },
+
   speed() { return +$('speed').value / 100; },
   showSpeed() { $('speed-val').textContent = $('speed').value + ' %'; },
 
@@ -236,7 +262,8 @@ const app = {
   /**
    * Auto play: shows and sounds the current step, then waits for the next one. With the loop on,
    * the loop's last step is followed by its first; the wait is as long as the last step would
-   * last in the song (its distance to the following step, or its longest note at the song's end).
+   * last in the song (its distance to the following step, or its longest note at the song's end),
+   * plus LOOP_PAUSE_MS when the option "Pause nach der Schleife" is on (not scaled by the speed).
    */
   tick() {
     const s = this.steps[this.cur];
@@ -250,7 +277,7 @@ const app = {
     const gap = after ? after.sec - s.sec : Math.max(0.3, ...s.notes.map(n => n.endSec - n.sec));
     // After a stall (e.g. the phone was busy) continue from now instead of rushing through missed steps.
     if (performance.now() - this.nextAt > 250) this.nextAt = performance.now();
-    this.nextAt += gap / this.speed() * 1000;
+    this.nextAt += gap / this.speed() * 1000 + (wraps && this.loopPause ? LOOP_PAUSE_MS : 0);
     this.timer = setTimeout(() => { this.cur = ni; this.tick(); }, Math.max(0, this.nextAt - performance.now()));
   },
 

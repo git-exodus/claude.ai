@@ -4,7 +4,7 @@ Android-App zum Klavierlernen. Sie zeigt eine Klaviatur mit allen 88 Tasten und 
 welche Taste gespielt wird: **rechte Hand blau, linke Hand grün**, gehaltene Töne heller.
 Stücke werden als MIDI- oder MusicXML-Dateien importiert und bleiben in der App gespeichert.
 
-Aktuelle Version: **0.12.0**
+Aktuelle Version: **0.13.0**
 
 ## 1. Bedienung
 
@@ -16,15 +16,15 @@ Aktuelle Version: **0.12.0**
 | ◀ Zurück / Weiter ▶ | einen Schritt zurück / vor; die neuen Töne erklingen kurz (höchstens 3 s) |
 | ▶ Start / ⏸ Stopp | automatisch abspielen ab dem aktuellen Schritt; am Ende wieder von vorn |
 | Tempo | 20 % bis 150 % in 10er-Schritten für das automatische Abspielen und die Tonlänge |
-| 🔊 / 🔇 | Klang ein-/ausschalten (nur Symbol, die Leiste ist voll) |
+| ⚙️ | oben rechts: Klappfenster „Optionen“ mit zwei Schaltern: **Ton** (Klavierklang an/aus) und **Pause nach der Schleife** (1 s). Schließen mit „Schließen“, Tippen neben das Fenster oder der Android-Zurück-Taste. Beide Einstellungen bleiben nach einem Neustart erhalten (localStorage `klavierherz.settings`). |
 | − 1× + | Zoom der Klaviatur: 1× (alle 88 Tasten), 2×, 3×; vergrößert seitlich mit dem Finger verschiebbar |
 | 🔁 Schleife [von] bis [bis] | rechts in der Infozeile: Schritte von … bis … immer wiederholen (siehe unten) |
 | 🎯 Mitlaufen | erscheint, wenn die vergrößerte Klaviatur von Hand verschoben wurde; schaltet das Mitlaufen wieder ein |
 
 - **Ein Schritt** ist jeder Moment, in dem mindestens eine neue Taste angeschlagen wird – beide Hände
   zusammen. Töne, die innerhalb einer 1/32-Note beginnen, zählen als gleichzeitig.
-- **Anzeige oben:** „Takt x · Schritt y von n“ und die Namen der neuen Töne je Hand (z. B. „Rechts: Cis4“).
-  Deutsche Notennamen (H statt B, Cis, Fis …), C4 = eingestrichenes c (mittleres C).
+- **Anzeige oben:** „Takt x · Schritt y von n“ und die Namen der neuen Töne je Hand (z. B. „Rechts: C#4“).
+  Amerikanische Notennamen (seit 0.13.0): C, C#, D, D#, E, F, F#, G, G#, A, A#, B (B = deutsches H); C4 = mittleres C.
 - **Auf der Taste** steht der Notenname als kleines Schild in der Farbe der Hand; bei schwarzen Tasten
   direkt unter der Taste. Jedes C trägt grau seinen Namen (C1 … C8) zur Orientierung.
 - **Nächster Schritt:** Unter der Klaviatur zeigt ein kleines „^“ in der Farbe der Hand auf jede Taste,
@@ -37,7 +37,8 @@ Aktuelle Version: **0.12.0**
   Einschalten leer, trägt die App den aktuellen Schritt und 10 Schritte weiter ein. Liegt der aktuelle
   Schritt außerhalb, springt sie zum ersten Schritt der Schleife. Abspielen und „Weiter“ gehen nach dem
   Bis-Schritt zum Von-Schritt zurück, endlos bis Stopp; die Pause dazwischen ist so lang wie der Bis-Schritt
-  im Stück. Zahlen über dem Ende werden auf den letzten Schritt gekürzt; vertauschte Zahlen gelten richtig
+  im Stück, beim Abspielen plus 1 Sekunde, wenn die Option „Pause nach der Schleife“ an ist (Vorgabe: an;
+  die Sekunde hängt nicht vom Tempo-Regler ab). Zahlen über dem Ende werden auf den letzten Schritt gekürzt; vertauschte Zahlen gelten richtig
   herum (beim Einschalten werden sie in den Feldern getauscht, beim Tippen nicht). Ein leeres Feld oder ein
   anderes Stück schaltet die Schleife aus. Ist sie an, leuchtet der Knopf und das 🔁 dreht sich.
 - **Von Hand verschieben:** Wischt man die vergrößerte Klaviatur zur Seite (oder Mausrad), läuft sie nicht
@@ -406,7 +407,7 @@ Nur `src/`, `songs/`, `android/app/src/main/java` und `android/app/src/main/res`
 ## 5. Bauen, Testen, Ausliefern
 
 ```bash
-cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 139 passed, 0 failed
+cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 148 passed, 0 failed
 /home/user/claude.ai/klavier-app/build-apk.sh                          # baut Klavierherz.apk
 ```
 
@@ -423,6 +424,9 @@ Ab 0.5.0 zählt die Version unter 1.0, weil die App noch nicht fertig ist. Die f
 1.0.0–1.3.0 heißen jetzt 0.1–0.4. Der interne Android-`versionCode` steigt trotzdem weiter (0.5.0 = 5),
 damit sich die neue APK über die alte installieren lässt.
 
+- **0.13.0** – Amerikanische Notennamen (C#, F#, B statt Cis, Fis, H); Klappfenster „Optionen“ (⚙️) mit
+  Ton an/aus (ersetzt den 🔊-Knopf) und abschaltbarer 1-Sekunden-Pause nach jedem Schleifendurchlauf,
+  beides gespeichert; 9 neue Prüfungen (148).
 - **0.12.0** – 30 neue, ruhige bis melancholische Melodien (15 Leicht, 15 Mittel) mit bekannten
   Begleitrhythmen (Walzer, Marsch, Alberti, Tresillo, Habanera, Bossa Nova, Shuffle, Walking Bass,
   Pop-Ballade) und gewollten Pausen; 405 eingebaute Stücke; 1 neue Prüfung (139).

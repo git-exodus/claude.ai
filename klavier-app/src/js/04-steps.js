@@ -31,8 +31,8 @@ function buildSteps(song) {
   return steps;
 }
 
-/** German note name, e.g. 61 -> "Cis4" (octave numbers as in the usual C4 = middle C). */
-const NOTE_NAMES = ['C', 'Cis', 'D', 'Dis', 'E', 'F', 'Fis', 'G', 'Gis', 'A', 'Ais', 'H'];
+/** American note name, e.g. 61 -> "C#4", 71 -> "B4" (octave numbers as in the usual C4 = middle C). */
+const NOTE_NAMES = ['C', 'C#', 'D', 'D#', 'E', 'F', 'F#', 'G', 'G#', 'A', 'A#', 'B'];
 function noteName(midi, withOctave = true) {
   return NOTE_NAMES[midi % 12] + (withOctave ? Math.floor(midi / 12) - 1 : '');
 }
