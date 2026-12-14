@@ -4,7 +4,7 @@ Android-App zum Klavierlernen. Sie zeigt eine Klaviatur mit allen 88 Tasten und 
 welche Taste gespielt wird: **rechte Hand blau, linke Hand grün**, gehaltene Töne heller.
 Stücke werden als MIDI- oder MusicXML-Dateien importiert und bleiben in der App gespeichert.
 
-Aktuelle Version: **0.15.0**
+Aktuelle Version: **0.16.0**
 
 ## 1. Bedienung
 
@@ -363,6 +363,72 @@ ein Ros entsprungen, Zu Bethlehem geboren, Es wird scho glei dumpa, Ave Maria, T
 | Guter Mond, du gehst so stille | music21-Korpus `essenFolksong/boehme10.abc#395` | 4/4, 80 | 2½, Mittel |
 | Sonate C-Dur KV 545, Anfang (Mozart) | Mutopia `K545-1.mid` | 4/4, 112 | 4, Schwer |
 
+Etappe 3 (0.16.0): alle 50 Stücke mit Melodie aus freier Quelle – vor allem deutsche Volks-, Kinder- und
+Wanderlieder aus der Essener Sammlung, dazu irische, schottische und amerikanische Lieder (Liste 2:
+Barbara Allen, Believe Me – in der Quelle unter dem gleichen Lied „My Lodging Is on the Cold Ground“,
+Jeanie with the Light Brown Hair, Wo e kleins Hüttle steht) und Verdi „La donna è mobile“ (Liste 1, Thema
+zweimal). Battle Hymn: Strophe und Refrain einmal (Takt 1–16 der Quelle). Nicht aufgenommen, weil die
+Quelle Melodie und Begleitung mischt oder nicht einzulesen war: Maple Leaf Rag, Händel „Lascia ch'io
+pianga“, Aloha ʻOe, Old Folks at Home, The Minstrel Boy, Drink to Me Only; „Der Vogelfänger“ der Essener
+Sammlung ist nicht Mozarts Arie und wurde durch „Großer Gott, wir loben dich“ ersetzt. Die Quantisierung
+(`quellen/tok.py`) wählt seit dieser Etappe je Zählzeit ein Raster (Viertel- oder Triolenteilung), damit
+gemischte Rhythmen ohne Rest aufgehen; die Quellen der Etappen 1 und 2 ergeben damit dieselben Noten.
+
+**Etappe 3**
+
+| Stück | Quelle der Melodie | Takt, Tempo | Sterne, Gruppe |
+|---|---|---|---|
+| Freut euch des Lebens | music21-Korpus `essenFolksong/boehme10.abc#254` | 6/8, 60 | 1½, Leicht |
+| Üb immer Treu und Redlichkeit (Mozart) | music21-Korpus `essenFolksong/boehme20.abc#266` | 4/4, 88 | 2½, Mittel |
+| Nun ade, du mein lieb Heimatland | music21-Korpus `essenFolksong/boehme20.abc#17` | 2/4, 92 | 2½, Mittel |
+| Ade zur guten Nacht | music21-Korpus `essenFolksong/erk20.abc#182` | 2/4, 80 | 2½, Mittel |
+| Der Jäger längs dem Weiher ging | music21-Korpus `essenFolksong/zuccal0.abc#46` | 2/4, 100 | 3½, Fortgeschritten |
+| Ein Heller und ein Batzen | music21-Korpus `essenFolksong/boehme20.abc#34` | 2/4, 100 | 2½, Mittel |
+| Alles neu macht der Mai | music21-Korpus `essenFolksong/boehme20.abc#137` | 2/4, 100 | 2½, Mittel |
+| Komm, lieber Mai, und mache (Mozart) | music21-Korpus `essenFolksong/boehme20.abc#138` | 6/8, 60 | 1½, Leicht |
+| Schön ist die Welt | music21-Korpus `essenFolksong/boehme20.abc#127` | 2/4, 100 | 3, Fortgeschritten |
+| Hab oft im Kreise der Lieben | music21-Korpus `essenFolksong/fink0.abc#438` | 4/4, 80 | 2½, Mittel |
+| Ich hab die Nacht geträumet | music21-Korpus `essenFolksong/erk10.abc#368` | 6/8, 56 | 2, Mittel |
+| Ein Schneider fing ’ne Maus | music21-Korpus `essenFolksong/kinder0.abc#73` | 2/4, 100 | 3, Fortgeschritten |
+| Zwischen Berg und tiefem Tal | music21-Korpus `essenFolksong/erk10.abc#298` | 3/4, 100 | 3, Fortgeschritten |
+| Wenn der Topp aber nu ’n Loch hat | music21-Korpus `essenFolksong/erk30.abc#485` | 3/4, 108 | 3, Fortgeschritten |
+| Es tanzt ein Bi-Ba-Butzemann | music21-Korpus `essenFolksong/kinder0.abc#47` | 2/4, 100 | 2½, Mittel |
+| Ringel, Ringel, Reihe | music21-Korpus `essenFolksong/erk30.abc#567` | 2/4, 96 | 2½, Mittel |
+| Hopp, hopp, hopp, Pferdchen, lauf Galopp | music21-Korpus `essenFolksong/fink0.abc#125` | 2/4, 112 | 3, Fortgeschritten |
+| Ich bin ein Musikante | music21-Korpus `essenFolksong/erk30.abc#492` | 2/4, 100 | 2½, Mittel |
+| O wie wohl ist mir am Abend | music21-Korpus `essenFolksong/fink0.abc#101` | 3/4, 88 | 2, Mittel |
+| Wollt ihr wissen, wie der Bauer | music21-Korpus `essenFolksong/kinder0.abc#142` | 3/4, 100 | 2½, Mittel |
+| Großer Gott, wir loben dich | music21-Korpus `essenFolksong/boehme20.abc#258` | 6/8, 60 | 1½, Leicht |
+| Letzte Rose (The Last Rose of Summer) | music21-Korpus `essenFolksong/boehme20.abc#239` | 3/4, 72 | 2½, Mittel |
+| Eia popeia, was raschelt im Stroh | music21-Korpus `essenFolksong/kinder0.abc#14` | 3/8, 96 | 2½, Mittel |
+| Maikäfer, flieg | music21-Korpus `essenFolksong/kinder0.abc#58` | 2/4, 80 | 2½, Mittel |
+| Auf, auf zum fröhlichen Jagen | music21-Korpus `essenFolksong/boehme10.abc#46` | 6/8, 66 | 2, Mittel |
+| Was hab ich denn meinem Feinsliebchen getan | music21-Korpus `essenFolksong/fink0.abc#439` | 4/4, 80 | 2½, Mittel |
+| Schlaf, Herzenssöhnchen (Weber) | music21-Korpus `essenFolksong/boehme20.abc#129` | 3/8, 84 | 2½, Mittel |
+| Im schönsten Wiesengrunde | music21-Korpus `essenFolksong/boehme10.abc#229` | 4/4, 84 | 2½, Mittel |
+| Wahre Freundschaft soll nicht wanken | music21-Korpus `essenFolksong/erk10.abc#612` | 4/4, 84 | 2½, Mittel |
+| Wer recht in Freuden wandern will | music21-Korpus `essenFolksong/boehme20.abc#29` | 6/8, 66 | 2, Mittel |
+| Bald gras ich am Neckar | music21-Korpus `essenFolksong/erk30.abc#51` | 3/4, 96 | 3, Fortgeschritten |
+| Es war ein König in Thule | music21-Korpus `essenFolksong/boehme10.abc#79` | 3/4, 72 | 2½, Mittel |
+| Ich ging im Walde so für mich hin | music21-Korpus `essenFolksong/boehme10.abc#88` | 3/4, 96 | 2½, Mittel |
+| Wer hat die schönsten Schäfchen | music21-Korpus `essenFolksong/boehme20.abc#145` | 2/4, 84 | 2½, Mittel |
+| Morgenrot, Morgenrot (Reiters Morgenlied) | music21-Korpus `essenFolksong/boehme20.abc#88` | 3/4, 84 | 2½, Mittel |
+| Wo e kleins Hüttle steht | music21-Korpus `essenFolksong/erk10.abc#523` | 3/8, 96 | 3, Fortgeschritten |
+| Der Kuckuck und der Esel | music21-Korpus `essenFolksong/boehme20.abc#155` | 4/4, 100 | 2, Mittel |
+| Nachtigall, ich hör dich singen | music21-Korpus `essenFolksong/erk10.abc#557` | 3/4, 84 | 2½, Mittel |
+| Robin Adair | music21-Korpus `essenFolksong/boehme20.abc#240` | 3/4, 76 | 2½, Mittel |
+| Flow Gently, Sweet Afton | music21-Korpus `airdsAirs/book5.abc#880` | 3/4, 80 | 2½, Mittel |
+| The Wearing of the Green | music21-Korpus `oneills1850/0401-0486.abc#467` | 4/4, 96 | 2½, Mittel |
+| Oft in the Stilly Night | music21-Korpus `oneills1850/0201-0300.abc#219` | 2/4, 72 | 2½, Mittel |
+| Killarney | music21-Korpus `oneills1850/0487-0500.abc#498` | 4/4, 80 | 2½, Mittel |
+| Battle Hymn of the Republic (Glory, Glory, Halleluja) | music21-Korpus `miscFolk/americanfifeopus.abc#119` | 6/8, 66 | 2, Mittel |
+| Believe Me, If All Those Endearing Young Charms | music21-Korpus `oneills1850/0101-0200.abc#114` | 6/8, 60 | 2, Mittel |
+| Barbara Allen | music21-Korpus `essenFolksong/folkHaydn.abc#11` | 4/4, 80 | 2½, Mittel |
+| Sally in Our Alley | music21-Korpus `airdsAirs/book4.abc#649` | 3/4, 88 | 3, Fortgeschritten |
+| La donna è mobile (Verdi) | music21-Korpus `verdi/laDonnaEMobile.mxl` | 3/8, 120 | 2½, Mittel |
+| Jeanie with the Light Brown Hair (Foster) | music21-Korpus `leadSheet/fosterBrownHair.mxl` | 4/4, 76 | 2, Mittel |
+| Lift Every Voice and Sing (Johnson) | music21-Korpus `johnson_j_r/lift_every_voice.mxl` | 6/8, 56 | 2, Mittel |
+
 ### Volle Fassungen (seit 0.11.0)
 
 Jedes Lied mit 1 bis 2 Sternen (115 Stücke, ohne Lernen) gibt es zusätzlich als „<Name> (voll)“,
@@ -586,6 +652,9 @@ Ab 0.5.0 zählt die Version unter 1.0, weil die App noch nicht fertig ist. Die f
 1.0.0–1.3.0 heißen jetzt 0.1–0.4. Der interne Android-`versionCode` steigt trotzdem weiter (0.5.0 = 5),
 damit sich die neue APK über die alte installieren lässt.
 
+- **0.16.0** – Etappe 3 der bekannten Lieder: 50 deutsche Volks- und Kinderlieder, irische,
+  schottische und amerikanische Lieder, Verdi; alle mit Melodie aus freier Quelle; 555 eingebaute
+  Stücke; Prüfungen unverändert (149).
 - **0.15.0** – Etappe 2 der bekannten Lieder: 50 Weihnachts-, Liebes- und Volkslieder und erste
   Klassik-Themen, alle mit Melodie aus freier Quelle (Musikpiraten, christmas-carols, Essener
   Sammlung, Aird, Mutopia); 505 eingebaute Stücke; Prüfungen unverändert (149).

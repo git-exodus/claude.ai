@@ -777,6 +777,27 @@
   "group": "leicht"
  },
  {
+  "file": "bk-freut-euch.mid",
+  "title": "Freut euch des Lebens",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-komm-mai.mid",
+  "title": "Komm, lieber Mai, und mache (Mozart)",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-grosser-gott.mid",
+  "title": "Großer Gott, wir loben dich",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
   "file": "voll-mel-fallende-lichter.mid",
   "title": "Fallende Lichter (voll)",
   "origin": "voll",
@@ -1445,6 +1466,69 @@
  {
   "file": "bk-gounod-ave.mid",
   "title": "Ave Maria (Bach/Gounod)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-nacht-getraeumet.mid",
+  "title": "Ich hab die Nacht geträumet",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wohl-abend.mid",
+  "title": "O wie wohl ist mir am Abend",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-frisch-jagen.mid",
+  "title": "Auf, auf zum fröhlichen Jagen",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-freuden-wandern.mid",
+  "title": "Wer recht in Freuden wandern will",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kuckuck-esel.mid",
+  "title": "Der Kuckuck und der Esel",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-battle-hymn.mid",
+  "title": "Battle Hymn of the Republic (Glory, Glory, Halleluja)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-believe-me.mid",
+  "title": "Believe Me, If All Those Endearing Young Charms",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-jeanie.mid",
+  "title": "Jeanie with the Light Brown Hair (Foster)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-lift-voice.mid",
+  "title": "Lift Every Voice and Sing (Johnson)",
   "origin": "bekannt",
   "stars": 2,
   "group": "mittel"
@@ -2197,6 +2281,209 @@
  {
   "file": "bk-guter-mond.mid",
   "title": "Guter Mond, du gehst so stille",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-treu.mid",
+  "title": "Üb immer Treu und Redlichkeit (Mozart)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-nun-ade.mid",
+  "title": "Nun ade, du mein lieb Heimatland",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-ade-nacht.mid",
+  "title": "Ade zur guten Nacht",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-heller.mid",
+  "title": "Ein Heller und ein Batzen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-alles-neu.mid",
+  "title": "Alles neu macht der Mai",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kreise.mid",
+  "title": "Hab oft im Kreise der Lieben",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-butzemann.mid",
+  "title": "Es tanzt ein Bi-Ba-Butzemann",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-ringel.mid",
+  "title": "Ringel, Ringel, Reihe",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-musikante.mid",
+  "title": "Ich bin ein Musikante",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wollt-wissen.mid",
+  "title": "Wollt ihr wissen, wie der Bauer",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-letzte-rose.mid",
+  "title": "Letzte Rose (The Last Rose of Summer)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-eia.mid",
+  "title": "Eia popeia, was raschelt im Stroh",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-maikaefer.mid",
+  "title": "Maikäfer, flieg",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-feinsliebchen.mid",
+  "title": "Was hab ich denn meinem Feinsliebchen getan",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-schlaf-herzens.mid",
+  "title": "Schlaf, Herzenssöhnchen (Weber)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wiesengrunde.mid",
+  "title": "Im schönsten Wiesengrunde",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wahre-freundschaft.mid",
+  "title": "Wahre Freundschaft soll nicht wanken",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-thule.mid",
+  "title": "Es war ein König in Thule",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-im-walde.mid",
+  "title": "Ich ging im Walde so für mich hin",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-schaefchen.mid",
+  "title": "Wer hat die schönsten Schäfchen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-morgenrot.mid",
+  "title": "Morgenrot, Morgenrot (Reiters Morgenlied)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-nachtigall.mid",
+  "title": "Nachtigall, ich hör dich singen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-robin-adair.mid",
+  "title": "Robin Adair",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-afton.mid",
+  "title": "Flow Gently, Sweet Afton",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wearing-green.mid",
+  "title": "The Wearing of the Green",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-stilly-night.mid",
+  "title": "Oft in the Stilly Night",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-killarney.mid",
+  "title": "Killarney",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-barbara-allen.mid",
+  "title": "Barbara Allen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-donna.mid",
+  "title": "La donna è mobile (Verdi)",
   "origin": "bekannt",
   "stars": 2.5,
   "group": "mittel"
@@ -3044,6 +3331,62 @@
   "group": "fortgeschritten"
  },
  {
+  "file": "bk-schoen-welt.mid",
+  "title": "Schön ist die Welt",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-schneider.mid",
+  "title": "Ein Schneider fing ’ne Maus",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-zwischen-berg.mid",
+  "title": "Zwischen Berg und tiefem Tal",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-topp.mid",
+  "title": "Wenn der Topp aber nu ’n Loch hat",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-hopp.mid",
+  "title": "Hopp, hopp, hopp, Pferdchen, lauf Galopp",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-neckar.mid",
+  "title": "Bald gras ich am Neckar",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-huettle.mid",
+  "title": "Wo e kleins Hüttle steht",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-sally-alley.mid",
+  "title": "Sally in Our Alley",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
   "file": "voll-kanon-in-d.mid",
   "title": "Kanon in D (Pachelbel) (voll)",
   "origin": "voll",
@@ -3372,6 +3715,13 @@
  {
   "file": "bk-britannia.mid",
   "title": "Rule, Britannia! (Arne)",
+  "origin": "bekannt",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-jaeger-weiher.mid",
+  "title": "Der Jäger längs dem Weiher ging",
   "origin": "bekannt",
   "stars": 3.5,
   "group": "fortgeschritten"
