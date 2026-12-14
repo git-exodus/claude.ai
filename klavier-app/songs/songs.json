@@ -798,6 +798,111 @@
   "group": "leicht"
  },
  {
+  "file": "bk-nun-danket.mid",
+  "title": "Nun danket alle Gott",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-wachet-auf.mid",
+  "title": "Wachet auf, ruft uns die Stimme",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-wie-schoen.mid",
+  "title": "Wie schön leuchtet der Morgenstern",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-jesu-freude.mid",
+  "title": "Jesu, meine Freude",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-haupt.mid",
+  "title": "O Haupt voll Blut und Wunden",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-herzliebster.mid",
+  "title": "Herzliebster Jesu, was hast du verbrochen",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-vater-unser.mid",
+  "title": "Vater unser im Himmelreich",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-zuversicht.mid",
+  "title": "Jesus, meine Zuversicht",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-valet.mid",
+  "title": "Valet will ich dir geben",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-werde-munter.mid",
+  "title": "Werde munter, mein Gemüte (Melodie von „Jesus bleibet meine Freude“)",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-ach-bleib.mid",
+  "title": "Ach bleib bei uns, Herr Jesu Christ",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-in-allen.mid",
+  "title": "In allen meinen Taten",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-christus-leben.mid",
+  "title": "Christus, der ist mein Leben",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-es-ist-genug.mid",
+  "title": "Es ist genug",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-feste-burg.mid",
+  "title": "Ein feste Burg ist unser Gott",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
   "file": "voll-mel-fallende-lichter.mid",
   "title": "Fallende Lichter (voll)",
   "origin": "voll",
@@ -1529,6 +1634,104 @@
  {
   "file": "bk-lift-voice.mid",
   "title": "Lift Every Voice and Sing (Johnson)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wer-nur.mid",
+  "title": "Wer nur den lieben Gott lässt walten",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-allein-gott.mid",
+  "title": "Allein Gott in der Höh sei Ehr",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-nun-komm.mid",
+  "title": "Nun komm, der Heiden Heiland",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-was-gott.mid",
+  "title": "Was Gott tut, das ist wohlgetan",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-nun-ruhen.mid",
+  "title": "Nun ruhen alle Wälder (Innsbruck, ich muss dich lassen)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-lobt-gott.mid",
+  "title": "Lobt Gott, ihr Christen allzugleich",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-nun-lob.mid",
+  "title": "Nun lob, mein Seel, den Herren",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-jesu-leiden.mid",
+  "title": "Jesu Leiden, Pein und Tod",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-schmuecke.mid",
+  "title": "Schmücke dich, o liebe Seele",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-lobe-herren.mid",
+  "title": "Lobe den Herren",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-cock-north.mid",
+  "title": "Cock of the North",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-christmas-night.mid",
+  "title": "On Christmas Night (Sussex Carol)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-haste-wedding.mid",
+  "title": "Haste to the Wedding",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-washerwoman.mid",
+  "title": "The Irish Washerwoman",
   "origin": "bekannt",
   "stars": 2,
   "group": "mittel"
@@ -2489,6 +2692,125 @@
   "group": "mittel"
  },
  {
+  "file": "bk-geh-aus.mid",
+  "title": "Geh aus, mein Herz, und suche Freud",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-flowers-edinburgh.mid",
+  "title": "Flowers of Edinburgh",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-sailor-hp.mid",
+  "title": "Sailor’s Hornpipe",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-soldiers-joy.mid",
+  "title": "Soldier’s Joy",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-turkey.mid",
+  "title": "Turkey in the Straw",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-ding-dong.mid",
+  "title": "Ding Dong! Merrily on High",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-holly.mid",
+  "title": "The Holly and the Ivy",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-ye-banks.mid",
+  "title": "Ye Banks and Braes",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-blaenwern.mid",
+  "title": "Blaenwern",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-blow-wind.mid",
+  "title": "Blow the Wind Southerly",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-dundee.mid",
+  "title": "Bonnie Dundee",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-daisy.mid",
+  "title": "Daisy Bell (A Bicycle Built for Two)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-hector.mid",
+  "title": "Hector the Hero",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kelvingrove.mid",
+  "title": "Kelvingrove",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-slane.mid",
+  "title": "Be Thou My Vision (Slane)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-scots-wha.mid",
+  "title": "Scots Wha Hae",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-maggie.mid",
+  "title": "When You and I Were Young, Maggie",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
   "file": "voll-nebelmorgen.mid",
   "title": "Nebelmorgen (voll)",
   "origin": "voll",
@@ -3382,6 +3704,34 @@
  {
   "file": "bk-sally-alley.mid",
   "title": "Sally in Our Alley",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-gelobet.mid",
+  "title": "Gelobet seist du, Jesu Christ",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-speed-plough.mid",
+  "title": "Speed the Plough",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-fishers.mid",
+  "title": "Fisher’s Hornpipe",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-harvest-home.mid",
+  "title": "Harvest Home",
   "origin": "bekannt",
   "stars": 3,
   "group": "fortgeschritten"

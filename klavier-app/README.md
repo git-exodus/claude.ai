@@ -4,7 +4,7 @@ Android-App zum Klavierlernen. Sie zeigt eine Klaviatur mit allen 88 Tasten und 
 welche Taste gespielt wird: **rechte Hand blau, linke Hand grün**, gehaltene Töne heller.
 Stücke werden als MIDI- oder MusicXML-Dateien importiert und bleiben in der App gespeichert.
 
-Aktuelle Version: **0.16.0**
+Aktuelle Version: **0.17.0**
 
 ## 1. Bedienung
 
@@ -429,6 +429,73 @@ gemischte Rhythmen ohne Rest aufgehen; die Quellen der Etappen 1 und 2 ergeben d
 | Jeanie with the Light Brown Hair (Foster) | music21-Korpus `leadSheet/fosterBrownHair.mxl` | 4/4, 76 | 2, Mittel |
 | Lift Every Voice and Sing (Johnson) | music21-Korpus `johnson_j_r/lift_every_voice.mxl` | 6/8, 56 | 2, Mittel |
 
+Etappe 4 (0.17.0): alle 50 Stücke mit Melodie aus freier Quelle – 25 bekannte Choräle (Melodie = Sopran
+von Bachs vierstimmigem Satz im music21-Korpus; „Werde munter, mein Gemüte“ ist die Choralmelodie von
+„Jesus bleibet meine Freude“, ohne Bachs Triolen-Begleitstimme; „Nun ruhen alle Wälder“ ist die Melodie
+von „Innsbruck, ich muss dich lassen“), Lobe den Herren und Geh aus, mein Herz (Essener Sammlung) sowie
+britische Lieder, Weihnachtslieder und Tanzweisen aus der
+[Nottingham Music Database](https://github.com/jukedeck/nottingham-dataset) (dort aufbereitete
+ABC-Dateien unter GPL; übernommen werden nur die Töne der gemeinfreien Melodien). Darin aus Liste 2 Daisy
+Bell, aus Liste 3 Turkey in the Straw und Be Thou My Vision (Melodie „Slane“). Hector the Hero: erster
+Teil (Takt 1–33). Nicht aufgenommen: Blue Bells of Scotland (Quelle unvollständig), Good Christian Men,
+Rejoice (gleiche Melodie wie In dulci jubilo). Ähnliche Anfänge der Choräle untereinander meldet
+`check_bekannt.py` – das sind echte Ähnlichkeiten der Melodien.
+
+**Etappe 4**
+
+| Stück | Quelle der Melodie | Takt, Tempo | Sterne, Gruppe |
+|---|---|---|---|
+| Nun danket alle Gott | Bach-Choral, music21-Korpus `bach/bwv386.mxl` (Sopran) | 4/4, 72 | 1½, Leicht |
+| Wachet auf, ruft uns die Stimme | Bach-Choral, music21-Korpus `bach/bwv140.7.mxl` (Sopran) | 4/4, 72 | 1½, Leicht |
+| Wie schön leuchtet der Morgenstern | Bach-Choral, music21-Korpus `bach/bwv436.mxl` (Sopran) | 4/4, 72 | 1½, Leicht |
+| Jesu, meine Freude | Bach-Choral, music21-Korpus `bach/bwv64.8.mxl` (Sopran) | 4/4, 66 | 1½, Leicht |
+| O Haupt voll Blut und Wunden | Bach-Choral, music21-Korpus `bach/bwv244.62.mxl` (Sopran) | 4/4, 60 | 1½, Leicht |
+| Herzliebster Jesu, was hast du verbrochen | Bach-Choral, music21-Korpus `bach/bwv244.3.mxl` (Sopran) | 4/4, 60 | 1½, Leicht |
+| Wer nur den lieben Gott lässt walten | Bach-Choral, music21-Korpus `bach/bwv434.mxl` (Sopran) | 4/4, 66 | 2, Mittel |
+| Allein Gott in der Höh sei Ehr | Bach-Choral, music21-Korpus `bach/bwv260.mxl` (Sopran) | 4/4, 72 | 2, Mittel |
+| Vater unser im Himmelreich | Bach-Choral, music21-Korpus `bach/bwv416.mxl` (Sopran) | 4/4, 66 | 1½, Leicht |
+| Nun komm, der Heiden Heiland | Bach-Choral, music21-Korpus `bach/bwv62.6.mxl` (Sopran) | 4/4, 60 | 2, Mittel |
+| Gelobet seist du, Jesu Christ | Bach-Choral, music21-Korpus `bach/bwv91.6.mxl` (Sopran) | 4/4, 72 | 3, Fortgeschritten |
+| Jesus, meine Zuversicht | Bach-Choral, music21-Korpus `bach/bwv365.mxl` (Sopran) | 4/4, 72 | 1½, Leicht |
+| Was Gott tut, das ist wohlgetan | Bach-Choral, music21-Korpus `bach/bwv250.mxl` (Sopran) | 4/4, 72 | 2, Mittel |
+| Valet will ich dir geben | Bach-Choral, music21-Korpus `bach/bwv415.mxl` (Sopran) | 4/4, 72 | 1½, Leicht |
+| Werde munter, mein Gemüte (Melodie von „Jesus bleibet meine Freude“) | Bach-Choral, music21-Korpus `bach/bwv55.5.mxl` (Sopran) | 4/4, 66 | 1½, Leicht |
+| Ach bleib bei uns, Herr Jesu Christ | Bach-Choral, music21-Korpus `bach/bwv253.mxl` (Sopran) | 4/4, 66 | 1½, Leicht |
+| Nun ruhen alle Wälder (Innsbruck, ich muss dich lassen) | Bach-Choral, music21-Korpus `bach/bwv392.mxl` (Sopran) | 4/4, 66 | 2, Mittel |
+| Lobt Gott, ihr Christen allzugleich | Bach-Choral, music21-Korpus `bach/bwv375.mxl` (Sopran) | 4/4, 76 | 2, Mittel |
+| Nun lob, mein Seel, den Herren | Bach-Choral, music21-Korpus `bach/bwv389.mxl` (Sopran) | 4/4, 72 | 2, Mittel |
+| In allen meinen Taten | Bach-Choral, music21-Korpus `bach/bwv367.mxl` (Sopran) | 4/4, 72 | 1½, Leicht |
+| Christus, der ist mein Leben | Bach-Choral, music21-Korpus `bach/bwv281.mxl` (Sopran) | 4/4, 66 | 1½, Leicht |
+| Jesu Leiden, Pein und Tod | Bach-Choral, music21-Korpus `bach/bwv245.14.mxl` (Sopran) | 4/4, 66 | 2, Mittel |
+| Schmücke dich, o liebe Seele | Bach-Choral, music21-Korpus `bach/bwv180.7.mxl` (Sopran) | 4/4, 66 | 2, Mittel |
+| Es ist genug | Bach-Choral, music21-Korpus `bach/bwv60.5.mxl` (Sopran) | 4/4, 56 | 1½, Leicht |
+| Ein feste Burg ist unser Gott | Bach-Choral, music21-Korpus `bach/bwv302.mxl` (Sopran) | 4/4, 72 | 1½, Leicht |
+| Lobe den Herren | music21-Korpus `essenFolksong/erk30.abc#631` | 3/4, 84 | 2, Mittel |
+| Geh aus, mein Herz, und suche Freud | music21-Korpus `essenFolksong/boehme20.abc#271` | 4/4, 76 | 2½, Mittel |
+| Flowers of Edinburgh | Nottingham Music Database `reelsd-g.abc#49` | 4/4, 92 | 2½, Mittel |
+| Cock of the North | Nottingham Music Database `jigs.abc#52` | 6/8, 66 | 2, Mittel |
+| Sailor’s Hornpipe | Nottingham Music Database `reelsr-t.abc#28` | 4/4, 88 | 2½, Mittel |
+| Soldier’s Joy | Nottingham Music Database `reelsr-t.abc#49` | 4/4, 92 | 2½, Mittel |
+| Speed the Plough | Nottingham Music Database `reelsr-t.abc#51` | 4/4, 92 | 3, Fortgeschritten |
+| Turkey in the Straw | Nottingham Music Database `reelsr-t.abc#91` | 4/4, 96 | 2½, Mittel |
+| Ding Dong! Merrily on High | Nottingham Music Database `xmas.abc#2` | 4/4, 96 | 2½, Mittel |
+| On Christmas Night (Sussex Carol) | Nottingham Music Database `xmas.abc#9` | 6/8, 66 | 2, Mittel |
+| The Holly and the Ivy | Nottingham Music Database `xmas.abc#6` | 3/4, 100 | 2½, Mittel |
+| Ye Banks and Braes | Nottingham Music Database `waltzes.abc#3` | 3/4, 84 | 2½, Mittel |
+| Blaenwern | Nottingham Music Database `waltzes.abc#5` | 3/4, 80 | 2½, Mittel |
+| Blow the Wind Southerly | Nottingham Music Database `waltzes.abc#7` | 3/4, 84 | 2½, Mittel |
+| Bonnie Dundee | Nottingham Music Database `waltzes.abc#8` | 3/4, 104 | 2½, Mittel |
+| Daisy Bell (A Bicycle Built for Two) | Nottingham Music Database `waltzes.abc#11` | 3/4, 132 | 2½, Mittel |
+| Hector the Hero | Nottingham Music Database `waltzes.abc#19` | 3/4, 80 | 2½, Mittel |
+| Kelvingrove | Nottingham Music Database `waltzes.abc#21` | 3/4, 100 | 2½, Mittel |
+| Be Thou My Vision (Slane) | Nottingham Music Database `waltzes.abc#23` | 3/4, 84 | 2½, Mittel |
+| Scots Wha Hae | Nottingham Music Database `waltzes.abc#40` | 3/4, 84 | 2½, Mittel |
+| When You and I Were Young, Maggie | Nottingham Music Database `reelsm-q.abc#2` | 2/4, 80 | 2½, Mittel |
+| Fisher’s Hornpipe | Nottingham Music Database `hpps.abc#13` | 4/4, 92 | 3, Fortgeschritten |
+| Harvest Home | Nottingham Music Database `hpps.abc#21` | 4/4, 92 | 3, Fortgeschritten |
+| Haste to the Wedding | Nottingham Music Database `jigs.abc#118` | 6/8, 66 | 2, Mittel |
+| The Irish Washerwoman | Nottingham Music Database `jigs.abc#141` | 6/8, 66 | 2, Mittel |
+
 ### Volle Fassungen (seit 0.11.0)
 
 Jedes Lied mit 1 bis 2 Sternen (115 Stücke, ohne Lernen) gibt es zusätzlich als „<Name> (voll)“,
@@ -652,6 +719,8 @@ Ab 0.5.0 zählt die Version unter 1.0, weil die App noch nicht fertig ist. Die f
 1.0.0–1.3.0 heißen jetzt 0.1–0.4. Der interne Android-`versionCode` steigt trotzdem weiter (0.5.0 = 5),
 damit sich die neue APK über die alte installieren lässt.
 
+- **0.17.0** – Etappe 4 der bekannten Lieder: 25 Choräle, 2 Kirchenlieder, britische Lieder und
+  Tanzweisen; alle mit Melodie aus freier Quelle; 605 eingebaute Stücke; Prüfungen unverändert (149).
 - **0.16.0** – Etappe 3 der bekannten Lieder: 50 deutsche Volks- und Kinderlieder, irische,
   schottische und amerikanische Lieder, Verdi; alle mit Melodie aus freier Quelle; 555 eingebaute
   Stücke; Prüfungen unverändert (149).
