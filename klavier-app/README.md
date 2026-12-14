@@ -4,7 +4,7 @@ Android-App zum Klavierlernen. Sie zeigt eine Klaviatur mit allen 88 Tasten und 
 welche Taste gespielt wird: **rechte Hand blau, linke Hand grün**, gehaltene Töne heller.
 Stücke werden als MIDI- oder MusicXML-Dateien importiert und bleiben in der App gespeichert.
 
-Aktuelle Version: **0.18.0**
+Aktuelle Version: **0.19.0**
 
 ## 1. Bedienung
 
@@ -203,7 +203,7 @@ Phrasen oder Anfängen mit allen anderen Stücken.
 
 ### Bekannte Lieder und Themen (seit 0.14.0)
 
-Bis zu 300 bekannte, gemeinfreie Lieder und Themen aus den drei Listen, in Etappen zu je 50
+300 bekannte, gemeinfreie Lieder und Themen aus den drei Listen, in 6 Etappen zu je 50 (fertig seit 0.19.0)
 (`"origin": "bekannt"`, Dateien `songs/bk-*.mid`, Hilfsskript `bekannt.py` im Scratchpad):
 
 - **Melodie:** wo es eine freie Quelle gibt, direkt daraus übernommen (music21-Korpus: Essener
@@ -561,6 +561,70 @@ Schiff, geladen“ korrigiert (die zweite Hälfte war vorher falsch gelesen).
 | Müde bin ich, geh zur Ruh | music21-Korpus `essenFolksong/boehme10.abc#210` | 4/4, 88 | 2½, Mittel |
 | Morgen will mein Schatz abreisen | music21-Korpus `essenFolksong/erk20.abc#202` | 2/4, 96 | 3½, Fortgeschritten |
 
+Etappe 6 (0.19.0): alle 50 Stücke mit Melodie aus freier Quelle – 11 deutsche Volkslieder (Essener
+Sammlung), 8 weitere Choräle (Sopran von Bachs Sätzen), 4 irische und schottische Weisen (O'Neill, Aird)
+und 27 Tanzweisen und Lieder aus der
+[Nottingham Music Database](https://github.com/jukedeck/nottingham-dataset) (nur die Noten gemeinfreier
+Melodien übernommen). The Boar’s Head Carol fünf Halbtöne tiefer; Hole in the Wall und Mr. Beveridge’s
+Maggot von 3/2 in 3/4 umgeschrieben. Drowsy Maggie und The Rakes of Kildare mit einzelnen von Hand gesetzten
+Akkorden (Kirchentonarten). Nicht aufgenommen: Auf einem Baum ein Kuckuck und The Coolin (Quelle
+nicht sauber umzusetzen).
+
+**Etappe 6**
+
+| Stück | Quelle der Melodie | Takt, Tempo | Sterne, Gruppe |
+|---|---|---|---|
+| Es wollt ein Mädchen zum Tanze gehn | music21-Korpus `essenFolksong/erk10.abc#303` | 3/4, 96 | 2½, Mittel |
+| Ich ging durch einen grasgrünen Wald | music21-Korpus `essenFolksong/erk10.abc#607` | 6/8, 63 | 2, Mittel |
+| Drunten im Unterland | music21-Korpus `essenFolksong/boehme20.abc#48` | 3/4, 96 | 3, Fortgeschritten |
+| Im Krug zum grünen Kranze | music21-Korpus `essenFolksong/boehme10.abc#264` | 2/4, 96 | 3, Fortgeschritten |
+| Es ritten drei Reiter | music21-Korpus `essenFolksong/erk20.abc#168` | 6/8, 63 | 2, Mittel |
+| Z’ Lauterbach hab i mein Strumpf verlorn | music21-Korpus `essenFolksong/erk30.abc#13` | 3/4, 96 | 2½, Mittel |
+| Wie lieblich schallt durch Busch und Wald | music21-Korpus `essenFolksong/boehme10.abc#145` | 6/8, 63 | 2, Mittel |
+| Glück auf, der Steiger kommt (Steigerlied) | music21-Korpus `essenFolksong/erk30.abc#353` | 4/4, 88 | 2½, Mittel |
+| Es gingen drei Jäger wohl auf die Pirsch | music21-Korpus `essenFolksong/boehme20.abc#104` | 6/8, 63 | 2, Mittel |
+| Ist die schwarze Köchin da | music21-Korpus `essenFolksong/kinder0.abc#156` | 2/4, 96 | 2½, Mittel |
+| Ihr lustigen Soldaten | music21-Korpus `essenFolksong/erk30.abc#191` | 3/4, 96 | 2½, Mittel |
+| Wenn wir in höchsten Nöten sein | Bach-Choral, music21-Korpus `bach/bwv431.mxl` (Sopran) | 4/4, 66 | 1½, Leicht |
+| Auf meinen lieben Gott | Bach-Choral, music21-Korpus `bach/bwv5.7.mxl` (Sopran) | 4/4, 66 | 1½, Leicht |
+| Jesu, meines Herzens Freud | Bach-Choral, music21-Korpus `bach/bwv361.mxl` (Sopran) | 4/4, 66 | 2, Mittel |
+| Christe, der du bist Tag und Licht | Bach-Choral, music21-Korpus `bach/bwv274.mxl` (Sopran) | 4/4, 66 | 2, Mittel |
+| Komm, Heiliger Geist, Herre Gott | Bach-Choral, music21-Korpus `bach/bwv226.2.mxl` (Sopran) | 4/4, 66 | 2, Mittel |
+| Danket dem Herren, denn er ist sehr freundlich | Bach-Choral, music21-Korpus `bach/bwv286.mxl` (Sopran) | 4/4, 66 | 1½, Leicht |
+| Dir, dir, Jehova, will ich singen | Bach-Choral, music21-Korpus `bach/bwv299.mxl` (Sopran) | 3/4, 66 | 2½, Mittel |
+| Singen wir aus Herzensgrund | Bach-Choral, music21-Korpus `bach/bwv187.7.mxl` (Sopran) | 3/4, 66 | 2½, Mittel |
+| St. Patrick’s Day | music21-Korpus `oneills1850/0201-0300.abc#298` | 6/8, 63 | 2, Mittel |
+| The Campbells Are Coming | music21-Korpus `airdsAirs/book1.abc#21` | 6/8, 63 | 2, Mittel |
+| The Rakes of Mallow | music21-Korpus `oneills1850/1801-1850.abc#1814` | 2/4, 96 | 3½, Fortgeschritten |
+| O’Carolan’s Concerto | music21-Korpus `oneills1850/0626-0635.abc#633` | 2/4, 96 | 3½, Fortgeschritten |
+| Bonnie Kate | Nottingham Music Database `ashover.abc#6` | 4/4, 88 | 2½, Mittel |
+| Jenny’s Bawbee | Nottingham Music Database `hpps.abc#23` | 4/4, 88 | 3, Fortgeschritten |
+| The Rights of Man | Nottingham Music Database `hpps.abc#56` | 4/4, 88 | 2½, Mittel |
+| The Blackthorn Stick | Nottingham Music Database `jigs.abc#24` | 6/8, 63 | 2, Mittel |
+| The Hundred Pipers | Nottingham Music Database `jigs.abc#134` | 6/8, 63 | 2, Mittel |
+| The Rakes of Kildare | Nottingham Music Database `jigs.abc#160` | 6/8, 63 | 2, Mittel |
+| The Road to Lisdoonvarna | Nottingham Music Database `jigs.abc#179` | 6/8, 63 | 2, Mittel |
+| The Swallowtail Jig | Nottingham Music Database `jigs.abc#306` | 6/8, 63 | 2, Mittel |
+| Highland Mary | Nottingham Music Database `morris.abc#7` | 4/4, 88 | 2, Mittel |
+| Jockey to the Fair | Nottingham Music Database `morris.abc#15` | 6/8, 63 | 2, Mittel |
+| Princess Royal (O’Carolan) | Nottingham Music Database `morris.abc#20` | 4/4, 88 | 2½, Mittel |
+| Hole in the Wall (Purcell) | Nottingham Music Database `playford.abc#5` | 3/4, 96 | 3, Fortgeschritten |
+| Mr. Beveridge’s Maggot | Nottingham Music Database `playford.abc#7` | 3/4, 96 | 3, Fortgeschritten |
+| Nonesuch | Nottingham Music Database `playford.abc#10` | 4/4, 88 | 2, Mittel |
+| Rufty Tufty | Nottingham Music Database `playford.abc#12` | 4/4, 88 | 2, Mittel |
+| Drowsy Maggie | Nottingham Music Database `reelsd-g.abc#17` | 4/4, 88 | 2½, Mittel |
+| Jenny Lind Polka | Nottingham Music Database `reelsh-l.abc#34` | 4/4, 88 | 2½, Mittel |
+| Liberty | Nottingham Music Database `reelsh-l.abc#76` | 4/4, 88 | 2½, Mittel |
+| The Merry Blacksmith | Nottingham Music Database `reelsm-q.abc#18` | 4/4, 88 | 2½, Mittel |
+| Morpeth Rant | Nottingham Music Database `reelsm-q.abc#31` | 4/4, 88 | 2½, Mittel |
+| Staten Island | Nottingham Music Database `reelsr-t.abc#56` | 4/4, 88 | 2½, Mittel |
+| The White Cockade | Nottingham Music Database `reelsu-z.abc#20` | 4/4, 88 | 2½, Mittel |
+| I Belong to Glasgow | Nottingham Music Database `waltzes.abc#16` | 3/4, 96 | 2½, Mittel |
+| Planxty Irwin (O’Carolan) | Nottingham Music Database `waltzes.abc#36` | 3/4, 96 | 2½, Mittel |
+| The Waters of Tyne | Nottingham Music Database `waltzes.abc#49` | 3/4, 96 | 2½, Mittel |
+| The Boar’s Head Carol | Nottingham Music Database `xmas.abc#1` | 4/4, 88 | 2, Mittel |
+| Twickenham Ferry | Nottingham Music Database `waltzes.abc#48` | 3/4, 96 | 2½, Mittel |
+
 ### Volle Fassungen (seit 0.11.0)
 
 Jedes Lied mit 1 bis 2 Sternen (115 Stücke, ohne Lernen) gibt es zusätzlich als „<Name> (voll)“,
@@ -784,6 +848,9 @@ Ab 0.5.0 zählt die Version unter 1.0, weil die App noch nicht fertig ist. Die f
 1.0.0–1.3.0 heißen jetzt 0.1–0.4. Der interne Android-`versionCode` steigt trotzdem weiter (0.5.0 = 5),
 damit sich die neue APK über die alte installieren lässt.
 
+- **0.19.0** – Etappe 6 der bekannten Lieder: 11 Volkslieder, 8 Choräle, 31 irische, schottische und
+  englische Weisen; alle mit Melodie aus freier Quelle; damit 300 bekannte Lieder; 705 eingebaute Stücke;
+  Prüfungen unverändert (149).
 - **0.18.0** – Etappe 5 der bekannten Lieder: 23 Weihnachtslieder, 15 Choräle, 12 Volkslieder; alle mit
   Melodie aus freier Quelle; „Es kommt ein Schiff, geladen“ korrigiert; 655 eingebaute Stücke; Prüfungen
   unverändert (149).

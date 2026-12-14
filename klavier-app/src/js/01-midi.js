@@ -2,7 +2,7 @@
 // MIDI reading: Standard MIDI File (format 0 and 1) -> score (see 03-score.js).
 // ---------------------------------------------------------------------------
 
-const VERSION = '0.18.0';
+const VERSION = '0.19.0';
 
 /** Lowest and highest key of an 88-key piano (A0 and C8) as MIDI numbers. */
 const KEY_LOW = 21, KEY_HIGH = 108;

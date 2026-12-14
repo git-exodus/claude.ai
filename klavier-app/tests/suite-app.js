@@ -313,8 +313,8 @@ function hangingMidi() {
   const NB = titles.length, NL = count('lernen'), NV = count('voll');
   ok(NL === 14 && index.slice(0, NL).every(e => e.group === 'lernen'), '14 exercises in group Lernen, at the top of songs.json', NL);
   const byKind = ['main', 'extra', 'melodie', 'episch', 'spiele', 'fortgeschritten', 'schwer', 'sehrschwer', 'stimmung', 'schoen', 'bekannt'].map(count);
-  ok(NB === 655 && NV === 115 && byKind.join(',') === '26,30,50,20,30,30,20,20,20,30,250',
-    '655 built-in songs: 14 exercises, 476 songs (26/30/50/20/30/30/20/20/20 by kind, 30 new melodies, 250 well-known songs), 115 full versions', [NB, NV, byKind.join(',')].join(' / '));
+  ok(NB === 705 && NV === 115 && byKind.join(',') === '26,30,50,20,30,30,20,20,20,30,300',
+    '705 built-in songs: 14 exercises, 526 songs (26/30/50/20/30/30/20/20/20 by kind, 30 new melodies, 300 well-known songs), 115 full versions', [NB, NV, byKind.join(',')].join(' / '));
   // Groups by stars: Leicht ½-1½, Mittel 2-2½, Fortgeschritten 3-3½, Schwer 4-5; sorted by stars inside a group.
   const level = st => st <= 1.5 ? 'leicht' : st <= 2.5 ? 'mittel' : st <= 3.5 ? 'fortgeschritten' : 'schwer';
   ok(index.every(e => e.group === 'lernen' || e.group === level(e.stars)), 'every song is in the group of its stars',

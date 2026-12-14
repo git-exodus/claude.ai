@@ -952,6 +952,27 @@
   "group": "leicht"
  },
  {
+  "file": "bk-wenn-wir.mid",
+  "title": "Wenn wir in höchsten Nöten sein",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-auf-meinen.mid",
+  "title": "Auf meinen lieben Gott",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-danket-dem.mid",
+  "title": "Danket dem Herren, denn er ist sehr freundlich",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
   "file": "voll-mel-fallende-lichter.mid",
   "title": "Fallende Lichter (voll)",
   "origin": "voll",
@@ -1907,6 +1928,139 @@
  {
   "file": "bk-heller-klang.mid",
   "title": "Es klingt ein heller Klang",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-grasgruen.mid",
+  "title": "Ich ging durch einen grasgrünen Wald",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-drei-reiter.mid",
+  "title": "Es ritten drei Reiter",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wie-lieblich.mid",
+  "title": "Wie lieblich schallt durch Busch und Wald",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-drei-jaeger.mid",
+  "title": "Es gingen drei Jäger wohl auf die Pirsch",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-jesu-meines.mid",
+  "title": "Jesu, meines Herzens Freud",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-christe-du.mid",
+  "title": "Christe, der du bist Tag und Licht",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-komm-heiliger.mid",
+  "title": "Komm, Heiliger Geist, Herre Gott",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-st-patricks.mid",
+  "title": "St. Patrick’s Day",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-campbells.mid",
+  "title": "The Campbells Are Coming",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-blackthorn.mid",
+  "title": "The Blackthorn Stick",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-hundred-pipers.mid",
+  "title": "The Hundred Pipers",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-rakes-kildare.mid",
+  "title": "The Rakes of Kildare",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-lisdoonvarna.mid",
+  "title": "The Road to Lisdoonvarna",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-swallowtail.mid",
+  "title": "The Swallowtail Jig",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-highland-mary.mid",
+  "title": "Highland Mary",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-jockey-fair.mid",
+  "title": "Jockey to the Fair",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-nonesuch.mid",
+  "title": "Nonesuch",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-rufty.mid",
+  "title": "Rufty Tufty",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-boars-head.mid",
+  "title": "The Boar’s Head Carol",
   "origin": "bekannt",
   "stars": 2,
   "group": "mittel"
@@ -3133,6 +3287,153 @@
   "group": "mittel"
  },
  {
+  "file": "bk-tanze-gehn.mid",
+  "title": "Es wollt ein Mädchen zum Tanze gehn",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-lauterbach.mid",
+  "title": "Z’ Lauterbach hab i mein Strumpf verlorn",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-glueck-auf.mid",
+  "title": "Glück auf, der Steiger kommt (Steigerlied)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-schwarze-koechin.mid",
+  "title": "Ist die schwarze Köchin da",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-lustige-soldaten.mid",
+  "title": "Ihr lustigen Soldaten",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-dir-dir.mid",
+  "title": "Dir, dir, Jehova, will ich singen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-singen-wir.mid",
+  "title": "Singen wir aus Herzensgrund",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-bonnie-kate.mid",
+  "title": "Bonnie Kate",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-rights-man.mid",
+  "title": "The Rights of Man",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-princess-royal.mid",
+  "title": "Princess Royal (O’Carolan)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-drowsy-maggie.mid",
+  "title": "Drowsy Maggie",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-jenny-lind.mid",
+  "title": "Jenny Lind Polka",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-liberty.mid",
+  "title": "Liberty",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-merry-blacksmith.mid",
+  "title": "The Merry Blacksmith",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-morpeth.mid",
+  "title": "Morpeth Rant",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-staten-island.mid",
+  "title": "Staten Island",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-white-cockade.mid",
+  "title": "The White Cockade",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-glasgow.mid",
+  "title": "I Belong to Glasgow",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-planxty-irwin.mid",
+  "title": "Planxty Irwin (O’Carolan)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-waters-tyne.mid",
+  "title": "The Waters of Tyne",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-twickenham.mid",
+  "title": "Twickenham Ferry",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
   "file": "voll-nebelmorgen.mid",
   "title": "Nebelmorgen (voll)",
   "origin": "voll",
@@ -4080,6 +4381,41 @@
   "group": "fortgeschritten"
  },
  {
+  "file": "bk-unterland.mid",
+  "title": "Drunten im Unterland",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-krug.mid",
+  "title": "Im Krug zum grünen Kranze",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-jennys-bawbee.mid",
+  "title": "Jenny’s Bawbee",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-hole-wall.mid",
+  "title": "Hole in the Wall (Purcell)",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-beveridge.mid",
+  "title": "Mr. Beveridge’s Maggot",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
   "file": "voll-kanon-in-d.mid",
   "title": "Kanon in D (Pachelbel) (voll)",
   "origin": "voll",
@@ -4422,6 +4758,20 @@
  {
   "file": "bk-schatz-abreisen.mid",
   "title": "Morgen will mein Schatz abreisen",
+  "origin": "bekannt",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-rakes-mallow.mid",
+  "title": "The Rakes of Mallow",
+  "origin": "bekannt",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-carolan-concerto.mid",
+  "title": "O’Carolan’s Concerto",
   "origin": "bekannt",
   "stars": 3.5,
   "group": "fortgeschritten"
