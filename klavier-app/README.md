@@ -4,7 +4,7 @@ Android-App zum Klavierlernen. Sie zeigt eine Klaviatur mit allen 88 Tasten und 
 welche Taste gespielt wird: **rechte Hand blau, linke Hand grün**, gehaltene Töne heller.
 Stücke werden als MIDI- oder MusicXML-Dateien importiert und bleiben in der App gespeichert.
 
-Aktuelle Version: **0.17.0**
+Aktuelle Version: **0.18.0**
 
 ## 1. Bedienung
 
@@ -496,6 +496,71 @@ Rejoice (gleiche Melodie wie In dulci jubilo). Ähnliche Anfänge der Choräle u
 | Haste to the Wedding | Nottingham Music Database `jigs.abc#118` | 6/8, 66 | 2, Mittel |
 | The Irish Washerwoman | Nottingham Music Database `jigs.abc#141` | 6/8, 66 | 2, Mittel |
 
+Etappe 5 (0.18.0): alle 50 Stücke mit Melodie aus freier Quelle – 23 englische, französische, spanische
+und lateinische Weihnachtslieder (christmas-carols), 15 weitere Choräle (Sopran von Bachs Sätzen), 12
+deutsche Volkslieder (Essener Sammlung). The Twelve Days of Christmas: nur die ersten zwei Strophen (Takt
+1–10, letzter Ton gehalten), Wexford Carol: einmal (Takt 1–17, letzter Ton gehalten). Coventry Carol mit von
+Hand gesetzten Akkorden (Moll mit Dur-Schluss). Nicht aufgenommen: O Holy Night und Riu Riu Chiu (Quelle
+nicht sauber einzulesen), O Come, O Come, Emmanuel (Quelle bricht ab), Fum, Fum, Fum und The Wassail Song
+(Taktwechsel), While Shepherds Watched (andere Melodie als die bekannte). `lyread.py` überspringt seit
+dieser Etappe Texte, Scheme-Werte und `\override`/`\set`-Befehle; dadurch ist in Etappe 2 „Es kommt ein
+Schiff, geladen“ korrigiert (die zweite Hälfte war vorher falsch gelesen).
+
+**Etappe 5**
+
+| Stück | Quelle der Melodie | Takt, Tempo | Sterne, Gruppe |
+|---|---|---|---|
+| It Came Upon the Midnight Clear | christmas-carols (bbloomf) `020-It Came Upon the Midnight Clear.ly` | 6/8, 63 | 2, Mittel |
+| Angels We Have Heard on High | christmas-carols (bbloomf) `022-Angels we have heard on high.ly` | 4/4, 88 | 2½, Mittel |
+| The Twelve Days of Christmas | christmas-carols (bbloomf) `024-The Twelve Days of Christmas.ly` | 4/4, 88 | 2½, Mittel |
+| Away in a Manger (Kirkpatrick) | christmas-carols (bbloomf) `028-Away in a Manger (Murray AND Kirkpatrick).ly` | 3/4, 96 | 2½, Mittel |
+| O Little Town of Bethlehem | christmas-carols (bbloomf) `039-O Little Town of Bethlehem.ly` | 4/4, 88 | 2, Mittel |
+| Once in Royal David’s City | christmas-carols (bbloomf) `046-Once in Royal David's City.ly` | 4/4, 88 | 2½, Mittel |
+| Bring a Torch, Jeanette, Isabella | christmas-carols (bbloomf) `048-Bring a Torch Jeanette Isabella.ly` | 3/8, 104 | 2½, Mittel |
+| Wexford Carol | christmas-carols (bbloomf) `056-Wexford Carol.ly` | 3/4, 96 | 3, Fortgeschritten |
+| I Saw Three Ships | christmas-carols (bbloomf) `065-I Saw Three Ships.ly` | 6/8, 63 | 2, Mittel |
+| Pat-a-pan | christmas-carols (bbloomf) `068-Pat-a-pan.ly` | 4/4, 88 | 2½, Mittel |
+| We Three Kings | christmas-carols (bbloomf) `106-We Three Kings.ly` | 3/8, 104 | 2½, Mittel |
+| Jolly Old Saint Nicholas | christmas-carols (bbloomf) `116-Jolly Old St Nicholas.ly` | 2/4, 96 | 2½, Mittel |
+| Il est né, le divin Enfant | christmas-carols (bbloomf) `174-Il est ne le divin Enfant.ly` | 4/4, 88 | 2½, Mittel |
+| Noël nouvelet | christmas-carols (bbloomf) `175-Noel Nouvelet.ly` | 2/4, 96 | 2½, Mittel |
+| In the Bleak Midwinter (Holst) | christmas-carols (bbloomf) `182-In The Bleak Midwinter (Holst).ly` | 4/4, 88 | 2, Mittel |
+| Gaudete | christmas-carols (bbloomf) `194-Gaudete AND Glorious Beauteous Golden-Bright.ly` | 4/4, 88 | 2, Mittel |
+| Coventry Carol (Lully, Lullay) | christmas-carols (bbloomf) `063-Lully, Lullay Thou Little Tiny Child.ly` | 3/4, 80 | 2½, Mittel |
+| Masters in This Hall | christmas-carols (bbloomf) `023-Masters in This Hall.ly` | 6/8, 63 | 2, Mittel |
+| As with Gladness Men of Old | christmas-carols (bbloomf) `067-As With Gladness Men of Old.ly` | 4/4, 88 | 2, Mittel |
+| Infant Holy, Infant Lowly | christmas-carols (bbloomf) `173-Infant Holy Infant Lowly (arr Edith Reed).ly` | 3/4, 96 | 2½, Mittel |
+| Hacia Belén va una burra | christmas-carols (bbloomf) `177-Hacia Belen.ly` | 3/4, 96 | 3, Fortgeschritten |
+| Quem pastores laudavere | christmas-carols (bbloomf) `163-Quem Pastores (Lunn,26 AND Vaughan Williams).ly` | 3/4, 96 | 2½, Mittel |
+| Christians, Awake, Salute the Happy Morn | christmas-carols (bbloomf) `060-Christians Awake Salute the Happy Morn.ly` | 4/4, 88 | 2, Mittel |
+| Herr Gott, dich loben alle wir (Old Hundredth) | Bach-Choral, music21-Korpus `bach/bwv326.mxl` (Sopran) | 3/4, 66 | 2, Mittel |
+| Ermuntre dich, mein schwacher Geist (Brich an, o schönes Morgenlicht) | Bach-Choral, music21-Korpus `bach/bwv43.11.mxl` (Sopran) | 3/4, 66 | 2, Mittel |
+| Wir Christenleut | Bach-Choral, music21-Korpus `bach/bwv110.7.mxl` (Sopran) | 4/4, 66 | 1½, Leicht |
+| Christ ist erstanden | Bach-Choral, music21-Korpus `bach/bwv276.mxl` (Sopran) | 4/4, 66 | 2, Mittel |
+| Nun bitten wir den Heiligen Geist | Bach-Choral, music21-Korpus `bach/bwv385.mxl` (Sopran) | 4/4, 66 | 2, Mittel |
+| O Ewigkeit, du Donnerwort | Bach-Choral, music21-Korpus `bach/bwv397.mxl` (Sopran) | 4/4, 66 | 1½, Leicht |
+| Es ist das Heil uns kommen her | Bach-Choral, music21-Korpus `bach/bwv86.6.mxl` (Sopran) | 4/4, 66 | 1½, Leicht |
+| O Gott, du frommer Gott | Bach-Choral, music21-Korpus `bach/bwv398.mxl` (Sopran) | 4/4, 66 | 2, Mittel |
+| Meinen Jesum lass ich nicht | Bach-Choral, music21-Korpus `bach/bwv380.mxl` (Sopran) | 4/4, 66 | 2, Mittel |
+| Nun freut euch, lieben Christen gmein | Bach-Choral, music21-Korpus `bach/bwv388.mxl` (Sopran) | 4/4, 66 | 1½, Leicht |
+| Erschienen ist der herrlich Tag | Bach-Choral, music21-Korpus `bach/bwv145.5.mxl` (Sopran) | 3/4, 66 | 2, Mittel |
+| Gott des Himmels und der Erden | Bach-Choral, music21-Korpus `bach/bwv248.53-5.mxl` (Sopran) | 4/4, 66 | 2, Mittel |
+| Warum sollt ich mich denn grämen | Bach-Choral, music21-Korpus `bach/bwv422.mxl` (Sopran) | 4/4, 66 | 1½, Leicht |
+| Alle Menschen müssen sterben | Bach-Choral, music21-Korpus `bach/bwv262.mxl` (Sopran) | 4/4, 66 | 1½, Leicht |
+| Jesu, der du meine Seele | Bach-Choral, music21-Korpus `bach/bwv78.7.mxl` (Sopran) | 4/4, 66 | 1½, Leicht |
+| Die Blümelein, sie schlafen (Sandmännchen) | music21-Korpus `essenFolksong/boehme20.abc#133` | 4/4, 88 | 2½, Mittel |
+| Ich hatt einen Kameraden | music21-Korpus `essenFolksong/boehme20.abc#86` | 4/4, 88 | 2½, Mittel |
+| Morgen muss ich fort von hier | music21-Korpus `essenFolksong/fink0.abc#65` | 4/4, 88 | 2½, Mittel |
+| Jetzt gang i ans Brünnele | music21-Korpus `essenFolksong/fink0.abc#458` | 3/8, 104 | 3, Fortgeschritten |
+| Ich hab mich ergeben | music21-Korpus `essenFolksong/boehme10.abc#11` | 4/4, 88 | 2, Mittel |
+| Goldne Abendsonne | music21-Korpus `essenFolksong/boehme10.abc#191` | 3/4, 96 | 2½, Mittel |
+| Es klingt ein heller Klang | music21-Korpus `essenFolksong/boehme10.abc#21` | 4/4, 88 | 2, Mittel |
+| Wohlauf, Kameraden, aufs Pferd | music21-Korpus `essenFolksong/boehme10.abc#33` | 4/4, 88 | 2½, Mittel |
+| Es steht ein Lind in jenem Tal | music21-Korpus `essenFolksong/erk10.abc#128` | 3/4, 96 | 2½, Mittel |
+| Hoch vom Dachstein an | music21-Korpus `essenFolksong/boehme10.abc#31` | 3/4, 96 | 2½, Mittel |
+| Müde bin ich, geh zur Ruh | music21-Korpus `essenFolksong/boehme10.abc#210` | 4/4, 88 | 2½, Mittel |
+| Morgen will mein Schatz abreisen | music21-Korpus `essenFolksong/erk20.abc#202` | 2/4, 96 | 3½, Fortgeschritten |
+
 ### Volle Fassungen (seit 0.11.0)
 
 Jedes Lied mit 1 bis 2 Sternen (115 Stücke, ohne Lernen) gibt es zusätzlich als „<Name> (voll)“,
@@ -719,6 +784,9 @@ Ab 0.5.0 zählt die Version unter 1.0, weil die App noch nicht fertig ist. Die f
 1.0.0–1.3.0 heißen jetzt 0.1–0.4. Der interne Android-`versionCode` steigt trotzdem weiter (0.5.0 = 5),
 damit sich die neue APK über die alte installieren lässt.
 
+- **0.18.0** – Etappe 5 der bekannten Lieder: 23 Weihnachtslieder, 15 Choräle, 12 Volkslieder; alle mit
+  Melodie aus freier Quelle; „Es kommt ein Schiff, geladen“ korrigiert; 655 eingebaute Stücke; Prüfungen
+  unverändert (149).
 - **0.17.0** – Etappe 4 der bekannten Lieder: 25 Choräle, 2 Kirchenlieder, britische Lieder und
   Tanzweisen; alle mit Melodie aus freier Quelle; 605 eingebaute Stücke; Prüfungen unverändert (149).
 - **0.16.0** – Etappe 3 der bekannten Lieder: 50 deutsche Volks- und Kinderlieder, irische,

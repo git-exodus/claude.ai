@@ -903,6 +903,55 @@
   "group": "leicht"
  },
  {
+  "file": "bk-wir-christenleut.mid",
+  "title": "Wir Christenleut",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-o-ewigkeit.mid",
+  "title": "O Ewigkeit, du Donnerwort",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-es-ist-heil.mid",
+  "title": "Es ist das Heil uns kommen her",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-nun-freut.mid",
+  "title": "Nun freut euch, lieben Christen gmein",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-warum-sollt.mid",
+  "title": "Warum sollt ich mich denn grämen",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-alle-menschen.mid",
+  "title": "Alle Menschen müssen sterben",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-jesu-der-du.mid",
+  "title": "Jesu, der du meine Seele",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
   "file": "voll-mel-fallende-lichter.mid",
   "title": "Fallende Lichter (voll)",
   "origin": "voll",
@@ -1732,6 +1781,132 @@
  {
   "file": "bk-washerwoman.mid",
   "title": "The Irish Washerwoman",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-midnight-clear.mid",
+  "title": "It Came Upon the Midnight Clear",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-little-town.mid",
+  "title": "O Little Town of Bethlehem",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-three-ships.mid",
+  "title": "I Saw Three Ships",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-bleak-midwinter.mid",
+  "title": "In the Bleak Midwinter (Holst)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-gaudete.mid",
+  "title": "Gaudete",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-masters-hall.mid",
+  "title": "Masters in This Hall",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-with-gladness.mid",
+  "title": "As with Gladness Men of Old",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-christians-awake.mid",
+  "title": "Christians, Awake, Salute the Happy Morn",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-herr-gott-loben.mid",
+  "title": "Herr Gott, dich loben alle wir (Old Hundredth)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-ermuntre.mid",
+  "title": "Ermuntre dich, mein schwacher Geist (Brich an, o schönes Morgenlicht)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-christ-erstanden.mid",
+  "title": "Christ ist erstanden",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-nun-bitten.mid",
+  "title": "Nun bitten wir den Heiligen Geist",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-o-gott-frommer.mid",
+  "title": "O Gott, du frommer Gott",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-meinen-jesum.mid",
+  "title": "Meinen Jesum lass ich nicht",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-erschienen.mid",
+  "title": "Erschienen ist der herrlich Tag",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-gott-des-himmels.mid",
+  "title": "Gott des Himmels und der Erden",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-ergeben.mid",
+  "title": "Ich hab mich ergeben",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-heller-klang.mid",
+  "title": "Es klingt ein heller Klang",
   "origin": "bekannt",
   "stars": 2,
   "group": "mittel"
@@ -2811,6 +2986,153 @@
   "group": "mittel"
  },
  {
+  "file": "bk-angels-high.mid",
+  "title": "Angels We Have Heard on High",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-twelve-days.mid",
+  "title": "The Twelve Days of Christmas",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-away-manger.mid",
+  "title": "Away in a Manger (Kirkpatrick)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-royal-david.mid",
+  "title": "Once in Royal David’s City",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-bring-torch.mid",
+  "title": "Bring a Torch, Jeanette, Isabella",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-patapan.mid",
+  "title": "Pat-a-pan",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-three-kings.mid",
+  "title": "We Three Kings",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-jolly-nicholas.mid",
+  "title": "Jolly Old Saint Nicholas",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-il-est-ne.mid",
+  "title": "Il est né, le divin Enfant",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-noel-nouvelet.mid",
+  "title": "Noël nouvelet",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-coventry.mid",
+  "title": "Coventry Carol (Lully, Lullay)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-infant-holy.mid",
+  "title": "Infant Holy, Infant Lowly",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-quem-pastores.mid",
+  "title": "Quem pastores laudavere",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-sandmann.mid",
+  "title": "Die Blümelein, sie schlafen (Sandmännchen)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kamerad.mid",
+  "title": "Ich hatt einen Kameraden",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-morgen-fort.mid",
+  "title": "Morgen muss ich fort von hier",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-abendsonne.mid",
+  "title": "Goldne Abendsonne",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wohlauf-kameraden.mid",
+  "title": "Wohlauf, Kameraden, aufs Pferd",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-lind.mid",
+  "title": "Es steht ein Lind in jenem Tal",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-dachstein.mid",
+  "title": "Hoch vom Dachstein an",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-muede.mid",
+  "title": "Müde bin ich, geh zur Ruh",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
   "file": "voll-nebelmorgen.mid",
   "title": "Nebelmorgen (voll)",
   "origin": "voll",
@@ -3737,6 +4059,27 @@
   "group": "fortgeschritten"
  },
  {
+  "file": "bk-wexford.mid",
+  "title": "Wexford Carol",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-hacia-belen.mid",
+  "title": "Hacia Belén va una burra",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-bruennele.mid",
+  "title": "Jetzt gang i ans Brünnele",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
   "file": "voll-kanon-in-d.mid",
   "title": "Kanon in D (Pachelbel) (voll)",
   "origin": "voll",
@@ -4072,6 +4415,13 @@
  {
   "file": "bk-jaeger-weiher.mid",
   "title": "Der Jäger längs dem Weiher ging",
+  "origin": "bekannt",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-schatz-abreisen.mid",
+  "title": "Morgen will mein Schatz abreisen",
   "origin": "bekannt",
   "stars": 3.5,
   "group": "fortgeschritten"
