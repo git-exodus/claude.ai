@@ -1,0 +1,5052 @@
+[
+ {
+  "file": "le-01-mittleres-c.mid",
+  "title": "1 · Das mittlere C",
+  "group": "lernen",
+  "origin": "lernen",
+  "stars": 0
+ },
+ {
+  "file": "le-02-c-d-e.mid",
+  "title": "2 · C, D und E",
+  "group": "lernen",
+  "origin": "lernen",
+  "stars": 0
+ },
+ {
+  "file": "le-03-fuenf-finger.mid",
+  "title": "3 · Fünf Finger: C bis G",
+  "group": "lernen",
+  "origin": "lernen",
+  "stars": 0
+ },
+ {
+  "file": "le-04-linke-hand.mid",
+  "title": "4 · Linke Hand: C bis G",
+  "group": "lernen",
+  "origin": "lernen",
+  "stars": 0
+ },
+ {
+  "file": "le-05-lange-und-kurze.mid",
+  "title": "5 · Lange und kurze Töne",
+  "group": "lernen",
+  "origin": "lernen",
+  "stars": 0
+ },
+ {
+  "file": "le-06-pausen.mid",
+  "title": "6 · Pausen zählen",
+  "group": "lernen",
+  "origin": "lernen",
+  "stars": 0
+ },
+ {
+  "file": "le-07-haende-abwechselnd.mid",
+  "title": "7 · Hände abwechselnd",
+  "group": "lernen",
+  "origin": "lernen",
+  "stars": 0
+ },
+ {
+  "file": "le-08-erstes-lied.mid",
+  "title": "8 · Mein erstes Lied",
+  "group": "lernen",
+  "origin": "lernen",
+  "stars": 0.5
+ },
+ {
+  "file": "le-09-dreivierteltakt.mid",
+  "title": "9 · Im Dreivierteltakt",
+  "group": "lernen",
+  "origin": "lernen",
+  "stars": 0.5
+ },
+ {
+  "file": "le-10-melodie-und-bass.mid",
+  "title": "10 · Melodie und Bass",
+  "group": "lernen",
+  "origin": "lernen",
+  "stars": 0.5
+ },
+ {
+  "file": "le-11-beide-haende.mid",
+  "title": "11 · Beide Hände zusammen",
+  "group": "lernen",
+  "origin": "lernen",
+  "stars": 0.5
+ },
+ {
+  "file": "le-12-erste-akkorde.mid",
+  "title": "12 · Erste Akkorde: C, F, G",
+  "group": "lernen",
+  "origin": "lernen",
+  "stars": 0.5
+ },
+ {
+  "file": "le-13-fuenf-finger-in-g.mid",
+  "title": "13 · Fünf Finger in G",
+  "group": "lernen",
+  "origin": "lernen",
+  "stars": 0.5
+ },
+ {
+  "file": "le-14-abschlussstueck.mid",
+  "title": "14 · Kleines Abschlussstück",
+  "group": "lernen",
+  "origin": "lernen",
+  "stars": 0.5
+ },
+ {
+  "file": "kurz-erster-schritt.mid",
+  "title": "Erster Schritt",
+  "origin": "extra",
+  "stars": 0.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-treppe-hinab.mid",
+  "title": "Treppe hinab",
+  "origin": "extra",
+  "stars": 0.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-kleiner-walzer.mid",
+  "title": "Kleiner Walzer",
+  "origin": "extra",
+  "stars": 0.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-abendlicht.mid",
+  "title": "Abendlicht",
+  "origin": "extra",
+  "stars": 0.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-glockenturm.mid",
+  "title": "Glockenturm",
+  "origin": "extra",
+  "stars": 0.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-tropfen.mid",
+  "title": "Tropfen",
+  "origin": "extra",
+  "stars": 0.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-fuenf-finger.mid",
+  "title": "Fünf Finger",
+  "origin": "extra",
+  "stars": 0.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-wiegenschritt.mid",
+  "title": "Wiegenschritt",
+  "origin": "extra",
+  "stars": 0.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-mondweg.mid",
+  "title": "Mondweg",
+  "origin": "extra",
+  "stars": 0.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-vogelruf.mid",
+  "title": "Vogelruf",
+  "origin": "extra",
+  "stars": 0.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-leise-schritte.mid",
+  "title": "Leise Schritte",
+  "origin": "extra",
+  "stars": 0.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-sternfunkeln.mid",
+  "title": "Sternfunkeln",
+  "origin": "extra",
+  "stars": 0.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-heimweg.mid",
+  "title": "Heimweg",
+  "origin": "extra",
+  "stars": 0.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-spieluhr.mid",
+  "title": "Spieluhr",
+  "origin": "extra",
+  "stars": 0.5,
+  "group": "leicht"
+ },
+ {
+  "file": "alle-meine-entchen.mid",
+  "title": "Alle meine Entchen",
+  "origin": "main",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "haenschen-klein.mid",
+  "title": "Hänschen klein",
+  "origin": "main",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "morgen-kommt-der-weihnachtsmann.mid",
+  "title": "Morgen kommt der Weihnachtsmann",
+  "origin": "main",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-wellen.mid",
+  "title": "Wellen",
+  "origin": "extra",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-zwei-haende.mid",
+  "title": "Zwei Hände",
+  "origin": "extra",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-morgenrot.mid",
+  "title": "Morgenrot",
+  "origin": "extra",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-nachtfalter.mid",
+  "title": "Nachtfalter",
+  "origin": "extra",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-kerzenschein.mid",
+  "title": "Kerzenschein",
+  "origin": "extra",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-hirtenlied.mid",
+  "title": "Hirtenlied",
+  "origin": "extra",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-am-see.mid",
+  "title": "Am See",
+  "origin": "extra",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-sonnenuhr.mid",
+  "title": "Sonnenuhr",
+  "origin": "extra",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-weidenbaum.mid",
+  "title": "Weidenbaum",
+  "origin": "melodie",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-moewenflug.mid",
+  "title": "Möwenflug",
+  "origin": "melodie",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-fischerboot.mid",
+  "title": "Fischerboot",
+  "origin": "melodie",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-ruinen-im-abendrot.mid",
+  "title": "Ruinen im Abendrot",
+  "origin": "melodie",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-letzte-faehre.mid",
+  "title": "Letzte Fähre",
+  "origin": "melodie",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-leuchtfeuer.mid",
+  "title": "Leuchtfeuer am Meer",
+  "origin": "melodie",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-blaue-erinnerung.mid",
+  "title": "Blaue Erinnerung",
+  "origin": "melodie",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-stille-ebene.mid",
+  "title": "Stille Ebene",
+  "origin": "melodie",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-wasser-und-stein.mid",
+  "title": "Wasser und Stein",
+  "origin": "melodie",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-funken-im-dunkel.mid",
+  "title": "Funken im Dunkel",
+  "origin": "melodie",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-fallende-lichter.mid",
+  "title": "Fallende Lichter",
+  "origin": "melodie",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-leuchtende-quallen.mid",
+  "title": "Leuchtende Quallen",
+  "origin": "melodie",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-verblasstes-gemaelde.mid",
+  "title": "Verblasstes Gemälde",
+  "origin": "melodie",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "ep-abschied-der-helden.mid",
+  "title": "Abschied der Helden",
+  "origin": "episch",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "ep-nach-der-schlacht.mid",
+  "title": "Nach der Schlacht",
+  "origin": "episch",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "sp-glockenkaefig.mid",
+  "title": "Glockenkäfig",
+  "origin": "spiele",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "sp-moosgrotte.mid",
+  "title": "Moosgrotte",
+  "origin": "spiele",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "sp-pilger-der-tiefe.mid",
+  "title": "Pilger der Tiefe",
+  "origin": "spiele",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "sp-lied-fuer-die-verlorenen.mid",
+  "title": "Lied für die Verlorenen",
+  "origin": "spiele",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "sp-kristall-erlischt.mid",
+  "title": "Kristall erlischt",
+  "origin": "spiele",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "sp-turm-der-magier.mid",
+  "title": "Turm der Magier",
+  "origin": "spiele",
+  "stars": 1,
+  "group": "leicht"
+ },
+ {
+  "file": "laternen-im-schnee.mid",
+  "title": "Laternen im Schnee",
+  "origin": "main",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "stille-nacht.mid",
+  "title": "Stille Nacht",
+  "origin": "main",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kanon-in-d.mid",
+  "title": "Kanon in D (Pachelbel)",
+  "origin": "main",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-schaukel.mid",
+  "title": "Schaukel",
+  "origin": "extra",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-regentag.mid",
+  "title": "Regentag",
+  "origin": "extra",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-abschiedsbrief.mid",
+  "title": "Abschiedsbrief",
+  "origin": "extra",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-graue-wolken.mid",
+  "title": "Graue Wolken",
+  "origin": "extra",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-kleine-fanfare.mid",
+  "title": "Kleine Fanfare",
+  "origin": "extra",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-zwielicht.mid",
+  "title": "Zwielicht",
+  "origin": "extra",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-schneeflocken.mid",
+  "title": "Schneeflocken",
+  "origin": "extra",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "kurz-gute-nacht-klavier.mid",
+  "title": "Gute Nacht, Klavier",
+  "origin": "extra",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-spiegelsee.mid",
+  "title": "Spiegelsee",
+  "origin": "melodie",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-turmuhr.mid",
+  "title": "Turmuhr",
+  "origin": "melodie",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-fernweh.mid",
+  "title": "Fernweh",
+  "origin": "melodie",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-kleine-uhr.mid",
+  "title": "Kleine Uhr",
+  "origin": "melodie",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-huegelland.mid",
+  "title": "Hügelland",
+  "origin": "melodie",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-sternschnuppe.mid",
+  "title": "Sternschnuppe",
+  "origin": "melodie",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-altes-foto.mid",
+  "title": "Altes Foto",
+  "origin": "melodie",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-nebelhorn.mid",
+  "title": "Nebelhorn",
+  "origin": "melodie",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-kirschbluete.mid",
+  "title": "Kirschblüte",
+  "origin": "melodie",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-salzwasser.mid",
+  "title": "Salzwasser",
+  "origin": "melodie",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-gemaltes-echo.mid",
+  "title": "Gemaltes Echo",
+  "origin": "melodie",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "mel-roter-faecher.mid",
+  "title": "Roter Fächer",
+  "origin": "melodie",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "ep-feuer-auf-den-zinnen.mid",
+  "title": "Feuer auf den Zinnen",
+  "origin": "episch",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "ep-der-lange-marsch.mid",
+  "title": "Der lange Marsch",
+  "origin": "episch",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sp-brief-an-die-stadt.mid",
+  "title": "Brief an die Stadt",
+  "origin": "spiele",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sp-zerbrochene-leinwand.mid",
+  "title": "Zerbrochene Leinwand",
+  "origin": "spiele",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sp-reise-ohne-wiederkehr.mid",
+  "title": "Reise ohne Wiederkehr",
+  "origin": "spiele",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sp-mondpfad.mid",
+  "title": "Mondpfad",
+  "origin": "spiele",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sp-stille-hoehlenstadt.mid",
+  "title": "Stille Höhlenstadt",
+  "origin": "spiele",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sp-kristallvorspiel.mid",
+  "title": "Kristallvorspiel",
+  "origin": "spiele",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-wehmut.mid",
+  "title": "Wehmut",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-regen-auf-dem-dach.mid",
+  "title": "Regen auf dem Dach",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-kleiner-abschied.mid",
+  "title": "Kleiner Abschied",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-herbstlaub.mid",
+  "title": "Herbstlaub",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-spieluhr-dachboden.mid",
+  "title": "Spieluhr auf dem Dachboden",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-mondnacht.mid",
+  "title": "Mondnacht",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-schaukelpferd.mid",
+  "title": "Schaukelpferd",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-zinnsoldat.mid",
+  "title": "Zinnsoldat",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-leeres-zimmer.mid",
+  "title": "Leeres Zimmer",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-wiegenlied-stern.mid",
+  "title": "Wiegenlied für einen Stern",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-novemberlicht.mid",
+  "title": "Novemberlicht",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-abendglocken.mid",
+  "title": "Abendglocken",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-erinnerung-sommer.mid",
+  "title": "Erinnerung an den Sommer",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-verlorene-feder.mid",
+  "title": "Verlorene Feder",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "sc-stiller-hafen.mid",
+  "title": "Stiller Hafen",
+  "origin": "schoen",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-mond-aufgegangen.mid",
+  "title": "Der Mond ist aufgegangen",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-bunt-waelder.mid",
+  "title": "Bunt sind schon die Wälder",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-o-du-froehliche.mid",
+  "title": "O du fröhliche",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-row-your-boat.mid",
+  "title": "Row, Row, Row Your Boat",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-ros-entsprungen.mid",
+  "title": "Es ist ein Ros entsprungen",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-freut-euch.mid",
+  "title": "Freut euch des Lebens",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-komm-mai.mid",
+  "title": "Komm, lieber Mai, und mache (Mozart)",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-grosser-gott.mid",
+  "title": "Großer Gott, wir loben dich",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-nun-danket.mid",
+  "title": "Nun danket alle Gott",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-wachet-auf.mid",
+  "title": "Wachet auf, ruft uns die Stimme",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-wie-schoen.mid",
+  "title": "Wie schön leuchtet der Morgenstern",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-jesu-freude.mid",
+  "title": "Jesu, meine Freude",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-haupt.mid",
+  "title": "O Haupt voll Blut und Wunden",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-herzliebster.mid",
+  "title": "Herzliebster Jesu, was hast du verbrochen",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-vater-unser.mid",
+  "title": "Vater unser im Himmelreich",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-zuversicht.mid",
+  "title": "Jesus, meine Zuversicht",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-valet.mid",
+  "title": "Valet will ich dir geben",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-werde-munter.mid",
+  "title": "Werde munter, mein Gemüte (Melodie von „Jesus bleibet meine Freude“)",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-ach-bleib.mid",
+  "title": "Ach bleib bei uns, Herr Jesu Christ",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-in-allen.mid",
+  "title": "In allen meinen Taten",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-christus-leben.mid",
+  "title": "Christus, der ist mein Leben",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-es-ist-genug.mid",
+  "title": "Es ist genug",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-feste-burg.mid",
+  "title": "Ein feste Burg ist unser Gott",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-wir-christenleut.mid",
+  "title": "Wir Christenleut",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-o-ewigkeit.mid",
+  "title": "O Ewigkeit, du Donnerwort",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-es-ist-heil.mid",
+  "title": "Es ist das Heil uns kommen her",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-nun-freut.mid",
+  "title": "Nun freut euch, lieben Christen gmein",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-warum-sollt.mid",
+  "title": "Warum sollt ich mich denn grämen",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-alle-menschen.mid",
+  "title": "Alle Menschen müssen sterben",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-jesu-der-du.mid",
+  "title": "Jesu, der du meine Seele",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-wenn-wir.mid",
+  "title": "Wenn wir in höchsten Nöten sein",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-auf-meinen.mid",
+  "title": "Auf meinen lieben Gott",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-danket-dem.mid",
+  "title": "Danket dem Herren, denn er ist sehr freundlich",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "voll-mel-fallende-lichter.mid",
+  "title": "Fallende Lichter (voll)",
+  "origin": "voll",
+  "base": "Fallende Lichter",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "nebelmorgen.mid",
+  "title": "Nebelmorgen",
+  "origin": "main",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "stille-felder.mid",
+  "title": "Stille Felder",
+  "origin": "main",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "regen-am-fenster.mid",
+  "title": "Regen am Fenster",
+  "origin": "main",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "abschied.mid",
+  "title": "Abschied",
+  "origin": "main",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bruder-jakob.mid",
+  "title": "Bruder Jakob",
+  "origin": "main",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "happy-birthday.mid",
+  "title": "Happy Birthday",
+  "origin": "main",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "ode-an-die-freude.mid",
+  "title": "Ode an die Freude",
+  "origin": "main",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "oh-when-the-saints.mid",
+  "title": "Oh When the Saints",
+  "origin": "main",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "amazing-grace.mid",
+  "title": "Amazing Grace",
+  "origin": "main",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "auld-lang-syne.mid",
+  "title": "Auld Lang Syne",
+  "origin": "main",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "menuett-g-dur.mid",
+  "title": "Menuett G-Dur (Petzold)",
+  "origin": "main",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "kleine-nachtmusik.mid",
+  "title": "Eine kleine Nachtmusik (Thema)",
+  "origin": "main",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-herbstwind.mid",
+  "title": "Herbstwind",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-kleiner-bach.mid",
+  "title": "Kleiner Bach",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-mondlicht-dorf.mid",
+  "title": "Mondlicht über dem Dorf",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-wanderlied.mid",
+  "title": "Wanderlied",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-regenbogen.mid",
+  "title": "Regenbogen",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-schattenspiel.mid",
+  "title": "Schattenspiel",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-laternenfest.mid",
+  "title": "Laternenfest",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-nachtzug.mid",
+  "title": "Nachtzug",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-sommerabend.mid",
+  "title": "Sommerabend",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-lichtung.mid",
+  "title": "Lichtung",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-federleicht.mid",
+  "title": "Federleicht",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-eisblumen.mid",
+  "title": "Eisblumen",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-kaminfeuer.mid",
+  "title": "Kaminfeuer",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-daemmerstunde.mid",
+  "title": "Dämmerstunde",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-wolkenschiff.mid",
+  "title": "Wolkenschiff",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-morgentau.mid",
+  "title": "Morgentau",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-brunnenplatz.mid",
+  "title": "Brunnenplatz",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-ballonfahrt.mid",
+  "title": "Ballonfahrt",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-ritterburg.mid",
+  "title": "Ritterburg",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-hirsch-im-wald.mid",
+  "title": "Hirsch im Wald",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-seidenfaden.mid",
+  "title": "Seidenfaden",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-schaukelstuhl.mid",
+  "title": "Schaukelstuhl",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-feierabend.mid",
+  "title": "Feierabend",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-tiefblau.mid",
+  "title": "Tiefblau",
+  "origin": "melodie",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "ep-schildwall.mid",
+  "title": "Schildwall",
+  "origin": "episch",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "ep-drachenschatten.mid",
+  "title": "Drachenschatten",
+  "origin": "episch",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "ep-kriegstrommeln.mid",
+  "title": "Kriegstrommeln",
+  "origin": "episch",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "ep-ruf-des-nordens.mid",
+  "title": "Ruf des Nordens",
+  "origin": "episch",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "ep-banner-im-wind.mid",
+  "title": "Banner im Wind",
+  "origin": "episch",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "ep-letztes-gefecht.mid",
+  "title": "Letztes Gefecht",
+  "origin": "episch",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sp-gemaelde-aus-asche.mid",
+  "title": "Gemälde aus Asche",
+  "origin": "spiele",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sp-pinselstrich.mid",
+  "title": "Pinselstrich",
+  "origin": "spiele",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sp-monolith.mid",
+  "title": "Monolith",
+  "origin": "spiele",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sp-spinnenfaden.mid",
+  "title": "Spinnenfaden",
+  "origin": "spiele",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sp-uhrwerkstadt.mid",
+  "title": "Uhrwerkstadt",
+  "origin": "spiele",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sp-asche-und-seide.mid",
+  "title": "Asche und Seide",
+  "origin": "spiele",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sp-luftschiff.mid",
+  "title": "Luftschiff über den Wolken",
+  "origin": "spiele",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sp-heimatdorf-am-meer.mid",
+  "title": "Heimatdorf am Meer",
+  "origin": "spiele",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sp-siegeslied.mid",
+  "title": "Siegeslied der Gefährten",
+  "origin": "spiele",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sp-zeitkompass.mid",
+  "title": "Zeitkompass",
+  "origin": "spiele",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-nocturne-in-a.mid",
+  "title": "Nocturne in a",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-grauer-sonntag.mid",
+  "title": "Grauer Sonntag",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-schattentanz.mid",
+  "title": "Schattentanz",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-laternen-am-fluss.mid",
+  "title": "Laternen am Fluss",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-blaue-stunde.mid",
+  "title": "Blaue Stunde",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-nebelspaziergang.mid",
+  "title": "Nebelspaziergang",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-brief-nie-geschrieben.mid",
+  "title": "Brief, den ich nie schrieb",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-kerzen-im-fenster.mid",
+  "title": "Kerzen im Fenster",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-graue-ballade.mid",
+  "title": "Graue Ballade",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-sternwarte.mid",
+  "title": "Sternwarte",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-tango-im-regen.mid",
+  "title": "Tango im Regen",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-leere-strassen.mid",
+  "title": "Leere Straßen",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-sommerregen.mid",
+  "title": "Sommerregen",
+  "origin": "schoen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-schlaf-kindlein.mid",
+  "title": "Schlaf, Kindlein, schlaf",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-abend-wieder.mid",
+  "title": "Abend wird es wieder",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wald-heide.mid",
+  "title": "Im Wald und auf der Heide",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-hoch-soll-er-leben.mid",
+  "title": "Hoch soll er leben",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-pop-weasel.mid",
+  "title": "Pop Goes the Weasel",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-danny-boy.mid",
+  "title": "Danny Boy (Londonderry Air)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-oh-dear.mid",
+  "title": "Oh Dear, What Can the Matter Be",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-garryowen.mid",
+  "title": "Garryowen",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-mary-lamb.mid",
+  "title": "Mary Had a Little Lamb",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-camptown-races.mid",
+  "title": "Camptown Races",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kumbaya.mid",
+  "title": "Kumbaya",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-michael-row.mid",
+  "title": "Michael, Row the Boat Ashore",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-alle-jahre.mid",
+  "title": "Alle Jahre wieder",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-leise-rieselt.mid",
+  "title": "Leise rieselt der Schnee",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kinderlein.mid",
+  "title": "Ihr Kinderlein, kommet",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-suesser.mid",
+  "title": "Süßer die Glocken nie klingen",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-herbei.mid",
+  "title": "Herbei, o ihr Gläub’gen (O Come, All Ye Faithful)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-vom-himmel-hoch.mid",
+  "title": "Vom Himmel hoch, da komm ich her",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-still-still.mid",
+  "title": "Still, still, still",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-god-rest.mid",
+  "title": "God Rest Ye Merry, Gentlemen",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wenceslas.mid",
+  "title": "Good King Wenceslas",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-krippe.mid",
+  "title": "Ich steh an deiner Krippe hier",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-schafen.mid",
+  "title": "Als ich bei meinen Schafen wacht",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-joseph.mid",
+  "title": "Joseph, lieber Joseph mein",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-winter-da.mid",
+  "title": "A, a, a, der Winter, der ist da",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-loreley.mid",
+  "title": "Die Loreley",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kuehlen-grunde.mid",
+  "title": "In einem kühlen Grunde",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-ach-wie.mid",
+  "title": "Ach, wie ist’s möglich dann",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-koenigskinder.mid",
+  "title": "Es waren zwei Königskinder",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-gounod-ave.mid",
+  "title": "Ave Maria (Bach/Gounod)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-nacht-getraeumet.mid",
+  "title": "Ich hab die Nacht geträumet",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wohl-abend.mid",
+  "title": "O wie wohl ist mir am Abend",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-frisch-jagen.mid",
+  "title": "Auf, auf zum fröhlichen Jagen",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-freuden-wandern.mid",
+  "title": "Wer recht in Freuden wandern will",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kuckuck-esel.mid",
+  "title": "Der Kuckuck und der Esel",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-battle-hymn.mid",
+  "title": "Battle Hymn of the Republic (Glory, Glory, Halleluja)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-believe-me.mid",
+  "title": "Believe Me, If All Those Endearing Young Charms",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-jeanie.mid",
+  "title": "Jeanie with the Light Brown Hair (Foster)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-lift-voice.mid",
+  "title": "Lift Every Voice and Sing (Johnson)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wer-nur.mid",
+  "title": "Wer nur den lieben Gott lässt walten",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-allein-gott.mid",
+  "title": "Allein Gott in der Höh sei Ehr",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-nun-komm.mid",
+  "title": "Nun komm, der Heiden Heiland",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-was-gott.mid",
+  "title": "Was Gott tut, das ist wohlgetan",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-nun-ruhen.mid",
+  "title": "Nun ruhen alle Wälder (Innsbruck, ich muss dich lassen)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-lobt-gott.mid",
+  "title": "Lobt Gott, ihr Christen allzugleich",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-nun-lob.mid",
+  "title": "Nun lob, mein Seel, den Herren",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-jesu-leiden.mid",
+  "title": "Jesu Leiden, Pein und Tod",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-schmuecke.mid",
+  "title": "Schmücke dich, o liebe Seele",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-lobe-herren.mid",
+  "title": "Lobe den Herren",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-cock-north.mid",
+  "title": "Cock of the North",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-christmas-night.mid",
+  "title": "On Christmas Night (Sussex Carol)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-haste-wedding.mid",
+  "title": "Haste to the Wedding",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-washerwoman.mid",
+  "title": "The Irish Washerwoman",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-midnight-clear.mid",
+  "title": "It Came Upon the Midnight Clear",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-little-town.mid",
+  "title": "O Little Town of Bethlehem",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-three-ships.mid",
+  "title": "I Saw Three Ships",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-bleak-midwinter.mid",
+  "title": "In the Bleak Midwinter (Holst)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-gaudete.mid",
+  "title": "Gaudete",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-masters-hall.mid",
+  "title": "Masters in This Hall",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-with-gladness.mid",
+  "title": "As with Gladness Men of Old",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-christians-awake.mid",
+  "title": "Christians, Awake, Salute the Happy Morn",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-herr-gott-loben.mid",
+  "title": "Herr Gott, dich loben alle wir (Old Hundredth)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-ermuntre.mid",
+  "title": "Ermuntre dich, mein schwacher Geist (Brich an, o schönes Morgenlicht)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-christ-erstanden.mid",
+  "title": "Christ ist erstanden",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-nun-bitten.mid",
+  "title": "Nun bitten wir den Heiligen Geist",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-o-gott-frommer.mid",
+  "title": "O Gott, du frommer Gott",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-meinen-jesum.mid",
+  "title": "Meinen Jesum lass ich nicht",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-erschienen.mid",
+  "title": "Erschienen ist der herrlich Tag",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-gott-des-himmels.mid",
+  "title": "Gott des Himmels und der Erden",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-ergeben.mid",
+  "title": "Ich hab mich ergeben",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-heller-klang.mid",
+  "title": "Es klingt ein heller Klang",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-grasgruen.mid",
+  "title": "Ich ging durch einen grasgrünen Wald",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-drei-reiter.mid",
+  "title": "Es ritten drei Reiter",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wie-lieblich.mid",
+  "title": "Wie lieblich schallt durch Busch und Wald",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-drei-jaeger.mid",
+  "title": "Es gingen drei Jäger wohl auf die Pirsch",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-jesu-meines.mid",
+  "title": "Jesu, meines Herzens Freud",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-christe-du.mid",
+  "title": "Christe, der du bist Tag und Licht",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-komm-heiliger.mid",
+  "title": "Komm, Heiliger Geist, Herre Gott",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-st-patricks.mid",
+  "title": "St. Patrick’s Day",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-campbells.mid",
+  "title": "The Campbells Are Coming",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-blackthorn.mid",
+  "title": "The Blackthorn Stick",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-hundred-pipers.mid",
+  "title": "The Hundred Pipers",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-rakes-kildare.mid",
+  "title": "The Rakes of Kildare",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-lisdoonvarna.mid",
+  "title": "The Road to Lisdoonvarna",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-swallowtail.mid",
+  "title": "The Swallowtail Jig",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-highland-mary.mid",
+  "title": "Highland Mary",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-jockey-fair.mid",
+  "title": "Jockey to the Fair",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-nonesuch.mid",
+  "title": "Nonesuch",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-rufty.mid",
+  "title": "Rufty Tufty",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-boars-head.mid",
+  "title": "The Boar’s Head Carol",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-laternen-im-schnee.mid",
+  "title": "Laternen im Schnee (voll)",
+  "origin": "voll",
+  "base": "Laternen im Schnee",
+  "stars": 2.0,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-stille-nacht.mid",
+  "title": "Stille Nacht (voll)",
+  "origin": "voll",
+  "base": "Stille Nacht",
+  "stars": 2.0,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-kurz-schaukel.mid",
+  "title": "Schaukel (voll)",
+  "origin": "voll",
+  "base": "Schaukel",
+  "stars": 2.0,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-kurz-zwielicht.mid",
+  "title": "Zwielicht (voll)",
+  "origin": "voll",
+  "base": "Zwielicht",
+  "stars": 2.0,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-weidenbaum.mid",
+  "title": "Weidenbaum (voll)",
+  "origin": "voll",
+  "base": "Weidenbaum",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-moewenflug.mid",
+  "title": "Möwenflug (voll)",
+  "origin": "voll",
+  "base": "Möwenflug",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-ruinen-im-abendrot.mid",
+  "title": "Ruinen im Abendrot (voll)",
+  "origin": "voll",
+  "base": "Ruinen im Abendrot",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-letzte-faehre.mid",
+  "title": "Letzte Fähre (voll)",
+  "origin": "voll",
+  "base": "Letzte Fähre",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-leuchtfeuer.mid",
+  "title": "Leuchtfeuer am Meer (voll)",
+  "origin": "voll",
+  "base": "Leuchtfeuer am Meer",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-blaue-erinnerung.mid",
+  "title": "Blaue Erinnerung (voll)",
+  "origin": "voll",
+  "base": "Blaue Erinnerung",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-stille-ebene.mid",
+  "title": "Stille Ebene (voll)",
+  "origin": "voll",
+  "base": "Stille Ebene",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-wasser-und-stein.mid",
+  "title": "Wasser und Stein (voll)",
+  "origin": "voll",
+  "base": "Wasser und Stein",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-funken-im-dunkel.mid",
+  "title": "Funken im Dunkel (voll)",
+  "origin": "voll",
+  "base": "Funken im Dunkel",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-gemaltes-echo.mid",
+  "title": "Gemaltes Echo (voll)",
+  "origin": "voll",
+  "base": "Gemaltes Echo",
+  "stars": 2.0,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-leuchtende-quallen.mid",
+  "title": "Leuchtende Quallen (voll)",
+  "origin": "voll",
+  "base": "Leuchtende Quallen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-ep-abschied-der-helden.mid",
+  "title": "Abschied der Helden (voll)",
+  "origin": "voll",
+  "base": "Abschied der Helden",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-ep-nach-der-schlacht.mid",
+  "title": "Nach der Schlacht (voll)",
+  "origin": "voll",
+  "base": "Nach der Schlacht",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-ep-der-lange-marsch.mid",
+  "title": "Der lange Marsch (voll)",
+  "origin": "voll",
+  "base": "Der lange Marsch",
+  "stars": 2.0,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-sp-reise-ohne-wiederkehr.mid",
+  "title": "Reise ohne Wiederkehr (voll)",
+  "origin": "voll",
+  "base": "Reise ohne Wiederkehr",
+  "stars": 2.0,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-sp-moosgrotte.mid",
+  "title": "Moosgrotte (voll)",
+  "origin": "voll",
+  "base": "Moosgrotte",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-sp-pilger-der-tiefe.mid",
+  "title": "Pilger der Tiefe (voll)",
+  "origin": "voll",
+  "base": "Pilger der Tiefe",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-sp-lied-fuer-die-verlorenen.mid",
+  "title": "Lied für die Verlorenen (voll)",
+  "origin": "voll",
+  "base": "Lied für die Verlorenen",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-sp-kristall-erlischt.mid",
+  "title": "Kristall erlischt (voll)",
+  "origin": "voll",
+  "base": "Kristall erlischt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-sp-turm-der-magier.mid",
+  "title": "Turm der Magier (voll)",
+  "origin": "voll",
+  "base": "Turm der Magier",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "herbstliebe.mid",
+  "title": "Herbstliebe",
+  "origin": "main",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "we-wish-you.mid",
+  "title": "We Wish You a Merry Christmas",
+  "origin": "main",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "jingle-bells.mid",
+  "title": "Jingle Bells",
+  "origin": "main",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "greensleeves.mid",
+  "title": "Greensleeves",
+  "origin": "main",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "wiegenlied-brahms.mid",
+  "title": "Guten Abend, gut’ Nacht (Brahms)",
+  "origin": "main",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "morgenstimmung.mid",
+  "title": "Morgenstimmung (Grieg)",
+  "origin": "main",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "halle-des-bergkoenigs.mid",
+  "title": "In der Halle des Bergkönigs (Grieg)",
+  "origin": "main",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "fuer-elise.mid",
+  "title": "Für Elise (Anfang)",
+  "origin": "main",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "mel-walzer-am-kanal.mid",
+  "title": "Walzer am Kanal",
+  "origin": "melodie",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "ep-hoerner-im-nebel.mid",
+  "title": "Hörner im Nebel",
+  "origin": "episch",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "ep-kroenung.mid",
+  "title": "Krönung",
+  "origin": "episch",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "ep-eid-der-waechter.mid",
+  "title": "Eid der Wächter",
+  "origin": "episch",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "ep-sturm-auf-das-tor.mid",
+  "title": "Sturm auf das Tor",
+  "origin": "episch",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "ep-das-grosse-tor.mid",
+  "title": "Das große Tor",
+  "origin": "episch",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "ep-koenigreich-unter-dem-berg.mid",
+  "title": "Königreich unter dem Berg",
+  "origin": "episch",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "ep-flammenschwinge.mid",
+  "title": "Flammenschwinge",
+  "origin": "episch",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "sp-mimen-im-regen.mid",
+  "title": "Mimen im Regen",
+  "origin": "spiele",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "sp-laterne-der-expedition.mid",
+  "title": "Laterne der Expedition",
+  "origin": "spiele",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "sp-tanz-der-farben.mid",
+  "title": "Tanz der Farben",
+  "origin": "spiele",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "sp-seidenweberin.mid",
+  "title": "Seidenweberin",
+  "origin": "spiele",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "st-zaertlichkeit.mid",
+  "title": "Zärtlichkeit",
+  "origin": "stimmung",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "st-alte-postkarten.mid",
+  "title": "Alte Postkarten",
+  "origin": "stimmung",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "st-spukhaus.mid",
+  "title": "Spukhaus",
+  "origin": "stimmung",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "st-frieden.mid",
+  "title": "Frieden",
+  "origin": "stimmung",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "st-einsamkeit.mid",
+  "title": "Einsamkeit",
+  "origin": "stimmung",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "st-geheimnis.mid",
+  "title": "Geheimnis",
+  "origin": "stimmung",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "st-schwerelos.mid",
+  "title": "Schwerelos",
+  "origin": "stimmung",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-gezeiten.mid",
+  "title": "Gezeiten",
+  "origin": "schoen",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "sc-letzter-tanz.mid",
+  "title": "Letzter Tanz",
+  "origin": "schoen",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kommt-ein-vogel.mid",
+  "title": "Kommt ein Vogel geflogen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-fuchs-gans.mid",
+  "title": "Fuchs, du hast die Gans gestohlen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-augustin.mid",
+  "title": "O du lieber Augustin",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kuckuck.mid",
+  "title": "Kuckuck, Kuckuck, ruft’s aus dem Wald",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-winter-ade.mid",
+  "title": "Winter ade",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-jaeger-kurpfalz.mid",
+  "title": "Ein Jäger aus Kurpfalz",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-gedanken-frei.mid",
+  "title": "Die Gedanken sind frei",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-muss-i-denn.mid",
+  "title": "Muss i denn zum Städtele hinaus",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kein-schoener-land.mid",
+  "title": "Kein schöner Land",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-gruen-kleider.mid",
+  "title": "Grün, grün, grün sind alle meine Kleider",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-rechte-gunst.mid",
+  "title": "Wem Gott will rechte Gunst erweisen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-haeschen-grube.mid",
+  "title": "Häschen in der Grube",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-aennchen-tharau.mid",
+  "title": "Ännchen von Tharau",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-voeglein-waer.mid",
+  "title": "Wenn ich ein Vöglein wär",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-jetzt-fahrn.mid",
+  "title": "Jetzt fahrn wir übern See",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-o-tannenbaum.mid",
+  "title": "O Tannenbaum",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-tochter-zion.mid",
+  "title": "Tochter Zion (Händel)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-molly-malone.mid",
+  "title": "Molly Malone",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-bobby-shafto.mid",
+  "title": "Bobby Shafto",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-london-bridge.mid",
+  "title": "London Bridge Is Falling Down",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-old-macdonald.mid",
+  "title": "Old MacDonald Had a Farm",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-oh-susanna.mid",
+  "title": "Oh! Susanna",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-my-bonnie.mid",
+  "title": "My Bonnie Lies over the Ocean",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-clementine.mid",
+  "title": "Oh My Darling, Clementine",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-scarborough-fair.mid",
+  "title": "Scarborough Fair",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-drunken-sailor.mid",
+  "title": "What Shall We Do with the Drunken Sailor",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kling-gloeckchen.mid",
+  "title": "Kling, Glöckchen, klingelingeling",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-froh-munter.mid",
+  "title": "Lasst uns froh und munter sein",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-morgen-kinder.mid",
+  "title": "Morgen, Kinder, wird’s was geben",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-macht-hoch.mid",
+  "title": "Macht hoch die Tür",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kommet-hirten.mid",
+  "title": "Kommet, ihr Hirten",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-schiff-geladen.mid",
+  "title": "Es kommt ein Schiff, geladen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-dulci-jubilo.mid",
+  "title": "In dulci jubilo",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-froehliche-weihnacht.mid",
+  "title": "Fröhliche Weihnacht überall",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-dornwald.mid",
+  "title": "Maria durch ein Dornwald ging",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-weihnachtsbaume.mid",
+  "title": "Am Weihnachtsbaume die Lichter brennen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-bethlehem.mid",
+  "title": "Zu Bethlehem geboren",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-hark.mid",
+  "title": "Hark! The Herald Angels Sing",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-deck.mid",
+  "title": "Deck the Halls",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-first-noel.mid",
+  "title": "The First Noel",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-englein.mid",
+  "title": "Vom Himmel hoch, o Englein, kommt",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-was-soll.mid",
+  "title": "Was soll das bedeuten",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-dumpa.mid",
+  "title": "Es wird scho glei dumpa",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-heidschi.mid",
+  "title": "Aber Heidschi Bumbeidschi",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-lindenbaum.mid",
+  "title": "Am Brunnen vor dem Tore",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-heidenroeslein.mid",
+  "title": "Heidenröslein",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-bruennlein.mid",
+  "title": "Wenn alle Brünnlein fließen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kein-feuer.mid",
+  "title": "Kein Feuer, keine Kohle",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-bete-an.mid",
+  "title": "Ich bete an die Macht der Liebe (Bortnjanski)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-blue-danube.mid",
+  "title": "An der schönen blauen Donau (Strauß)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-guter-mond.mid",
+  "title": "Guter Mond, du gehst so stille",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-treu.mid",
+  "title": "Üb immer Treu und Redlichkeit (Mozart)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-nun-ade.mid",
+  "title": "Nun ade, du mein lieb Heimatland",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-ade-nacht.mid",
+  "title": "Ade zur guten Nacht",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-heller.mid",
+  "title": "Ein Heller und ein Batzen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-alles-neu.mid",
+  "title": "Alles neu macht der Mai",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kreise.mid",
+  "title": "Hab oft im Kreise der Lieben",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-butzemann.mid",
+  "title": "Es tanzt ein Bi-Ba-Butzemann",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-ringel.mid",
+  "title": "Ringel, Ringel, Reihe",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-musikante.mid",
+  "title": "Ich bin ein Musikante",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wollt-wissen.mid",
+  "title": "Wollt ihr wissen, wie der Bauer",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-letzte-rose.mid",
+  "title": "Letzte Rose (The Last Rose of Summer)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-eia.mid",
+  "title": "Eia popeia, was raschelt im Stroh",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-maikaefer.mid",
+  "title": "Maikäfer, flieg",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-feinsliebchen.mid",
+  "title": "Was hab ich denn meinem Feinsliebchen getan",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-schlaf-herzens.mid",
+  "title": "Schlaf, Herzenssöhnchen (Weber)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wiesengrunde.mid",
+  "title": "Im schönsten Wiesengrunde",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wahre-freundschaft.mid",
+  "title": "Wahre Freundschaft soll nicht wanken",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-thule.mid",
+  "title": "Es war ein König in Thule",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-im-walde.mid",
+  "title": "Ich ging im Walde so für mich hin",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-schaefchen.mid",
+  "title": "Wer hat die schönsten Schäfchen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-morgenrot.mid",
+  "title": "Morgenrot, Morgenrot (Reiters Morgenlied)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-nachtigall.mid",
+  "title": "Nachtigall, ich hör dich singen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-robin-adair.mid",
+  "title": "Robin Adair",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-afton.mid",
+  "title": "Flow Gently, Sweet Afton",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wearing-green.mid",
+  "title": "The Wearing of the Green",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-stilly-night.mid",
+  "title": "Oft in the Stilly Night",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-killarney.mid",
+  "title": "Killarney",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-barbara-allen.mid",
+  "title": "Barbara Allen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-donna.mid",
+  "title": "La donna è mobile (Verdi)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-geh-aus.mid",
+  "title": "Geh aus, mein Herz, und suche Freud",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-flowers-edinburgh.mid",
+  "title": "Flowers of Edinburgh",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-sailor-hp.mid",
+  "title": "Sailor’s Hornpipe",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-soldiers-joy.mid",
+  "title": "Soldier’s Joy",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-turkey.mid",
+  "title": "Turkey in the Straw",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-ding-dong.mid",
+  "title": "Ding Dong! Merrily on High",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-holly.mid",
+  "title": "The Holly and the Ivy",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-ye-banks.mid",
+  "title": "Ye Banks and Braes",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-blaenwern.mid",
+  "title": "Blaenwern",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-blow-wind.mid",
+  "title": "Blow the Wind Southerly",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-dundee.mid",
+  "title": "Bonnie Dundee",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-daisy.mid",
+  "title": "Daisy Bell (A Bicycle Built for Two)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-hector.mid",
+  "title": "Hector the Hero",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kelvingrove.mid",
+  "title": "Kelvingrove",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-slane.mid",
+  "title": "Be Thou My Vision (Slane)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-scots-wha.mid",
+  "title": "Scots Wha Hae",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-maggie.mid",
+  "title": "When You and I Were Young, Maggie",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-angels-high.mid",
+  "title": "Angels We Have Heard on High",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-twelve-days.mid",
+  "title": "The Twelve Days of Christmas",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-away-manger.mid",
+  "title": "Away in a Manger (Kirkpatrick)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-royal-david.mid",
+  "title": "Once in Royal David’s City",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-bring-torch.mid",
+  "title": "Bring a Torch, Jeanette, Isabella",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-patapan.mid",
+  "title": "Pat-a-pan",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-three-kings.mid",
+  "title": "We Three Kings",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-jolly-nicholas.mid",
+  "title": "Jolly Old Saint Nicholas",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-il-est-ne.mid",
+  "title": "Il est né, le divin Enfant",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-noel-nouvelet.mid",
+  "title": "Noël nouvelet",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-coventry.mid",
+  "title": "Coventry Carol (Lully, Lullay)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-infant-holy.mid",
+  "title": "Infant Holy, Infant Lowly",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-quem-pastores.mid",
+  "title": "Quem pastores laudavere",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-sandmann.mid",
+  "title": "Die Blümelein, sie schlafen (Sandmännchen)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kamerad.mid",
+  "title": "Ich hatt einen Kameraden",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-morgen-fort.mid",
+  "title": "Morgen muss ich fort von hier",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-abendsonne.mid",
+  "title": "Goldne Abendsonne",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wohlauf-kameraden.mid",
+  "title": "Wohlauf, Kameraden, aufs Pferd",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-lind.mid",
+  "title": "Es steht ein Lind in jenem Tal",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-dachstein.mid",
+  "title": "Hoch vom Dachstein an",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-muede.mid",
+  "title": "Müde bin ich, geh zur Ruh",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-tanze-gehn.mid",
+  "title": "Es wollt ein Mädchen zum Tanze gehn",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-lauterbach.mid",
+  "title": "Z’ Lauterbach hab i mein Strumpf verlorn",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-glueck-auf.mid",
+  "title": "Glück auf, der Steiger kommt (Steigerlied)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-schwarze-koechin.mid",
+  "title": "Ist die schwarze Köchin da",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-lustige-soldaten.mid",
+  "title": "Ihr lustigen Soldaten",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-dir-dir.mid",
+  "title": "Dir, dir, Jehova, will ich singen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-singen-wir.mid",
+  "title": "Singen wir aus Herzensgrund",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-bonnie-kate.mid",
+  "title": "Bonnie Kate",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-rights-man.mid",
+  "title": "The Rights of Man",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-princess-royal.mid",
+  "title": "Princess Royal (O’Carolan)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-drowsy-maggie.mid",
+  "title": "Drowsy Maggie",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-jenny-lind.mid",
+  "title": "Jenny Lind Polka",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-liberty.mid",
+  "title": "Liberty",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-merry-blacksmith.mid",
+  "title": "The Merry Blacksmith",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-morpeth.mid",
+  "title": "Morpeth Rant",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-staten-island.mid",
+  "title": "Staten Island",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-white-cockade.mid",
+  "title": "The White Cockade",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-glasgow.mid",
+  "title": "I Belong to Glasgow",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-planxty-irwin.mid",
+  "title": "Planxty Irwin (O’Carolan)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-waters-tyne.mid",
+  "title": "The Waters of Tyne",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-twickenham.mid",
+  "title": "Twickenham Ferry",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-nebelmorgen.mid",
+  "title": "Nebelmorgen (voll)",
+  "origin": "voll",
+  "base": "Nebelmorgen",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-stille-felder.mid",
+  "title": "Stille Felder (voll)",
+  "origin": "voll",
+  "base": "Stille Felder",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-regen-am-fenster.mid",
+  "title": "Regen am Fenster (voll)",
+  "origin": "voll",
+  "base": "Regen am Fenster",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-abschied.mid",
+  "title": "Abschied (voll)",
+  "origin": "voll",
+  "base": "Abschied",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-alle-meine-entchen.mid",
+  "title": "Alle meine Entchen (voll)",
+  "origin": "voll",
+  "base": "Alle meine Entchen",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-haenschen-klein.mid",
+  "title": "Hänschen klein (voll)",
+  "origin": "voll",
+  "base": "Hänschen klein",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-bruder-jakob.mid",
+  "title": "Bruder Jakob (voll)",
+  "origin": "voll",
+  "base": "Bruder Jakob",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-morgen-kommt-der-weihnachtsmann.mid",
+  "title": "Morgen kommt der Weihnachtsmann (voll)",
+  "origin": "voll",
+  "base": "Morgen kommt der Weihnachtsmann",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-happy-birthday.mid",
+  "title": "Happy Birthday (voll)",
+  "origin": "voll",
+  "base": "Happy Birthday",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-ode-an-die-freude.mid",
+  "title": "Ode an die Freude (voll)",
+  "origin": "voll",
+  "base": "Ode an die Freude",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-oh-when-the-saints.mid",
+  "title": "Oh When the Saints (voll)",
+  "origin": "voll",
+  "base": "Oh When the Saints",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-amazing-grace.mid",
+  "title": "Amazing Grace (voll)",
+  "origin": "voll",
+  "base": "Amazing Grace",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-auld-lang-syne.mid",
+  "title": "Auld Lang Syne (voll)",
+  "origin": "voll",
+  "base": "Auld Lang Syne",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-menuett-g-dur.mid",
+  "title": "Menuett G-Dur (Petzold) (voll)",
+  "origin": "voll",
+  "base": "Menuett G-Dur (Petzold)",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-kleine-nachtmusik.mid",
+  "title": "Eine kleine Nachtmusik (Thema) (voll)",
+  "origin": "voll",
+  "base": "Eine kleine Nachtmusik (Thema)",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-kurz-wellen.mid",
+  "title": "Wellen (voll)",
+  "origin": "voll",
+  "base": "Wellen",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-kurz-zwei-haende.mid",
+  "title": "Zwei Hände (voll)",
+  "origin": "voll",
+  "base": "Zwei Hände",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-kurz-regentag.mid",
+  "title": "Regentag (voll)",
+  "origin": "voll",
+  "base": "Regentag",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-kurz-morgenrot.mid",
+  "title": "Morgenrot (voll)",
+  "origin": "voll",
+  "base": "Morgenrot",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-kurz-abschiedsbrief.mid",
+  "title": "Abschiedsbrief (voll)",
+  "origin": "voll",
+  "base": "Abschiedsbrief",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-kurz-nachtfalter.mid",
+  "title": "Nachtfalter (voll)",
+  "origin": "voll",
+  "base": "Nachtfalter",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-kurz-kerzenschein.mid",
+  "title": "Kerzenschein (voll)",
+  "origin": "voll",
+  "base": "Kerzenschein",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-kurz-hirtenlied.mid",
+  "title": "Hirtenlied (voll)",
+  "origin": "voll",
+  "base": "Hirtenlied",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-kurz-graue-wolken.mid",
+  "title": "Graue Wolken (voll)",
+  "origin": "voll",
+  "base": "Graue Wolken",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-kurz-am-see.mid",
+  "title": "Am See (voll)",
+  "origin": "voll",
+  "base": "Am See",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-kurz-sonnenuhr.mid",
+  "title": "Sonnenuhr (voll)",
+  "origin": "voll",
+  "base": "Sonnenuhr",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-kurz-schneeflocken.mid",
+  "title": "Schneeflocken (voll)",
+  "origin": "voll",
+  "base": "Schneeflocken",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-kurz-gute-nacht-klavier.mid",
+  "title": "Gute Nacht, Klavier (voll)",
+  "origin": "voll",
+  "base": "Gute Nacht, Klavier",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-herbstwind.mid",
+  "title": "Herbstwind (voll)",
+  "origin": "voll",
+  "base": "Herbstwind",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-kleiner-bach.mid",
+  "title": "Kleiner Bach (voll)",
+  "origin": "voll",
+  "base": "Kleiner Bach",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-mondlicht-dorf.mid",
+  "title": "Mondlicht über dem Dorf (voll)",
+  "origin": "voll",
+  "base": "Mondlicht über dem Dorf",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-spiegelsee.mid",
+  "title": "Spiegelsee (voll)",
+  "origin": "voll",
+  "base": "Spiegelsee",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-wanderlied.mid",
+  "title": "Wanderlied (voll)",
+  "origin": "voll",
+  "base": "Wanderlied",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-regenbogen.mid",
+  "title": "Regenbogen (voll)",
+  "origin": "voll",
+  "base": "Regenbogen",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-schattenspiel.mid",
+  "title": "Schattenspiel (voll)",
+  "origin": "voll",
+  "base": "Schattenspiel",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-turmuhr.mid",
+  "title": "Turmuhr (voll)",
+  "origin": "voll",
+  "base": "Turmuhr",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-fernweh.mid",
+  "title": "Fernweh (voll)",
+  "origin": "voll",
+  "base": "Fernweh",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-laternenfest.mid",
+  "title": "Laternenfest (voll)",
+  "origin": "voll",
+  "base": "Laternenfest",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-nachtzug.mid",
+  "title": "Nachtzug (voll)",
+  "origin": "voll",
+  "base": "Nachtzug",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-sommerabend.mid",
+  "title": "Sommerabend (voll)",
+  "origin": "voll",
+  "base": "Sommerabend",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-kleine-uhr.mid",
+  "title": "Kleine Uhr (voll)",
+  "origin": "voll",
+  "base": "Kleine Uhr",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-lichtung.mid",
+  "title": "Lichtung (voll)",
+  "origin": "voll",
+  "base": "Lichtung",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-federleicht.mid",
+  "title": "Federleicht (voll)",
+  "origin": "voll",
+  "base": "Federleicht",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-eisblumen.mid",
+  "title": "Eisblumen (voll)",
+  "origin": "voll",
+  "base": "Eisblumen",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-huegelland.mid",
+  "title": "Hügelland (voll)",
+  "origin": "voll",
+  "base": "Hügelland",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-kaminfeuer.mid",
+  "title": "Kaminfeuer (voll)",
+  "origin": "voll",
+  "base": "Kaminfeuer",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-daemmerstunde.mid",
+  "title": "Dämmerstunde (voll)",
+  "origin": "voll",
+  "base": "Dämmerstunde",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-wolkenschiff.mid",
+  "title": "Wolkenschiff (voll)",
+  "origin": "voll",
+  "base": "Wolkenschiff",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-morgentau.mid",
+  "title": "Morgentau (voll)",
+  "origin": "voll",
+  "base": "Morgentau",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-sternschnuppe.mid",
+  "title": "Sternschnuppe (voll)",
+  "origin": "voll",
+  "base": "Sternschnuppe",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-altes-foto.mid",
+  "title": "Altes Foto (voll)",
+  "origin": "voll",
+  "base": "Altes Foto",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-fischerboot.mid",
+  "title": "Fischerboot (voll)",
+  "origin": "voll",
+  "base": "Fischerboot",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-brunnenplatz.mid",
+  "title": "Brunnenplatz (voll)",
+  "origin": "voll",
+  "base": "Brunnenplatz",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-nebelhorn.mid",
+  "title": "Nebelhorn (voll)",
+  "origin": "voll",
+  "base": "Nebelhorn",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-ritterburg.mid",
+  "title": "Ritterburg (voll)",
+  "origin": "voll",
+  "base": "Ritterburg",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-hirsch-im-wald.mid",
+  "title": "Hirsch im Wald (voll)",
+  "origin": "voll",
+  "base": "Hirsch im Wald",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-kirschbluete.mid",
+  "title": "Kirschblüte (voll)",
+  "origin": "voll",
+  "base": "Kirschblüte",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-schaukelstuhl.mid",
+  "title": "Schaukelstuhl (voll)",
+  "origin": "voll",
+  "base": "Schaukelstuhl",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-feierabend.mid",
+  "title": "Feierabend (voll)",
+  "origin": "voll",
+  "base": "Feierabend",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-tiefblau.mid",
+  "title": "Tiefblau (voll)",
+  "origin": "voll",
+  "base": "Tiefblau",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-salzwasser.mid",
+  "title": "Salzwasser (voll)",
+  "origin": "voll",
+  "base": "Salzwasser",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-roter-faecher.mid",
+  "title": "Roter Fächer (voll)",
+  "origin": "voll",
+  "base": "Roter Fächer",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-mel-verblasstes-gemaelde.mid",
+  "title": "Verblasstes Gemälde (voll)",
+  "origin": "voll",
+  "base": "Verblasstes Gemälde",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-ep-schildwall.mid",
+  "title": "Schildwall (voll)",
+  "origin": "voll",
+  "base": "Schildwall",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-ep-feuer-auf-den-zinnen.mid",
+  "title": "Feuer auf den Zinnen (voll)",
+  "origin": "voll",
+  "base": "Feuer auf den Zinnen",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-ep-kriegstrommeln.mid",
+  "title": "Kriegstrommeln (voll)",
+  "origin": "voll",
+  "base": "Kriegstrommeln",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-ep-banner-im-wind.mid",
+  "title": "Banner im Wind (voll)",
+  "origin": "voll",
+  "base": "Banner im Wind",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-ep-letztes-gefecht.mid",
+  "title": "Letztes Gefecht (voll)",
+  "origin": "voll",
+  "base": "Letztes Gefecht",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-sp-brief-an-die-stadt.mid",
+  "title": "Brief an die Stadt (voll)",
+  "origin": "voll",
+  "base": "Brief an die Stadt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-sp-monolith.mid",
+  "title": "Monolith (voll)",
+  "origin": "voll",
+  "base": "Monolith",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-sp-zerbrochene-leinwand.mid",
+  "title": "Zerbrochene Leinwand (voll)",
+  "origin": "voll",
+  "base": "Zerbrochene Leinwand",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-sp-glockenkaefig.mid",
+  "title": "Glockenkäfig (voll)",
+  "origin": "voll",
+  "base": "Glockenkäfig",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-sp-spinnenfaden.mid",
+  "title": "Spinnenfaden (voll)",
+  "origin": "voll",
+  "base": "Spinnenfaden",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-sp-mondpfad.mid",
+  "title": "Mondpfad (voll)",
+  "origin": "voll",
+  "base": "Mondpfad",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-sp-uhrwerkstadt.mid",
+  "title": "Uhrwerkstadt (voll)",
+  "origin": "voll",
+  "base": "Uhrwerkstadt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-sp-asche-und-seide.mid",
+  "title": "Asche und Seide (voll)",
+  "origin": "voll",
+  "base": "Asche und Seide",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-sp-stille-hoehlenstadt.mid",
+  "title": "Stille Höhlenstadt (voll)",
+  "origin": "voll",
+  "base": "Stille Höhlenstadt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-sp-kristallvorspiel.mid",
+  "title": "Kristallvorspiel (voll)",
+  "origin": "voll",
+  "base": "Kristallvorspiel",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "voll-sp-heimatdorf-am-meer.mid",
+  "title": "Heimatdorf am Meer (voll)",
+  "origin": "voll",
+  "base": "Heimatdorf am Meer",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "ep-letzte-festung.mid",
+  "title": "Die letzte Festung",
+  "origin": "episch",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "ep-klingen-im-mondlicht.mid",
+  "title": "Klingen im Mondlicht",
+  "origin": "episch",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sp-sommernachtsfest.mid",
+  "title": "Sommernachtsfest",
+  "origin": "spiele",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sp-dornenkoenigin.mid",
+  "title": "Dornenkönigin",
+  "origin": "spiele",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-glasregen.mid",
+  "title": "Glasregen",
+  "origin": "fortgeschritten",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-spiegelwasser.mid",
+  "title": "Spiegelwasser",
+  "origin": "fortgeschritten",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-lied-ohne-hafen.mid",
+  "title": "Lied ohne Hafen",
+  "origin": "fortgeschritten",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-mondscheinbruecke.mid",
+  "title": "Mondscheinbrücke",
+  "origin": "fortgeschritten",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-hafen-im-nebel.mid",
+  "title": "Hafen im Nebel",
+  "origin": "fortgeschritten",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-bergkapelle.mid",
+  "title": "Bergkapelle",
+  "origin": "fortgeschritten",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-kompassnadel.mid",
+  "title": "Kompassnadel",
+  "origin": "fortgeschritten",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-spieluhr-im-dachboden.mid",
+  "title": "Spieluhr im Dachboden",
+  "origin": "fortgeschritten",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-tiefseeleuchten.mid",
+  "title": "Tiefseeleuchten",
+  "origin": "fortgeschritten",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "st-vertraeumt.mid",
+  "title": "Verträumt",
+  "origin": "stimmung",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "st-sehnsucht.mid",
+  "title": "Sehnsucht",
+  "origin": "stimmung",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "st-hoffnung.mid",
+  "title": "Hoffnung",
+  "origin": "stimmung",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "st-trauerzug.mid",
+  "title": "Trauerzug",
+  "origin": "stimmung",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "st-dankbarkeit.mid",
+  "title": "Dankbarkeit",
+  "origin": "stimmung",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-mai-gekommen.mid",
+  "title": "Der Mai ist gekommen",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-wandern.mid",
+  "title": "Das Wandern ist des Müllers Lust",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-vogelhochzeit.mid",
+  "title": "Ein Vogel wollte Hochzeit machen",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-backe-kuchen.mid",
+  "title": "Backe, backe Kuchen",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-horch-draussen.mid",
+  "title": "Horch, was kommt von draußen rein",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-girl-left-behind.mid",
+  "title": "The Girl I Left Behind Me",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-british-grenadiers.mid",
+  "title": "The British Grenadiers",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-yankee-doodle.mid",
+  "title": "Yankee Doodle",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-joy.mid",
+  "title": "Joy to the World",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-abc-katze.mid",
+  "title": "ABC, die Katze lief im Schnee",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-du-du.mid",
+  "title": "Du, du liegst mir im Herzen",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-entertainer.mid",
+  "title": "The Entertainer (Joplin)",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-schoen-welt.mid",
+  "title": "Schön ist die Welt",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-schneider.mid",
+  "title": "Ein Schneider fing ’ne Maus",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-zwischen-berg.mid",
+  "title": "Zwischen Berg und tiefem Tal",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-topp.mid",
+  "title": "Wenn der Topp aber nu ’n Loch hat",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-hopp.mid",
+  "title": "Hopp, hopp, hopp, Pferdchen, lauf Galopp",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-neckar.mid",
+  "title": "Bald gras ich am Neckar",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-huettle.mid",
+  "title": "Wo e kleins Hüttle steht",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-sally-alley.mid",
+  "title": "Sally in Our Alley",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-gelobet.mid",
+  "title": "Gelobet seist du, Jesu Christ",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-speed-plough.mid",
+  "title": "Speed the Plough",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-fishers.mid",
+  "title": "Fisher’s Hornpipe",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-harvest-home.mid",
+  "title": "Harvest Home",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-wexford.mid",
+  "title": "Wexford Carol",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-hacia-belen.mid",
+  "title": "Hacia Belén va una burra",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-bruennele.mid",
+  "title": "Jetzt gang i ans Brünnele",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-unterland.mid",
+  "title": "Drunten im Unterland",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-krug.mid",
+  "title": "Im Krug zum grünen Kranze",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-jennys-bawbee.mid",
+  "title": "Jenny’s Bawbee",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-hole-wall.mid",
+  "title": "Hole in the Wall (Purcell)",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-beveridge.mid",
+  "title": "Mr. Beveridge’s Maggot",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "voll-kanon-in-d.mid",
+  "title": "Kanon in D (Pachelbel) (voll)",
+  "origin": "voll",
+  "base": "Kanon in D (Pachelbel)",
+  "stars": 3.0,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "voll-kurz-kleine-fanfare.mid",
+  "title": "Kleine Fanfare (voll)",
+  "origin": "voll",
+  "base": "Kleine Fanfare",
+  "stars": 3.0,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "voll-mel-ballonfahrt.mid",
+  "title": "Ballonfahrt (voll)",
+  "origin": "voll",
+  "base": "Ballonfahrt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "voll-mel-seidenfaden.mid",
+  "title": "Seidenfaden (voll)",
+  "origin": "voll",
+  "base": "Seidenfaden",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "voll-ep-drachenschatten.mid",
+  "title": "Drachenschatten (voll)",
+  "origin": "voll",
+  "base": "Drachenschatten",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "voll-ep-ruf-des-nordens.mid",
+  "title": "Ruf des Nordens (voll)",
+  "origin": "voll",
+  "base": "Ruf des Nordens",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "voll-sp-gemaelde-aus-asche.mid",
+  "title": "Gemälde aus Asche (voll)",
+  "origin": "voll",
+  "base": "Gemälde aus Asche",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "voll-sp-pinselstrich.mid",
+  "title": "Pinselstrich (voll)",
+  "origin": "voll",
+  "base": "Pinselstrich",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "voll-sp-luftschiff.mid",
+  "title": "Luftschiff über den Wolken (voll)",
+  "origin": "voll",
+  "base": "Luftschiff über den Wolken",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "voll-sp-siegeslied.mid",
+  "title": "Siegeslied der Gefährten (voll)",
+  "origin": "voll",
+  "base": "Siegeslied der Gefährten",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "voll-sp-zeitkompass.mid",
+  "title": "Zeitkompass (voll)",
+  "origin": "voll",
+  "base": "Zeitkompass",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "ep-ritt-durch-die-steppe.mid",
+  "title": "Ritt durch die Steppe",
+  "origin": "episch",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sp-federtanz.mid",
+  "title": "Federtanz am Feldweg",
+  "origin": "spiele",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sp-kampf-gegen-den-waechter.mid",
+  "title": "Kampf gegen den Wächter",
+  "origin": "spiele",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-lampionnacht.mid",
+  "title": "Lampionnacht",
+  "origin": "fortgeschritten",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-uhrwerk.mid",
+  "title": "Uhrwerk",
+  "origin": "fortgeschritten",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-wanderer-im-schnee.mid",
+  "title": "Wanderer im Schnee",
+  "origin": "fortgeschritten",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-kerzenmenuett.mid",
+  "title": "Kerzenmenuett",
+  "origin": "fortgeschritten",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-neonregen.mid",
+  "title": "Neonregen",
+  "origin": "fortgeschritten",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-glutwind.mid",
+  "title": "Glutwind",
+  "origin": "fortgeschritten",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-wolkenbibliothek.mid",
+  "title": "Wolkenbibliothek",
+  "origin": "fortgeschritten",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-asche-und-rosen.mid",
+  "title": "Asche und Rosen",
+  "origin": "fortgeschritten",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-seidenstrasse.mid",
+  "title": "Seidenstraße",
+  "origin": "fortgeschritten",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-taschenuhr.mid",
+  "title": "Taschenuhr",
+  "origin": "fortgeschritten",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-sternschnuppenfang.mid",
+  "title": "Sternschnuppenfang",
+  "origin": "fortgeschritten",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-verlassene-station.mid",
+  "title": "Verlassene Station",
+  "origin": "fortgeschritten",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-libellentanz.mid",
+  "title": "Libellentanz",
+  "origin": "fortgeschritten",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-zahnraeder.mid",
+  "title": "Zahnräder",
+  "origin": "fortgeschritten",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-abendbrief.mid",
+  "title": "Abendbrief",
+  "origin": "fortgeschritten",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-schattentheater.mid",
+  "title": "Schattentheater",
+  "origin": "fortgeschritten",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-weisse-schwingen.mid",
+  "title": "Weiße Schwingen",
+  "origin": "fortgeschritten",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-kirmes.mid",
+  "title": "Kirmes",
+  "origin": "fortgeschritten",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sw-wuestensturm.mid",
+  "title": "Wüstensturm",
+  "origin": "schwer",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sw-erinnerung-an-lichter.mid",
+  "title": "Erinnerung an Lichter",
+  "origin": "schwer",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sw-sonnenwende.mid",
+  "title": "Sonnenwende",
+  "origin": "schwer",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sw-klagelied-der-wellen.mid",
+  "title": "Klagelied der Wellen",
+  "origin": "schwer",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sw-chronik-der-zeit.mid",
+  "title": "Chronik der Zeit",
+  "origin": "schwer",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sw-requiem-fuer-einen-stern.mid",
+  "title": "Requiem für einen Stern",
+  "origin": "schwer",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sw-labyrinth-aus-spiegeln.mid",
+  "title": "Labyrinth aus Spiegeln",
+  "origin": "schwer",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sw-nordlichtwalzer.mid",
+  "title": "Nordlichtwalzer",
+  "origin": "schwer",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "st-uebermuetiger-kobold.mid",
+  "title": "Übermütiger Kobold",
+  "origin": "stimmung",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "st-unruhe.mid",
+  "title": "Unruhe",
+  "origin": "stimmung",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "st-stolz.mid",
+  "title": "Stolz",
+  "origin": "stimmung",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "st-verliebt.mid",
+  "title": "Verliebt",
+  "origin": "stimmung",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "st-kobold-im-klee.mid",
+  "title": "Kobold im Klee",
+  "origin": "stimmung",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-britannia.mid",
+  "title": "Rule, Britannia! (Arne)",
+  "origin": "bekannt",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-jaeger-weiher.mid",
+  "title": "Der Jäger längs dem Weiher ging",
+  "origin": "bekannt",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-schatz-abreisen.mid",
+  "title": "Morgen will mein Schatz abreisen",
+  "origin": "bekannt",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-rakes-mallow.mid",
+  "title": "The Rakes of Mallow",
+  "origin": "bekannt",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-carolan-concerto.mid",
+  "title": "O’Carolan’s Concerto",
+  "origin": "bekannt",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "sf-zinnsoldaten.mid",
+  "title": "Zinnsoldaten",
+  "origin": "fortgeschritten",
+  "stars": 4,
+  "group": "schwer"
+ },
+ {
+  "file": "sf-steppenfuchs.mid",
+  "title": "Steppenfuchs",
+  "origin": "fortgeschritten",
+  "stars": 4,
+  "group": "schwer"
+ },
+ {
+  "file": "sf-aufbruch.mid",
+  "title": "Aufbruch",
+  "origin": "fortgeschritten",
+  "stars": 4,
+  "group": "schwer"
+ },
+ {
+  "file": "sw-kathedrale-aus-eis.mid",
+  "title": "Kathedrale aus Eis",
+  "origin": "schwer",
+  "stars": 4,
+  "group": "schwer"
+ },
+ {
+  "file": "sw-turm-der-sieben-glocken.mid",
+  "title": "Turm der sieben Glocken",
+  "origin": "schwer",
+  "stars": 4,
+  "group": "schwer"
+ },
+ {
+  "file": "sw-lied-der-leuchttuerme.mid",
+  "title": "Lied der Leuchttürme",
+  "origin": "schwer",
+  "stars": 4,
+  "group": "schwer"
+ },
+ {
+  "file": "sw-gewitter-ueber-dem-moor.mid",
+  "title": "Gewitter über dem Moor",
+  "origin": "schwer",
+  "stars": 4,
+  "group": "schwer"
+ },
+ {
+  "file": "sw-mottenflug.mid",
+  "title": "Mottenflug",
+  "origin": "schwer",
+  "stars": 4,
+  "group": "schwer"
+ },
+ {
+  "file": "sw-galopp-der-funken.mid",
+  "title": "Galopp der Funken",
+  "origin": "schwer",
+  "stars": 4,
+  "group": "schwer"
+ },
+ {
+  "file": "sw-fluegelschlag.mid",
+  "title": "Flügelschlag",
+  "origin": "schwer",
+  "stars": 4,
+  "group": "schwer"
+ },
+ {
+  "file": "sw-der-gefallene-koenig.mid",
+  "title": "Der gefallene König",
+  "origin": "schwer",
+  "stars": 4,
+  "group": "schwer"
+ },
+ {
+  "file": "st-zorn.mid",
+  "title": "Zorn",
+  "origin": "stimmung",
+  "stars": 4,
+  "group": "schwer"
+ },
+ {
+  "file": "st-triumph.mid",
+  "title": "Triumph",
+  "origin": "stimmung",
+  "stars": 4,
+  "group": "schwer"
+ },
+ {
+  "file": "st-trotz.mid",
+  "title": "Trotz",
+  "origin": "stimmung",
+  "stars": 4,
+  "group": "schwer"
+ },
+ {
+  "file": "bk-kv545.mid",
+  "title": "Sonate C-Dur KV 545, Anfang (Mozart)",
+  "origin": "bekannt",
+  "stars": 4,
+  "group": "schwer"
+ },
+ {
+  "file": "sw-tarantella-der-schatten.mid",
+  "title": "Tarantella der Schatten",
+  "origin": "schwer",
+  "stars": 4.5,
+  "group": "schwer"
+ },
+ {
+  "file": "sw-mitternachtszug.mid",
+  "title": "Mitternachtszug",
+  "origin": "schwer",
+  "stars": 4.5,
+  "group": "schwer"
+ },
+ {
+  "file": "sw-eisenherz.mid",
+  "title": "Eisenherz",
+  "origin": "schwer",
+  "stars": 4.5,
+  "group": "schwer"
+ },
+ {
+  "file": "sw-himmelssturm.mid",
+  "title": "Himmelssturm",
+  "origin": "schwer",
+  "stars": 4.5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-glaeserne-ewigkeit.mid",
+  "title": "Gläserne Ewigkeit",
+  "origin": "sehrschwer",
+  "stars": 4.5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-rache-des-ozeans.mid",
+  "title": "Rache des Ozeans",
+  "origin": "sehrschwer",
+  "stars": 4.5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-hexensabbat.mid",
+  "title": "Hexensabbat",
+  "origin": "sehrschwer",
+  "stars": 4.5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-ballade-vom-weltenende.mid",
+  "title": "Ballade vom Weltenende",
+  "origin": "sehrschwer",
+  "stars": 4.5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-sonnensturm.mid",
+  "title": "Sonnensturm",
+  "origin": "sehrschwer",
+  "stars": 4.5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-perpetuum-ss-g.mid",
+  "title": "Perpetuum in G",
+  "origin": "sehrschwer",
+  "stars": 4.5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-wasserspiele-im-sturm.mid",
+  "title": "Wasserspiele im Sturm",
+  "origin": "sehrschwer",
+  "stars": 4.5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-unendlichkeit.mid",
+  "title": "Unendlichkeit",
+  "origin": "sehrschwer",
+  "stars": 4.5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-feuersturm.mid",
+  "title": "Feuersturm",
+  "origin": "sehrschwer",
+  "stars": 5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-der-letzte-tanz.mid",
+  "title": "Der letzte Tanz",
+  "origin": "sehrschwer",
+  "stars": 5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-thron-aus-blitzen.mid",
+  "title": "Thron aus Blitzen",
+  "origin": "sehrschwer",
+  "stars": 5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-sternenkollaps.mid",
+  "title": "Sternenkollaps",
+  "origin": "sehrschwer",
+  "stars": 5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-kristallsturm.mid",
+  "title": "Kristallsturm",
+  "origin": "sehrschwer",
+  "stars": 5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-ikarus.mid",
+  "title": "Ikarus",
+  "origin": "sehrschwer",
+  "stars": 5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-mondfinsternis.mid",
+  "title": "Mondfinsternis",
+  "origin": "sehrschwer",
+  "stars": 5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-wilde-jagd.mid",
+  "title": "Wilde Jagd",
+  "origin": "sehrschwer",
+  "stars": 5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-glutkrone.mid",
+  "title": "Glutkrone",
+  "origin": "sehrschwer",
+  "stars": 5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-der-drachenkoenig-erwacht.mid",
+  "title": "Der Drachenkönig erwacht",
+  "origin": "sehrschwer",
+  "stars": 5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-der-gaukler.mid",
+  "title": "Der Gaukler",
+  "origin": "sehrschwer",
+  "stars": 5,
+  "group": "schwer"
+ },
+ {
+  "file": "ss-totentanz-der-glocken.mid",
+  "title": "Totentanz der Glocken",
+  "origin": "sehrschwer",
+  "stars": 5,
+  "group": "schwer"
+ }
+]

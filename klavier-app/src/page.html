@@ -1,0 +1,68 @@
+<div id="app">
+  <header id="top">
+    <span id="logo">♥ Klavierherz</span>
+    <select id="song" aria-label="Stück"></select>
+    <button id="load">📂 Stück laden</button>
+    <input id="file" type="file" accept=".mid,.midi,.kar,.musicxml,.xml,.mxl,audio/midi,audio/x-midi,application/vnd.recordare.musicxml+xml,application/vnd.recordare.musicxml" hidden>
+    <button id="opts" aria-label="Optionen">⚙️</button>
+    <span id="credit">v0.19.0</span>
+  </header>
+  <div id="info">
+    <span id="pos"></span>
+    <span id="names"></span>
+    <span id="info-right">
+      <!-- Shown after the keyboard was moved by hand: brings back automatic following. -->
+      <button id="follow" hidden>🎯 Mitlaufen</button>
+      <!-- Loop: repeats the steps "from" to "to" (step numbers as shown, from 1). -->
+      <span id="loop-box">
+        <button id="loop"><span class="loop-icon">🔁</span> Schleife</button>
+        <input id="loop-from" type="number" inputmode="numeric" min="1" aria-label="Schleife von Schritt">
+        <span>bis</span>
+        <input id="loop-to" type="number" inputmode="numeric" min="1" aria-label="Schleife bis Schritt">
+      </span>
+    </span>
+  </div>
+  <div id="controls">
+    <button id="start" aria-label="Anfang">⏮<span class="lbl"> Anfang</span></button>
+    <button id="prev">◀ Zurück</button>
+    <button id="play">▶ Start</button>
+    <button id="next">Weiter ▶</button>
+    <label id="speed-box"><span class="lbl">Tempo</span>
+      <input id="speed" type="range" min="20" max="150" step="10" value="100">
+      <span id="speed-val"></span>
+    </label>
+    <span id="zoom-box">
+      <button id="zoom-out" aria-label="Verkleinern">−</button>
+      <span id="zoom-val">1×</span>
+      <button id="zoom-in" aria-label="Vergrößern">+</button>
+    </span>
+  </div>
+  <div id="kbd-scroll"><div id="kbd"></div></div>
+  <div id="msg" hidden></div>
+  <!-- Options (09-app.js): small fold-out window; the choices are kept in localStorage. -->
+  <div id="opts-panel" hidden>
+    <div class="dlg-box opts-box">
+      <h2>Optionen</h2>
+      <label class="dlg-row opt"><span class="dlg-info"><b>Ton</b><small>Klavierklang beim Spielen</small></span>
+        <input id="opt-sound" type="checkbox"></label>
+      <label class="dlg-row opt"><span class="dlg-info"><b>Pause nach der Schleife</b><small>1 Sekunde, bevor die Schleife wieder von vorn beginnt</small></span>
+        <input id="opt-loop-pause" type="checkbox"></label>
+      <div class="dlg-btns"><button id="opts-close">Schließen</button></div>
+    </div>
+  </div>
+  <!-- Hand dialog (08-hands.js): shown on import when the hands are not obvious. -->
+  <div id="dlg" hidden>
+    <div class="dlg-box">
+      <h2 id="dlg-title"></h2>
+      <div id="dlg-rows"></div>
+      <div id="dlg-split-row" class="dlg-row">
+        <div class="dlg-info"><b>Teilen bei</b><small>ab dieser Taste rechte Hand, darunter linke</small></div>
+        <select id="dlg-split"></select>
+      </div>
+      <div class="dlg-btns">
+        <button id="dlg-cancel">Abbrechen</button>
+        <button id="dlg-ok">Übernehmen</button>
+      </div>
+    </div>
+  </div>
+</div>
