@@ -4,7 +4,7 @@ Android-App zum Klavierlernen. Sie zeigt eine Klaviatur mit allen 88 Tasten und 
 welche Taste gespielt wird: **rechte Hand blau, linke Hand grün**, gehaltene Töne heller.
 Stücke werden als MIDI- oder MusicXML-Dateien importiert und bleiben in der App gespeichert.
 
-Aktuelle Version: **0.13.0**
+Aktuelle Version: **0.14.0**
 
 ## 1. Bedienung
 
@@ -200,6 +200,92 @@ Leicht-Stücke wurden von 2 auf 1½, fünf Mittel-Stücke von 1½ auf 2 gesetzt)
 `check_schoen.py` (Scratchpad): lange Melodietöne auf Zählzeiten sind Akkordtöne oder lösen sich
 stufenweise auf, Hände kreuzen sich nicht, Handspanne höchstens 8 weiße Tasten, keine Doppelung von
 Phrasen oder Anfängen mit allen anderen Stücken.
+
+### Bekannte Lieder und Themen (seit 0.14.0)
+
+Bis zu 300 bekannte, gemeinfreie Lieder und Themen aus den drei Listen, in Etappen zu je 50
+(`"origin": "bekannt"`, Dateien `songs/bk-*.mid`, Hilfsskript `bekannt.py` im Scratchpad):
+
+- **Melodie:** wo es eine freie Quelle gibt, direkt daraus übernommen (music21-Korpus: Essener
+  Volksliedsammlung, O'Neill, Ryan, Aird, amerikanische Pfeifermärsche; sonst Mutopia), mit
+  `quellen/tok.py` und `quellen/dump.py` in unsere Notenschreibweise umgesetzt und in eine bequeme
+  Lage transponiert (tiefster Ton ab F4). Ohne Quelle: die bekannte Fassung, aus dem Gedächtnis
+  geschrieben – diese Stücke sind in der Tabelle markiert und sollten gegengehört werden.
+- **Begleitung:** je Takt (4/4: je halber Takt) der passende Akkord der Tonart, automatisch aus der
+  Melodie bestimmt (`harmonize`), Schluss mit Dominante vor dem letzten Takt; gespielt als Walzer,
+  „Um-pa“, gebrochene Akkorde oder gehaltene Quinten. Letzter Takt: gehaltener Schlussakkord. Ein
+  Ton der linken Hand, der eine Taste der rechten berühren oder überkreuzen würde, entfällt.
+- **Sterne:** Schätzung der App (`estimateStars`), ohne Begrenzung; danach die Gruppe. Volle
+  Fassungen gibt es für diese Stücke nicht.
+- **Geprüft** mit `check_bekannt.py`: Hauptzählzeiten der Melodie sind Akkordtöne (oder lösen sich
+  stufenweise auf), Handspanne, Tonumfang, Titel- und Melodiedoppelungen.
+
+Ersetzt in Etappe 1 (Melodie nicht sicher bekannt und keine freie Quelle gefunden): Twinkle,
+Twinkle, Little Star (gleiche Melodie wie „Morgen kommt der Weihnachtsmann“), Hänsel und Gretel, Ein
+Männlein steht im Walde, Summ, summ, summ, Alle Vögel sind schon da, Weißt du, wie viel Sternlein
+stehen, Hejo, spann den Wagen an, Auf der Mauer, auf der Lauer, Taler, Taler, Laterne, Laterne,
+Sankt Martin; außerdem Home on the Range, She'll Be Coming 'Round the Mountain, Skip to My Lou,
+Shenandoah, Loch Lomond, When Johnny Comes Marching Home, Swing Low, Down by the Riverside.
+Dafür: O du lieber Augustin, Der Mai ist gekommen, Winter ade, Bunt sind schon die Wälder, Ein Jäger
+aus Kurpfalz, Abend wird es wieder, Im Wald und auf der Heide, Wem Gott will rechte Gunst erweisen,
+Wenn ich ein Vöglein wär, Jetzt fahrn wir übern See, Hoch soll er leben, Oh Dear, What Can the
+Matter Be, Bobby Shafto, The Girl I Left Behind Me, The British Grenadiers, Garryowen, und vorgezogen
+aus der Weihnachtsliste O Tannenbaum, O du fröhliche, Tochter Zion.
+
+**Etappe 1**
+
+| Stück | Quelle der Melodie | Takt, Tempo | Sterne, Gruppe |
+|---|---|---|---|
+| Kommt ein Vogel geflogen | music21-Korpus `essenFolksong/fink0.abc#565` | 3/4, 96 | 2½, Mittel |
+| Fuchs, du hast die Gans gestohlen | music21-Korpus `essenFolksong/fink0.abc#124` | 2/4, 100 | 2½, Mittel |
+| O du lieber Augustin | music21-Korpus `essenFolksong/erk20.abc#356` | 3/4, 120 | 2½, Mittel |
+| Der Mai ist gekommen | music21-Korpus `essenFolksong/boehme20.abc#26` | 3/4, 100 | 3, Fortgeschritten |
+| Kuckuck, Kuckuck, ruft’s aus dem Wald | music21-Korpus `essenFolksong/fink0.abc#422` | 3/4, 112 | 2½, Mittel |
+| Winter ade | music21-Korpus `essenFolksong/boehme20.abc#135` | 3/8, 66 | 2½, Mittel |
+| Der Mond ist aufgegangen | music21-Korpus `essenFolksong/boehme10.abc#199` | 4/4, 76 | 1½, Leicht |
+| Bunt sind schon die Wälder | music21-Korpus `essenFolksong/fink0.abc#148` | 6/8, 60 | 1½, Leicht |
+| Schlaf, Kindlein, schlaf | music21-Korpus `essenFolksong/kinder0.abc#1` | 2/4, 72 | 2, Mittel |
+| Ein Jäger aus Kurpfalz | music21-Korpus `essenFolksong/erk30.abc#304` | 2/4, 100 | 2½, Mittel |
+| Das Wandern ist des Müllers Lust | music21-Korpus `essenFolksong/boehme20.abc#23` | 2/4, 92 | 3, Fortgeschritten |
+| Die Gedanken sind frei | music21-Korpus `essenFolksong/erk30.abc#527` | 3/4, 100 | 2½, Mittel |
+| Muss i denn zum Städtele hinaus | music21-Korpus `essenFolksong/erk20.abc#206` | 2/4, 72 | 2½, Mittel |
+| Kein schöner Land | music21-Korpus `essenFolksong/boehme10.abc#205` | 3/4, 84 | 2½, Mittel |
+| Ein Vogel wollte Hochzeit machen | music21-Korpus `essenFolksong/erk10.abc#287` | 2/4, 96 | 3, Fortgeschritten |
+| Abend wird es wieder | music21-Korpus `essenFolksong/fink0.abc#385` | 2/4, 80 | 2, Mittel |
+| Backe, backe Kuchen | music21-Korpus `essenFolksong/erk30.abc#549` | 2/4, 100 | 3, Fortgeschritten |
+| Grün, grün, grün sind alle meine Kleider | music21-Korpus `essenFolksong/erk30.abc#521` | 4/4, 96 | 2½, Mittel |
+| Im Wald und auf der Heide | music21-Korpus `essenFolksong/boehme20.abc#101` | 6/8, 66 | 2, Mittel |
+| Wem Gott will rechte Gunst erweisen | music21-Korpus `essenFolksong/boehme20.abc#22` | 4/4, 92 | 2½, Mittel |
+| Häschen in der Grube | music21-Korpus `essenFolksong/kinder0.abc#185` | 2/4, 92 | 2½, Mittel |
+| Ännchen von Tharau | music21-Korpus `essenFolksong/boehme10.abc#319` | 3/4, 88 | 2½, Mittel |
+| Horch, was kommt von draußen rein | music21-Korpus `essenFolksong/boehme20.abc#118` | 2/4, 100 | 3, Fortgeschritten |
+| Wenn ich ein Vöglein wär | music21-Korpus `essenFolksong/zuccal0.abc#150` | 3/4, 84 | 2½, Mittel |
+| Jetzt fahrn wir übern See | music21-Korpus `essenFolksong/erk30.abc#481` | 2/4, 100 | 2½, Mittel |
+| Hoch soll er leben | music21-Korpus `essenFolksong/fink0.abc#394` | 6/8, 66 | 2, Mittel |
+| O Tannenbaum | music21-Korpus `essenFolksong/boehme20.abc#148` | 3/4, 88 | 2½, Mittel |
+| O du fröhliche | music21-Korpus `essenFolksong/boehme20.abc#268` | 4/4, 84 | 1½, Leicht |
+| Tochter Zion (Händel) | music21-Korpus `essenFolksong/boehme20.abc#272` | 4/4, 92 | 2½, Mittel |
+| Pop Goes the Weasel | music21-Korpus `ryansMammoth/PopGoesTheWeasel.abc#22` | 6/8, 66 | 2, Mittel |
+| Molly Malone | music21-Korpus `oneills1850/0401-0486.abc#483` | 3/4, 96 | 2½, Mittel |
+| Danny Boy (Londonderry Air) | music21-Korpus `oneills1850/0101-0200.abc#188` | 4/4, 66 | 2, Mittel |
+| Oh Dear, What Can the Matter Be | music21-Korpus `airdsAirs/book4.abc#615` | 6/8, 66 | 2, Mittel |
+| Bobby Shafto | music21-Korpus `miscFolk/northumbrianminstrelsyopus.abc#39` | 2/4, 100 | 2½, Mittel |
+| The Girl I Left Behind Me | music21-Korpus `ryansMammoth/GirlILeftBehindMe.abc#1` | 2/4, 84 | 3, Fortgeschritten |
+| The British Grenadiers | music21-Korpus `miscFolk/americanfifeopus.abc#6` | 2/4, 96 | 3, Fortgeschritten |
+| Garryowen | music21-Korpus `oneills1850/0951-0981.abc#971` | 6/8, 60 | 2, Mittel |
+| Mary Had a Little Lamb | ohne Quelle (bekannte Fassung, aus dem Gedächtnis) | 4/4, 108 | 2, Mittel |
+| London Bridge Is Falling Down | ohne Quelle (bekannte Fassung, aus dem Gedächtnis) | 4/4, 108 | 2½, Mittel |
+| Row, Row, Row Your Boat | ohne Quelle (bekannte Fassung, aus dem Gedächtnis) | 6/8, 56 | 1½, Leicht |
+| Old MacDonald Had a Farm | ohne Quelle (bekannte Fassung, aus dem Gedächtnis) | 4/4, 112 | 2½, Mittel |
+| Yankee Doodle | ohne Quelle (bekannte Fassung, aus dem Gedächtnis) | 2/4, 100 | 3, Fortgeschritten |
+| Oh! Susanna | ohne Quelle (bekannte Fassung, aus dem Gedächtnis) | 4/4, 104 | 2½, Mittel |
+| Camptown Races | ohne Quelle (bekannte Fassung, aus dem Gedächtnis) | 4/4, 104 | 2, Mittel |
+| My Bonnie Lies over the Ocean | ohne Quelle (bekannte Fassung, aus dem Gedächtnis) | 3/4, 96 | 2½, Mittel |
+| Oh My Darling, Clementine | ohne Quelle (bekannte Fassung, aus dem Gedächtnis) | 3/4, 96 | 2½, Mittel |
+| Scarborough Fair | ohne Quelle (bekannte Fassung, aus dem Gedächtnis) | 3/4, 92 | 2½, Mittel |
+| What Shall We Do with the Drunken Sailor | ohne Quelle (bekannte Fassung, aus dem Gedächtnis) | 4/4, 112 | 2½, Mittel |
+| Kumbaya | ohne Quelle (bekannte Fassung, aus dem Gedächtnis) | 3/4, 72 | 2, Mittel |
+| Michael, Row the Boat Ashore | ohne Quelle (bekannte Fassung, aus dem Gedächtnis) | 4/4, 96 | 2, Mittel |
 
 ### Volle Fassungen (seit 0.11.0)
 
@@ -407,7 +493,7 @@ Nur `src/`, `songs/`, `android/app/src/main/java` und `android/app/src/main/res`
 ## 5. Bauen, Testen, Ausliefern
 
 ```bash
-cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 148 passed, 0 failed
+cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 149 passed, 0 failed
 /home/user/claude.ai/klavier-app/build-apk.sh                          # baut Klavierherz.apk
 ```
 
@@ -424,6 +510,10 @@ Ab 0.5.0 zählt die Version unter 1.0, weil die App noch nicht fertig ist. Die f
 1.0.0–1.3.0 heißen jetzt 0.1–0.4. Der interne Android-`versionCode` steigt trotzdem weiter (0.5.0 = 5),
 damit sich die neue APK über die alte installieren lässt.
 
+- **0.14.0** – Etappe 1 der bekannten Lieder: 50 Kinder-, Volks- und Weihnachtslieder (37 mit
+  Melodie aus freier Quelle, 13 aus dem Gedächtnis), Begleitung automatisch aus der Melodie; 455
+  eingebaute Stücke; 1 neue Prüfung (149). Abgleich der 20 bekannten Lieder von 0.x mit freien Quellen:
+  keine Korrektur nötig (Morgenstimmung ohne freie Quelle).
 - **0.13.0** – Amerikanische Notennamen (C#, F#, B statt Cis, Fis, H); Klappfenster „Optionen“ (⚙️) mit
   Ton an/aus (ersetzt den 🔊-Knopf) und abschaltbarer 1-Sekunden-Pause nach jedem Schleifendurchlauf,
   beides gespeichert; 9 neue Prüfungen (148).

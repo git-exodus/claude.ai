@@ -312,9 +312,9 @@ function hangingMidi() {
   const count = o => index.filter(e => e.origin === o).length;
   const NB = titles.length, NL = count('lernen'), NV = count('voll');
   ok(NL === 14 && index.slice(0, NL).every(e => e.group === 'lernen'), '14 exercises in group Lernen, at the top of songs.json', NL);
-  const byKind = ['main', 'extra', 'melodie', 'episch', 'spiele', 'fortgeschritten', 'schwer', 'sehrschwer', 'stimmung', 'schoen'].map(count);
-  ok(NB === 405 && NV === 115 && byKind.join(',') === '26,30,50,20,30,30,20,20,20,30',
-    '405 built-in songs: 14 exercises, 276 songs (26/30/50/20/30/30/20/20/20 by kind, 30 new melodies), 115 full versions', [NB, NV, byKind.join(',')].join(' / '));
+  const byKind = ['main', 'extra', 'melodie', 'episch', 'spiele', 'fortgeschritten', 'schwer', 'sehrschwer', 'stimmung', 'schoen', 'bekannt'].map(count);
+  ok(NB === 455 && NV === 115 && byKind.join(',') === '26,30,50,20,30,30,20,20,20,30,50',
+    '455 built-in songs: 14 exercises, 276 songs (26/30/50/20/30/30/20/20/20 by kind, 30 new melodies, 50 well-known songs), 115 full versions', [NB, NV, byKind.join(',')].join(' / '));
   // Groups by stars: Leicht ½-1½, Mittel 2-2½, Fortgeschritten 3-3½, Schwer 4-5; sorted by stars inside a group.
   const level = st => st <= 1.5 ? 'leicht' : st <= 2.5 ? 'mittel' : st <= 3.5 ? 'fortgeschritten' : 'schwer';
   ok(index.every(e => e.group === 'lernen' || e.group === level(e.stars)), 'every song is in the group of its stars',
@@ -329,7 +329,7 @@ function hangingMidi() {
   ok(groups === expect && groups.startsWith('Lernen:14 | Leicht:'), 'song list grouped: Lernen, Leicht, Mittel, Fortgeschritten, Schwer', groups);
   const songCheck = await kh(([n, hb, origins]) => {
     const white = m => Math.floor(m / 12) * 7 + [0, 0, 1, 1, 2, 3, 3, 4, 4, 5, 5, 6][m % 12];
-    const broken = [], wide = [], short = [], wide6 = [], fast = [];
+    const broken = [], wide = [], short = [], wide6 = [], fast = [], cross = [];
     for (let i = 0; i < n; i++) {
       __kh.app.openSong(i);
       const st = __kh.app.steps, g = origins[i], extra = g === 'extra', lern = g === 'lernen';
@@ -338,6 +338,14 @@ function hangingMidi() {
       if (!st || !(has('R') || has('L')) || (!lern && !has('R')) || (!extra && !lern && (st.length < 8 || !has('L')))) broken.push(i);
       if (lern && (st.length < 4 || st.length > 40)) short.push(i + ':' + st.length);
       if (g === 'schoen' && (st.length < 30 || st.length > 200)) short.push(i + ':' + st.length);
+      // well-known songs (0.14.0+): 15-400 steps, both hands, left hand always below the right hand
+      if (g === 'bekannt') {
+        if (st.length < 15 || st.length > 400 || !has('L')) short.push(i + ':' + st.length);
+        st.forEach((x, k) => {
+          const all = x.notes.concat(x.held), r = all.filter(m => m.hand === 'R').map(m => m.midi), l = all.filter(m => m.hand === 'L').map(m => m.midi);
+          if (r.length && l.length && Math.max(...l) >= Math.min(...r)) cross.push(i + '/' + (k + 1));
+        });
+      }
       if (extra && (st.length < 8 || st.length > 25)) short.push(i + ':' + st.length);
       if (g === 'melodie' && (st.length < 15 || st.length > 50)) short.push(i + ':' + st.length);
       if ((g === 'episch' || g === 'spiele') && (st.length < 25 || st.length > 120 || !has('L'))) short.push(i + ':' + st.length);
@@ -358,10 +366,11 @@ function hangingMidi() {
       } });
     }
     __kh.app.openSong(hb);
-    return { broken, wide, short, wide6, fast };
+    return { broken, wide, short, wide6, fast, cross };
   }, [NB, HB, origins]);
+  ok(songCheck.cross.length === 0, 'well-known songs: left hand always below the right hand', JSON.stringify(songCheck.cross.slice(0, 10)));
   ok(songCheck.broken.length === 0, 'every built-in song opens; full pieces have both hands', JSON.stringify(songCheck.broken));
-  ok(songCheck.short.length === 0, 'step counts: exercises 4-40, new melodies 30-200, short 8-25, melodies 15-50, epic/game 25-120, very advanced 100-450, hard 50-300, very hard 50-450, moods 50-400', JSON.stringify(songCheck.short));
+  ok(songCheck.short.length === 0, 'step counts: exercises 4-40, new melodies 30-200, well-known songs 15-400, short 8-25, melodies 15-50, epic/game 25-120, very advanced 100-450, hard 50-300, very hard 50-450, moods 50-400', JSON.stringify(songCheck.short));
   ok(songCheck.wide.length === 0, 'no built-in chord wider than 8 white keys for one hand', JSON.stringify(songCheck.wide.slice(0, 10)));
   ok(songCheck.fast.length === 0, 'advanced and mood pieces: no hand faster than 7 keys per second', JSON.stringify(songCheck.fast));
   ok(songCheck.wide6.length === 0, "'Sehr fortgeschritten': no chord wider than 6 white keys for one hand", JSON.stringify(songCheck.wide6.slice(0, 10)));
@@ -386,8 +395,8 @@ function hangingMidi() {
   }, [index.map((e, k) => [k, e]).filter(([k, e]) => e.origin === 'voll').map(([k, e]) => [k, titles.indexOf(e.base)]), HB]);
   const fulls = index.filter(e => e.origin === 'voll');
   ok(fulls.every(e => e.title === e.base + ' (voll)' && index.some(o => o.title === e.base && o.stars >= 1 && o.stars <= 2)) &&
-    index.filter(e => e.origin !== 'voll' && e.origin !== 'lernen' && e.origin !== 'schoen' && e.stars >= 1 && e.stars <= 2).every(e => fulls.some(f => f.base === e.title)),
-    'every song with 1 to 2 stars (not the new melodies of 0.12.0) has a full version named "<song> (voll)"');
+    index.filter(e => e.origin !== 'voll' && e.origin !== 'lernen' && e.origin !== 'schoen' && e.origin !== 'bekannt' && e.stars >= 1 && e.stars <= 2).every(e => fulls.some(f => f.base === e.title)),
+    'every song with 1 to 2 stars (not the new melodies of 0.12.0 and the well-known songs of 0.14.0+) has a full version named "<song> (voll)"');
   ok(fullCheck.bad.length === 0, 'full versions keep the melody as the top voice of the right hand', JSON.stringify(fullCheck.bad.slice(0, 5)));
   ok(fullCheck.fuller === NV, 'full versions strike clearly more keys per step (at least 0.25 more on average)', fullCheck.fuller + ' / ' + NV);
   ok(fulls.every(e => { const b = index.find(o => o.title === e.base); return e.stars >= b.stars + 0.5 && e.stars <= b.stars + 1.5; }),

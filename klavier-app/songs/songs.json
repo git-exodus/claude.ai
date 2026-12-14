@@ -742,6 +742,34 @@
   "group": "leicht"
  },
  {
+  "file": "bk-mond-aufgegangen.mid",
+  "title": "Der Mond ist aufgegangen",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-bunt-waelder.mid",
+  "title": "Bunt sind schon die Wälder",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-o-du-froehliche.mid",
+  "title": "O du fröhliche",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
+  "file": "bk-row-your-boat.mid",
+  "title": "Row, Row, Row Your Boat",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
   "file": "voll-mel-fallende-lichter.mid",
   "title": "Fallende Lichter (voll)",
   "origin": "voll",
@@ -1205,6 +1233,90 @@
   "group": "mittel"
  },
  {
+  "file": "bk-schlaf-kindlein.mid",
+  "title": "Schlaf, Kindlein, schlaf",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-abend-wieder.mid",
+  "title": "Abend wird es wieder",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wald-heide.mid",
+  "title": "Im Wald und auf der Heide",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-hoch-soll-er-leben.mid",
+  "title": "Hoch soll er leben",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-pop-weasel.mid",
+  "title": "Pop Goes the Weasel",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-danny-boy.mid",
+  "title": "Danny Boy (Londonderry Air)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-oh-dear.mid",
+  "title": "Oh Dear, What Can the Matter Be",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-garryowen.mid",
+  "title": "Garryowen",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-mary-lamb.mid",
+  "title": "Mary Had a Little Lamb",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-camptown-races.mid",
+  "title": "Camptown Races",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kumbaya.mid",
+  "title": "Kumbaya",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-michael-row.mid",
+  "title": "Michael, Row the Boat Ashore",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
   "file": "voll-laternen-im-schnee.mid",
   "title": "Laternen im Schnee (voll)",
   "origin": "voll",
@@ -1596,6 +1708,188 @@
   "file": "sc-letzter-tanz.mid",
   "title": "Letzter Tanz",
   "origin": "schoen",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kommt-ein-vogel.mid",
+  "title": "Kommt ein Vogel geflogen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-fuchs-gans.mid",
+  "title": "Fuchs, du hast die Gans gestohlen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-augustin.mid",
+  "title": "O du lieber Augustin",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kuckuck.mid",
+  "title": "Kuckuck, Kuckuck, ruft’s aus dem Wald",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-winter-ade.mid",
+  "title": "Winter ade",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-jaeger-kurpfalz.mid",
+  "title": "Ein Jäger aus Kurpfalz",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-gedanken-frei.mid",
+  "title": "Die Gedanken sind frei",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-muss-i-denn.mid",
+  "title": "Muss i denn zum Städtele hinaus",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kein-schoener-land.mid",
+  "title": "Kein schöner Land",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-gruen-kleider.mid",
+  "title": "Grün, grün, grün sind alle meine Kleider",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-rechte-gunst.mid",
+  "title": "Wem Gott will rechte Gunst erweisen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-haeschen-grube.mid",
+  "title": "Häschen in der Grube",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-aennchen-tharau.mid",
+  "title": "Ännchen von Tharau",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-voeglein-waer.mid",
+  "title": "Wenn ich ein Vöglein wär",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-jetzt-fahrn.mid",
+  "title": "Jetzt fahrn wir übern See",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-o-tannenbaum.mid",
+  "title": "O Tannenbaum",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-tochter-zion.mid",
+  "title": "Tochter Zion (Händel)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-molly-malone.mid",
+  "title": "Molly Malone",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-bobby-shafto.mid",
+  "title": "Bobby Shafto",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-london-bridge.mid",
+  "title": "London Bridge Is Falling Down",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-old-macdonald.mid",
+  "title": "Old MacDonald Had a Farm",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-oh-susanna.mid",
+  "title": "Oh! Susanna",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-my-bonnie.mid",
+  "title": "My Bonnie Lies over the Ocean",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-clementine.mid",
+  "title": "Oh My Darling, Clementine",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-scarborough-fair.mid",
+  "title": "Scarborough Fair",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-drunken-sailor.mid",
+  "title": "What Shall We Do with the Drunken Sailor",
+  "origin": "bekannt",
   "stars": 2.5,
   "group": "mittel"
  },
@@ -2354,6 +2648,62 @@
   "file": "st-dankbarkeit.mid",
   "title": "Dankbarkeit",
   "origin": "stimmung",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-mai-gekommen.mid",
+  "title": "Der Mai ist gekommen",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-wandern.mid",
+  "title": "Das Wandern ist des Müllers Lust",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-vogelhochzeit.mid",
+  "title": "Ein Vogel wollte Hochzeit machen",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-backe-kuchen.mid",
+  "title": "Backe, backe Kuchen",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-horch-draussen.mid",
+  "title": "Horch, was kommt von draußen rein",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-girl-left-behind.mid",
+  "title": "The Girl I Left Behind Me",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-british-grenadiers.mid",
+  "title": "The British Grenadiers",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-yankee-doodle.mid",
+  "title": "Yankee Doodle",
+  "origin": "bekannt",
   "stars": 3,
   "group": "fortgeschritten"
  },
