@@ -4,7 +4,7 @@ Android-App zum Klavierlernen. Sie zeigt eine Klaviatur mit allen 88 Tasten und 
 welche Taste gespielt wird: **rechte Hand blau, linke Hand grün**, gehaltene Töne heller.
 Stücke werden als MIDI- oder MusicXML-Dateien importiert und bleiben in der App gespeichert.
 
-Aktuelle Version: **0.14.0**
+Aktuelle Version: **0.15.0**
 
 ## 1. Bedienung
 
@@ -207,7 +207,11 @@ Bis zu 300 bekannte, gemeinfreie Lieder und Themen aus den drei Listen, in Etapp
 (`"origin": "bekannt"`, Dateien `songs/bk-*.mid`, Hilfsskript `bekannt.py` im Scratchpad):
 
 - **Melodie:** wo es eine freie Quelle gibt, direkt daraus übernommen (music21-Korpus: Essener
-  Volksliedsammlung, O'Neill, Ryan, Aird, amerikanische Pfeifermärsche; sonst Mutopia), mit
+  Volksliedsammlung, O'Neill, Ryan, Aird, amerikanische Pfeifermärsche; Weihnachtslieder der
+  [Musikpiraten](https://github.com/musikpiraten/public-domain-season-songs) und aus
+  [bbloomf/christmas-carols](https://github.com/bbloomf/christmas-carols), deren LilyPond-Dateien
+  nur als Text gelesen werden (`quellen/lyread.py`, LilyPond selbst wird nicht ausgeführt); sonst
+  [Mutopia](https://www.mutopiaproject.org)), mit
   `quellen/tok.py` und `quellen/dump.py` in unsere Notenschreibweise umgesetzt und in eine bequeme
   Lage transponiert (tiefster Ton ab F4). Ohne Quelle: die bekannte Fassung, aus dem Gedächtnis
   geschrieben – diese Stücke sind in der Tabelle markiert und sollten gegengehört werden.
@@ -215,6 +219,9 @@ Bis zu 300 bekannte, gemeinfreie Lieder und Themen aus den drei Listen, in Etapp
   Melodie bestimmt (`harmonize`), Schluss mit Dominante vor dem letzten Takt; gespielt als Walzer,
   „Um-pa“, gebrochene Akkorde oder gehaltene Quinten. Letzter Takt: gehaltener Schlussakkord. Ein
   Ton der linken Hand, der eine Taste der rechten berühren oder überkreuzen würde, entfällt.
+- **Takt:** 6/4 wird in zwei 3/4-Takte geteilt, 2/2 als 4/4 gezählt; bei Wiederholungen mit
+  zweitem Schluss wird der Teil einmal gespielt, mit dem letzten Schluss. Von langen Stücken nur
+  der Anfang bzw. das Hauptthema (Ausschnitt in `bekannt.py`, `cut`).
 - **Sterne:** Schätzung der App (`estimateStars`), ohne Begrenzung; danach die Gruppe. Volle
   Fassungen gibt es für diese Stücke nicht.
 - **Geprüft** mit `check_bekannt.py`: Hauptzählzeiten der Melodie sind Akkordtöne (oder lösen sich
@@ -286,6 +293,75 @@ aus der Weihnachtsliste O Tannenbaum, O du fröhliche, Tochter Zion.
 | What Shall We Do with the Drunken Sailor | ohne Quelle (bekannte Fassung, aus dem Gedächtnis) | 4/4, 112 | 2½, Mittel |
 | Kumbaya | ohne Quelle (bekannte Fassung, aus dem Gedächtnis) | 3/4, 72 | 2, Mittel |
 | Michael, Row the Boat Ashore | ohne Quelle (bekannte Fassung, aus dem Gedächtnis) | 4/4, 96 | 2, Mittel |
+
+Etappe 2 (0.15.0): alle 50 Stücke mit Melodie aus freier Quelle. Darin die Weihnachtslieder der
+Liste 1, deutsche Liebes- und Volkslieder der Liste 2, aus der Klassik An der schönen blauen Donau,
+The Entertainer (Hauptthema, Takt 4–20 der Quelle), KV 545 (Takt 1–12), Bach/Gounod Ave Maria
+(Gesangsstimme, Takt 5–37 der Quelle). Ersetzt, weil die Quelle unsauber war (Begleitstimmen und
+Verzierungen in der Melodiespur): Grieg „Ich liebe dich“, Mozart „Türkischer Marsch“, Chopin Prélude
+e-Moll – dafür Ich bete an die Macht der Liebe, Was soll das bedeuten, Guter Mond, du gehst so
+stille. Zusätzlich, nicht aus den drei Listen: weitere bekannte deutsche Weihnachtslieder (Kommet, ihr
+Hirten; Vom Himmel hoch; Es kommt ein Schiff, geladen; In dulci jubilo; Still, still, still;
+Fröhliche Weihnacht überall; Maria durch ein Dornwald ging; Am Weihnachtsbaume; Zu Bethlehem geboren;
+Vom Himmel hoch, o Englein, kommt; Ich steh an deiner Krippe hier; Als ich bei meinen Schafen wacht;
+Es wird scho glei dumpa; Joseph, lieber Joseph mein; Aber Heidschi Bumbeidschi; A, a, a, der Winter;
+ABC, die Katze) und Rule, Britannia! aus Liste 3. Einzelne Akkorde von Hand gesetzt (`fix`): Es ist
+ein Ros entsprungen, Zu Bethlehem geboren, Es wird scho glei dumpa, Ave Maria, The Entertainer, KV 545.
+
+**Etappe 2**
+
+| Stück | Quelle der Melodie | Takt, Tempo | Sterne, Gruppe |
+|---|---|---|---|
+| Alle Jahre wieder | Musikpiraten `alle_jahre_wieder.ly` | 4/4, 84 | 2, Mittel |
+| Leise rieselt der Schnee | Musikpiraten `leise_rieselt_der_schnee.ly` | 6/8, 60 | 2, Mittel |
+| Kling, Glöckchen, klingelingeling | Musikpiraten `kling_gloeckchen_klingelingeling.ly` | 4/4, 100 | 2½, Mittel |
+| Ihr Kinderlein, kommet | Musikpiraten `ihr_kinderlein_kommet.ly` | 2/4, 84 | 2, Mittel |
+| Süßer die Glocken nie klingen | Musikpiraten `suesser_die_glocken_nie_klingen.ly` | 6/8, 60 | 2, Mittel |
+| Lasst uns froh und munter sein | Musikpiraten `lasst_uns_froh_und_munter_sein.ly` | 4/4, 100 | 2½, Mittel |
+| Morgen, Kinder, wird’s was geben | Musikpiraten `morgen_kinder_wird_s_was_geben.ly` | 4/4, 96 | 2½, Mittel |
+| Es ist ein Ros entsprungen | Musikpiraten `es_ist_ein_ros_entsprungen-einstimmig.ly` | 4/4, 72 | 1½, Leicht |
+| Macht hoch die Tür | Musikpiraten `macht_hoch_die_tuer.ly` | 3/4, 84 | 2½, Mittel |
+| Herbei, o ihr Gläub’gen (O Come, All Ye Faithful) | Musikpiraten `herbei_o_ihr_glaeub_gen_adeste_fideles-einstimmig.ly` | 4/4, 84 | 2, Mittel |
+| Kommet, ihr Hirten | Musikpiraten `kommet_ihr_hirten.ly` | 3/4, 96 | 2½, Mittel |
+| Vom Himmel hoch, da komm ich her | Musikpiraten `vom_himmel_hoch_da_komm_ich_her.ly` | 4/4, 80 | 2, Mittel |
+| Es kommt ein Schiff, geladen | Musikpiraten `es_kommt_ein_schiff_geladen.ly` | 3/4, 72 | 2½, Mittel |
+| In dulci jubilo | Musikpiraten `in_dulci_jubilo.ly` | 3/4, 84 | 2½, Mittel |
+| Still, still, still | Musikpiraten `still_still_still.ly` | 4/4, 72 | 2, Mittel |
+| Fröhliche Weihnacht überall | Musikpiraten `froehliche_weihnacht_ueberall.ly` | 4/4, 100 | 2½, Mittel |
+| Maria durch ein Dornwald ging | Musikpiraten `maria_durch_ein_dornwald_ging.ly` | 4/4, 76 | 2½, Mittel |
+| Am Weihnachtsbaume die Lichter brennen | Musikpiraten `am_weihnachtsbaume_die_lichter_brennen.ly` | 3/4, 88 | 2½, Mittel |
+| Zu Bethlehem geboren | Musikpiraten `zu_bethlehem_geboren.ly` | 4/4, 88 | 2½, Mittel |
+| Joy to the World | christmas-carols (bbloomf) `014-Joy to the World.ly` | 2/4, 84 | 3, Fortgeschritten |
+| Hark! The Herald Angels Sing | christmas-carols (bbloomf) `018-Hark the Herald Angels Sing.ly` | 4/4, 96 | 2½, Mittel |
+| Deck the Halls | christmas-carols (bbloomf) `112-Deck the Hall.ly` | 4/4, 108 | 2½, Mittel |
+| God Rest Ye Merry, Gentlemen | christmas-carols (bbloomf) `052-God Rest You Merry, Gentlemen.ly` | 4/4, 100 | 2, Mittel |
+| The First Noel | christmas-carols (bbloomf) `016-The First Noel.ly` | 3/4, 96 | 2½, Mittel |
+| Good King Wenceslas | Mutopia `GoodKingWenceslas.mid` | 4/4, 100 | 2, Mittel |
+| Vom Himmel hoch, o Englein, kommt | Musikpiraten `vom_himmel_hoch_ihr_englein_kommt.ly` | 3/4, 96 | 2½, Mittel |
+| Was soll das bedeuten | Musikpiraten `was_soll_das_bedeuten.ly` | 3/4, 96 | 2½, Mittel |
+| Ich steh an deiner Krippe hier | Musikpiraten `ich_steh_an_deiner_krippe_hier-einstimmig.ly` | 4/4, 72 | 2, Mittel |
+| Als ich bei meinen Schafen wacht | Musikpiraten `als_ich_bei_meinen_schafen_wacht_.ly` | 4/4, 84 | 2, Mittel |
+| Es wird scho glei dumpa | Musikpiraten `es_wird_scho_glei_dumpa.ly` | 3/4, 84 | 2½, Mittel |
+| Joseph, lieber Joseph mein | Musikpiraten `joseph_lieber_joseph_mein.ly` | 6/8, 66 | 2, Mittel |
+| Aber Heidschi Bumbeidschi | Musikpiraten `aber_heidschi_bumbeidschi_schlaf_lange.ly` | 3/4, 84 | 2½, Mittel |
+| A, a, a, der Winter, der ist da | Musikpiraten `a_a_a_der_winter_der_ist_da.ly` | 4/4, 100 | 2, Mittel |
+| ABC, die Katze lief im Schnee | Musikpiraten `a_b_c_die_katze_lief_im_schnee.ly` | 2/4, 100 | 3, Fortgeschritten |
+| Am Brunnen vor dem Tore | music21-Korpus `essenFolksong/boehme20.abc#31` | 3/4, 72 | 2½, Mittel |
+| Heidenröslein | music21-Korpus `essenFolksong/boehme10.abc#85` | 2/4, 88 | 2½, Mittel |
+| Die Loreley | music21-Korpus `essenFolksong/boehme10.abc#92` | 6/8, 66 | 2, Mittel |
+| In einem kühlen Grunde | music21-Korpus `essenFolksong/boehme10.abc#378` | 6/8, 66 | 2, Mittel |
+| Du, du liegst mir im Herzen | music21-Korpus `essenFolksong/erk10.abc#631` | 3/8, 120 | 3, Fortgeschritten |
+| Wenn alle Brünnlein fließen | music21-Korpus `essenFolksong/erk10.abc#476` | 2/4, 96 | 2½, Mittel |
+| Ach, wie ist’s möglich dann | music21-Korpus `essenFolksong/erk10.abc#588` | 2/4, 84 | 2, Mittel |
+| Kein Feuer, keine Kohle | music21-Korpus `essenFolksong/erk10.abc#517` | 3/4, 84 | 2½, Mittel |
+| Es waren zwei Königskinder | music21-Korpus `essenFolksong/fink0.abc#468` | 6/8, 60 | 2, Mittel |
+| Ich bete an die Macht der Liebe (Bortnjanski) | music21-Korpus `essenFolksong/boehme20.abc#281` | 3/4, 72 | 2½, Mittel |
+| Rule, Britannia! (Arne) | music21-Korpus `airdsAirs/book3.abc#524` | 4/4, 92 | 3½, Fortgeschritten |
+| An der schönen blauen Donau (Strauß) | Mutopia `blue_danube.mid` | 3/4, 132 | 2½, Mittel |
+| Ave Maria (Bach/Gounod) | Mutopia `AveMaria.mid` | 4/4, 66 | 2, Mittel |
+| The Entertainer (Joplin) | Mutopia `entertainer.mid` | 2/4, 80 | 3, Fortgeschritten |
+| Guter Mond, du gehst so stille | music21-Korpus `essenFolksong/boehme10.abc#395` | 4/4, 80 | 2½, Mittel |
+| Sonate C-Dur KV 545, Anfang (Mozart) | Mutopia `K545-1.mid` | 4/4, 112 | 4, Schwer |
 
 ### Volle Fassungen (seit 0.11.0)
 
@@ -510,6 +586,9 @@ Ab 0.5.0 zählt die Version unter 1.0, weil die App noch nicht fertig ist. Die f
 1.0.0–1.3.0 heißen jetzt 0.1–0.4. Der interne Android-`versionCode` steigt trotzdem weiter (0.5.0 = 5),
 damit sich die neue APK über die alte installieren lässt.
 
+- **0.15.0** – Etappe 2 der bekannten Lieder: 50 Weihnachts-, Liebes- und Volkslieder und erste
+  Klassik-Themen, alle mit Melodie aus freier Quelle (Musikpiraten, christmas-carols, Essener
+  Sammlung, Aird, Mutopia); 505 eingebaute Stücke; Prüfungen unverändert (149).
 - **0.14.0** – Etappe 1 der bekannten Lieder: 50 Kinder-, Volks- und Weihnachtslieder (37 mit
   Melodie aus freier Quelle, 13 aus dem Gedächtnis), Begleitung automatisch aus der Melodie; 455
   eingebaute Stücke; 1 neue Prüfung (149). Abgleich der 20 bekannten Lieder von 0.x mit freien Quellen:

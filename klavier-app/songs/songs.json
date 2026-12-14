@@ -770,6 +770,13 @@
   "group": "leicht"
  },
  {
+  "file": "bk-ros-entsprungen.mid",
+  "title": "Es ist ein Ros entsprungen",
+  "origin": "bekannt",
+  "stars": 1.5,
+  "group": "leicht"
+ },
+ {
   "file": "voll-mel-fallende-lichter.mid",
   "title": "Fallende Lichter (voll)",
   "origin": "voll",
@@ -1312,6 +1319,132 @@
  {
   "file": "bk-michael-row.mid",
   "title": "Michael, Row the Boat Ashore",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-alle-jahre.mid",
+  "title": "Alle Jahre wieder",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-leise-rieselt.mid",
+  "title": "Leise rieselt der Schnee",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kinderlein.mid",
+  "title": "Ihr Kinderlein, kommet",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-suesser.mid",
+  "title": "Süßer die Glocken nie klingen",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-herbei.mid",
+  "title": "Herbei, o ihr Gläub’gen (O Come, All Ye Faithful)",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-vom-himmel-hoch.mid",
+  "title": "Vom Himmel hoch, da komm ich her",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-still-still.mid",
+  "title": "Still, still, still",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-god-rest.mid",
+  "title": "God Rest Ye Merry, Gentlemen",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-wenceslas.mid",
+  "title": "Good King Wenceslas",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-krippe.mid",
+  "title": "Ich steh an deiner Krippe hier",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-schafen.mid",
+  "title": "Als ich bei meinen Schafen wacht",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-joseph.mid",
+  "title": "Joseph, lieber Joseph mein",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-winter-da.mid",
+  "title": "A, a, a, der Winter, der ist da",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-loreley.mid",
+  "title": "Die Loreley",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kuehlen-grunde.mid",
+  "title": "In einem kühlen Grunde",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-ach-wie.mid",
+  "title": "Ach, wie ist’s möglich dann",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-koenigskinder.mid",
+  "title": "Es waren zwei Königskinder",
+  "origin": "bekannt",
+  "stars": 2,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-gounod-ave.mid",
+  "title": "Ave Maria (Bach/Gounod)",
   "origin": "bekannt",
   "stars": 2,
   "group": "mittel"
@@ -1889,6 +2022,181 @@
  {
   "file": "bk-drunken-sailor.mid",
   "title": "What Shall We Do with the Drunken Sailor",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kling-gloeckchen.mid",
+  "title": "Kling, Glöckchen, klingelingeling",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-froh-munter.mid",
+  "title": "Lasst uns froh und munter sein",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-morgen-kinder.mid",
+  "title": "Morgen, Kinder, wird’s was geben",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-macht-hoch.mid",
+  "title": "Macht hoch die Tür",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kommet-hirten.mid",
+  "title": "Kommet, ihr Hirten",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-schiff-geladen.mid",
+  "title": "Es kommt ein Schiff, geladen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-dulci-jubilo.mid",
+  "title": "In dulci jubilo",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-froehliche-weihnacht.mid",
+  "title": "Fröhliche Weihnacht überall",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-dornwald.mid",
+  "title": "Maria durch ein Dornwald ging",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-weihnachtsbaume.mid",
+  "title": "Am Weihnachtsbaume die Lichter brennen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-bethlehem.mid",
+  "title": "Zu Bethlehem geboren",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-hark.mid",
+  "title": "Hark! The Herald Angels Sing",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-deck.mid",
+  "title": "Deck the Halls",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-first-noel.mid",
+  "title": "The First Noel",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-englein.mid",
+  "title": "Vom Himmel hoch, o Englein, kommt",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-was-soll.mid",
+  "title": "Was soll das bedeuten",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-dumpa.mid",
+  "title": "Es wird scho glei dumpa",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-heidschi.mid",
+  "title": "Aber Heidschi Bumbeidschi",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-lindenbaum.mid",
+  "title": "Am Brunnen vor dem Tore",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-heidenroeslein.mid",
+  "title": "Heidenröslein",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-bruennlein.mid",
+  "title": "Wenn alle Brünnlein fließen",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-kein-feuer.mid",
+  "title": "Kein Feuer, keine Kohle",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-bete-an.mid",
+  "title": "Ich bete an die Macht der Liebe (Bortnjanski)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-blue-danube.mid",
+  "title": "An der schönen blauen Donau (Strauß)",
+  "origin": "bekannt",
+  "stars": 2.5,
+  "group": "mittel"
+ },
+ {
+  "file": "bk-guter-mond.mid",
+  "title": "Guter Mond, du gehst so stille",
   "origin": "bekannt",
   "stars": 2.5,
   "group": "mittel"
@@ -2708,6 +3016,34 @@
   "group": "fortgeschritten"
  },
  {
+  "file": "bk-joy.mid",
+  "title": "Joy to the World",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-abc-katze.mid",
+  "title": "ABC, die Katze lief im Schnee",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-du-du.mid",
+  "title": "Du, du liegst mir im Herzen",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
+  "file": "bk-entertainer.mid",
+  "title": "The Entertainer (Joplin)",
+  "origin": "bekannt",
+  "stars": 3,
+  "group": "fortgeschritten"
+ },
+ {
   "file": "voll-kanon-in-d.mid",
   "title": "Kanon in D (Pachelbel) (voll)",
   "origin": "voll",
@@ -3034,6 +3370,13 @@
   "group": "fortgeschritten"
  },
  {
+  "file": "bk-britannia.mid",
+  "title": "Rule, Britannia! (Arne)",
+  "origin": "bekannt",
+  "stars": 3.5,
+  "group": "fortgeschritten"
+ },
+ {
   "file": "sf-zinnsoldaten.mid",
   "title": "Zinnsoldaten",
   "origin": "fortgeschritten",
@@ -3128,6 +3471,13 @@
   "file": "st-trotz.mid",
   "title": "Trotz",
   "origin": "stimmung",
+  "stars": 4,
+  "group": "schwer"
+ },
+ {
+  "file": "bk-kv545.mid",
+  "title": "Sonate C-Dur KV 545, Anfang (Mozart)",
+  "origin": "bekannt",
   "stars": 4,
   "group": "schwer"
  },
