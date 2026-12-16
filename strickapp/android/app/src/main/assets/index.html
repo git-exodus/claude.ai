@@ -41,10 +41,27 @@ details.sec.done > summary { color: var(--ok); }
 .step.done .box { background: var(--ok); border-color: var(--ok); }
 .step.done .txt { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(0,0,0,.25); }
 
+/* drawings */
+.fig { font-size: 14px; margin: 14px 0 6px; color: var(--ink); }
+.fig-wrap { padding: 0 14px 12px; }
+.cap { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.map, .band, .round, .schema { width: 100%; height: auto; display: block; }
+.map { background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.where { display: flex; justify-content: center; }
+.where .map { width: 55%; max-width: 200px; }
+.pics { text-align: left; margin-bottom: 12px; }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 4px; }
+.scroll .chart { max-width: none; border: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.lg { display: inline-flex; align-items: center; gap: 5px; }
+.lg i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #a89b8c; display: inline-block; }
+.lg i.sym { background: #fff; }
+.lg i.sym.p { background: linear-gradient(#3b3530, #3b3530) center/8px 2px no-repeat #fff; }
+
 /* herringbone chart */
 .chart-wrap { padding: 0 14px 14px; }
 .chart-wrap p { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
-.chart { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.chart { height: auto; display: block; background: #fff; }
 
 /* round plan */
 .plan { list-style: none; margin: 0; padding: 0 10px 10px; max-height: 60vh; overflow: auto; }
@@ -89,6 +106,7 @@ form em { width: 26px; color: var(--muted); font-style: normal; font-size: 14px;
 .tabs button span { font-size: 12px; font-weight: 600; }
 .tabs button.on { color: var(--accent); }
 </style></head><body>
+<div id="defs"></div>
 <header class="top">
   <h1>Hundepulli Fischgrät</h1>
   <p class="sub">Strickanleitung nach deinem Vorbild</p>
@@ -114,6 +132,7 @@ form em { width: 26px; color: var(--muted); font-style: normal; font-size: 14px;
         <button id="c-prev" class="btn ghost" aria-label="Eine zurück">−</button>
         <button id="c-next" class="btn big">Erledigt ✓</button>
       </div>
+      <div id="c-pics" class="pics"></div>
       <label class="jump">Springen zu:
         <select id="c-jump"></select>
       </label>
@@ -525,7 +544,29 @@ const Pattern = (() => {
     const chart = [];
     for (let p = 1; p <= 8; p++) chart.push(panelSeq(p));
 
-    return { ok: errors.length === 0, errors, warnings, v, n, sections, plan, chart, total: { collar: N, final: sts } };
+    /** Stitch layout of one round/row, for the drawings. i <= 0: collar; 1..T: rounds/rows after the collar.
+     *  Returns the parts in knitting order: {key, n, off} (off = bound off in this row, not live),
+     *  plus cutA/cutB = sts already bound off at the start/end of the flat back by the rounding (after this row)
+     *  and hole = {at, n} when the leash hole is bound off in this row. */
+    function layout(i) {
+      if (i <= 0) return { parts: [{ key: 'collar', n: N }], cutA: 0, cutB: 0 };
+      const parts = [];
+      let cutA = 0, cutB = 0;
+      if (i <= legOff) {
+        const w = 1 + 2 * [...incW].filter(x => x <= i).length, g = 1 + 2 * [...incG].filter(x => x <= i).length;
+        const off = i === legOff;
+        parts.push({ key: 'S', n: S }, { key: 'W', n: w }, { key: 'S', n: S }, { key: 'G', n: g, off }, { key: 'B', n: B }, { key: 'G', n: g, off });
+      } else {
+        if (i <= flat1) parts.push({ key: 'P', n: P, off: i === flat1 });
+        parts.push({ key: 'X', n: X }, { key: 'B', n: B }, { key: 'X', n: X });
+        if (i >= rStart) for (let j = 0; j <= i - rStart && j < rounding.length - 1; j++) { if (j % 2) cutB += rounding[j]; else cutA += rounding[j]; }
+        if (i === T) { cutA = F; cutB = 0; }
+      }
+      const hole = i === hIdx ? { at: holeStart, n: H } : null;
+      return { parts, cutA, cutB, hole, flat: i >= flat1 };
+    }
+
+    return { ok: errors.length === 0, errors, warnings, v, n, sections, plan, chart, layout, total: { collar: N, final: sts } };
   }
 
   function fmt(x) { return String(x).replace('.', ','); }
@@ -534,6 +575,326 @@ const Pattern = (() => {
   return { DEFAULTS, FIELDS, compute, describe, stripRow, symmetricRib, spread };
 })();
 if (typeof module !== 'undefined') module.exports = Pattern;
+
+/* Drawings for the pattern, all as inline SVG strings, computed from Pattern.compute() so they follow
+ * the user's measurements:
+ *   schematic(r)      sweater seen from above (back) and from below (belly), with cm and stitch counts
+ *   map(r, cur, opt)  "Rundenkarte": every round unrolled, viewed from the outside, current round marked
+ *   band(r, i)        division of one round into its parts, in knitting order, with stitch markers
+ *   chart(r, row)     herringbone chart in standard notation (read right to left, row 1 at the bottom)
+ *   rounding(r)       stepped bind-offs of the rounded tail end
+ * Conventions follow printed patterns: empty square = knit, dash = purl. */
+const Draw = (() => {
+  'use strict';
+  const COL = {
+    collar: '#d8cfc2', S: '#c9d8e3', W: '#e7b394', G: '#e3cf8a', B: '#eee6da', P: '#c9d8e3', X: '#efe0ad',
+    off: '#c0392b', panel: '#b5a38d', line: '#8c7f72', ink: '#3b3530', muted: '#857a70', cur: '#b45f3c',
+  };
+  const SHORT = { S: 'Bauch', W: 'Keil', G: 'Seite', B: 'Rücken', P: 'Bauch', X: 'neu', F: 'Fischgrät' };
+  const NAME = { collar: 'Kragen', S: 'Bauchseite', W: 'Brustkeil', G: 'Seitenkeil', B: 'Rücken', P: 'Bauchteil', X: 'neu angeschlagen' };
+  const f1 = x => (Math.round(x * 10) / 10).toString().replace('.', ',');
+  const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+  // Shared SVG defs: arrow heads and the two diagonal hatchings of the herringbone strips.
+  const DEFS = '<defs>' +
+    '<marker id="ar" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L6,3 L0,6 Z" fill="' + COL.cur + '"/></marker>' +
+    '<pattern id="hA" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#efe7da"/><path d="M-1,7 L7,-1" stroke="' + COL.panel + '" stroke-width="1.6"/></pattern>' +
+    '<pattern id="hB" width="6" height="6" patternUnits="userSpaceOnUse"><rect width="6" height="6" fill="#efe7da"/><path d="M-1,-1 L7,7" stroke="' + COL.panel + '" stroke-width="1.6"/></pattern>' +
+    '<pattern id="offh" width="5" height="5" patternUnits="userSpaceOnUse"><rect width="5" height="5" fill="#f7d9d4"/><path d="M0,5 L5,0" stroke="' + COL.off + '" stroke-width="1"/></pattern>' +
+    '</defs>';
+
+  /** Dimension line with arrow heads and a label. vertical: label rotated beside the line. */
+  function dim(x1, y1, x2, y2, label, vertical) {
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2;
+    const t = vertical
+      ? '<text x="' + (mx - 5) + '" y="' + my + '" transform="rotate(-90 ' + (mx - 5) + ' ' + my + ')" text-anchor="middle">' + esc(label) + '</text>'
+      : '<text x="' + mx + '" y="' + (my - 4) + '" text-anchor="middle">' + esc(label) + '</text>';
+    return '<line x1="' + x1 + '" y1="' + y1 + '" x2="' + x2 + '" y2="' + y2 + '" stroke="' + COL.cur + '" stroke-width="1" marker-start="url(#ar)" marker-end="url(#ar)"/>' + t;
+  }
+
+  /** Herringbone panel as strips with alternating hatching (A and B), clipped to a rectangle. */
+  function panelRect(x, y, w, h, strips) {
+    let out = '<rect x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '" fill="#efe7da" stroke="' + COL.panel + '"/>';
+    const sw = w / strips;
+    for (let k = 0; k < strips; k++) {
+      out += '<rect x="' + (x + k * sw + 1) + '" y="' + (y + 1) + '" width="' + (sw - 2) + '" height="' + (h - 2) + '" fill="url(#' + (k % 2 ? 'hB' : 'hA') + ')"/>';
+    }
+    return out;
+  }
+
+  // ---------- 1. schematic: top and bottom view ----------
+  function schematic(r) {
+    const { v, n } = r;
+    const sc = v.stitches10 / 10, rc = v.rows10 / 10;
+    const s = Math.min(6, 150 / (v.chest / 2), 300 / (v.collar + v.back));   // px per cm
+    const top = 40, y1 = top + v.collar * s, y2 = y1 + v.neckToLeg * s;
+    const yB = y2 + v.legToBellyEnd * s;                                       // end of belly panel
+    const roundLen = (n.Er + 1) / rc + 2.5;                                    // rounding + rear rib edge
+    const yR = y1 + (v.back - roundLen) * s, yE = y1 + v.back * s;
+    const hn = v.neck / 4 * s, hc = v.chest / 4 * s;                          // half widths (flat = half circumference)
+    const yi = i => y1 + i / rc * s;                                           // y of round i after the collar
+
+    /** Outline of the body below the collar; full = with the rounded back end. */
+    const outline = (cx, toY) => {
+      const p = 'M' + (cx - hn) + ',' + y1 + ' C' + (cx - hn) + ',' + (y1 + (y2 - y1) * 0.6) + ' ' + (cx - hc) + ',' + (y2 - (y2 - y1) * 0.3) + ' ' + (cx - hc) + ',' + y2;
+      if (toY) return p + ' L' + (cx - hc) + ',' + toY + ' L' + (cx + hc) + ',' + toY + ' L' + (cx + hc) + ',' + y2 +
+        ' C' + (cx + hc) + ',' + (y2 - (y2 - y1) * 0.3) + ' ' + (cx + hn) + ',' + (y1 + (y2 - y1) * 0.6) + ' ' + (cx + hn) + ',' + y1 + ' Z';
+      return p + ' L' + (cx - hc) + ',' + yR + ' C' + (cx - hc) + ',' + (yE - (yE - yR) * 0.05) + ' ' + (cx - hc * 0.55) + ',' + yE + ' ' + cx + ',' + yE +
+        ' C' + (cx + hc * 0.55) + ',' + yE + ' ' + (cx + hc) + ',' + (yE - (yE - yR) * 0.05) + ' ' + (cx + hc) + ',' + yR +
+        ' L' + (cx + hc) + ',' + y2 + ' C' + (cx + hc) + ',' + (y2 - (y2 - y1) * 0.3) + ' ' + (cx + hn) + ',' + (y1 + (y2 - y1) * 0.6) + ' ' + (cx + hn) + ',' + y1 + ' Z';
+    };
+    const collar = cx => '<rect x="' + (cx - hn) + '" y="' + top + '" width="' + (2 * hn) + '" height="' + (y1 - top) + '" fill="' + COL.collar + '" stroke="' + COL.line + '"/>' +
+      ribLines(cx - hn, top, 2 * hn, y1 - top);
+
+    const ax = 34 + hc, bx = ax + 2 * hc + 46;                                 // centres of the two figures
+    const W = bx + hc + 30, H = yE + 34;
+    let o = '<svg class="schema" viewBox="0 0 ' + W + ' ' + H + '" font-size="10" fill="' + COL.ink + '">';
+
+    // --- top view (back) ---
+    o += '<text x="' + ax + '" y="14" text-anchor="middle" font-weight="700" font-size="12">Oberseite (Rücken)</text>';
+    o += collar(ax) + '<path d="' + outline(ax) + '" fill="' + COL.B + '" stroke="' + COL.line + '"/>';
+    const pw = Math.min(n.Pw / sc * s / 2 * 1.15, hc * 1.6);                   // panel width as seen from above
+    o += panelRect(ax - pw / 2, yi(n.fs), pw, yi(n.fe) - yi(n.fs), n.strips);
+    o += '<circle cx="' + ax + '" cy="' + yi(n.hIdx) + '" r="' + Math.max(4, n.H / sc * s / 4) + '" fill="#fff" stroke="' + COL.line + '" stroke-width="1.5"/>';
+    o += '<text x="' + ax + '" y="' + (yi(n.hIdx) - 9) + '" text-anchor="middle" font-size="9">Leinenloch</text>';
+    o += '<text x="' + ax + '" y="' + (yi(n.fe) + 11) + '" text-anchor="middle" font-size="9">Fischgrät-Feld</text>';
+    o += '<text x="' + ax + '" y="' + (yE - 6) + '" text-anchor="middle" font-size="9">Blende 2,5 cm</text>';
+    o += dim(ax - hc, yE + 22, ax + hc, yE + 22, 'Brust ' + f1(v.chest) + ' cm · ' + n.C + ' M');
+    o += dim(ax - hn, top - 8, ax + hn, top - 8, 'Hals ' + f1(v.neck) + ' cm · ' + n.N + ' M');
+    o += dim(ax + hc + 14, y1, ax + hc + 14, yE, 'Rückenlänge ' + f1(v.back) + ' cm', true);
+    o += dim(ax - hc - 12, top, ax - hc - 12, y1, 'Kragen ' + f1(v.collar), true);
+
+    // --- bottom view (belly) ---
+    o += '<text x="' + bx + '" y="14" text-anchor="middle" font-weight="700" font-size="12">Unterseite (Bauch)</text>';
+    o += '<path d="' + outline(bx) + '" fill="' + COL.collar + '" stroke="' + COL.line + '" stroke-dasharray="4 3"/>';   // back seen from inside
+    o += '<text x="' + bx + '" y="' + ((yB + yE) / 2 + 10) + '" text-anchor="middle" font-size="9" fill="' + COL.muted + '">offen: Rücken von innen</text>';
+    o += collar(bx) + '<path d="' + outline(bx, yB) + '" fill="' + COL.P + '" stroke="' + COL.line + '"/>';
+    const halfP = n.P / sc * s / 2, halfW = n.W / sc * s / 2;
+    o += '<path d="M' + bx + ',' + y1 + ' L' + (bx - halfW) + ',' + y2 + ' L' + (bx + halfW) + ',' + y2 + ' Z" fill="' + COL.W + '" stroke="' + COL.line + '"/>';
+    o += '<text x="' + bx + '" y="' + (y2 - 6) + '" text-anchor="middle" font-size="9">Brustkeil</text>';
+    // leg holes: horizontal slits at the leg line, at the sides of the belly panel
+    const lw = Math.min(n.L / sc * s, hc - halfP), lcx = halfP + lw / 2;
+    for (const sg of [-1, 1]) {
+      o += '<ellipse cx="' + (bx + sg * lcx) + '" cy="' + (y2 + 6) + '" rx="' + (lw / 2) + '" ry="7" fill="#fff" stroke="' + COL.ink + '" stroke-width="2"/>';
+    }
+    o += '<text x="' + (bx + lcx) + '" y="' + (y2 + 24) + '" text-anchor="middle" font-size="9">Beinloch</text>';
+    o += '<text x="' + bx + '" y="' + ((y2 + yB) / 2 + 2) + '" text-anchor="middle" font-size="9">Bauchteil</text>';
+    o += '<line x1="' + (bx - hc) + '" y1="' + yB + '" x2="' + (bx + hc) + '" y2="' + yB + '" stroke="' + COL.ink + '" stroke-width="2"/>';
+    o += '<text x="' + bx + '" y="' + (yB - 5) + '" text-anchor="middle" font-size="9">Bauchende (mit Blende)</text>';
+    o += dim(bx - halfP, (y2 + yB) / 2 + 14, bx + halfP, (y2 + yB) / 2 + 14, f1(v.chestWidth) + ' cm');
+    o += dim(bx + hc + 14, y1, bx + hc + 14, y2, f1(v.neckToLeg) + ' cm', true);
+    o += dim(bx + hc + 14, y2, bx + hc + 14, yB, f1(v.legToBellyEnd) + ' cm', true);
+    return o + '</svg>';
+  }
+
+  /** Thin vertical lines that suggest 2x2 rib. */
+  function ribLines(x, y, w, h) {
+    let o = '';
+    for (let k = 4; k < w; k += 4) o += '<line x1="' + (x + k) + '" y1="' + (y + 1) + '" x2="' + (x + k) + '" y2="' + (y + h - 1) + '" stroke="#bcb0a1" stroke-width=".6"/>';
+    return o;
+  }
+
+  // ---------- 2. round map: every round unrolled, seen from the outside ----------
+  /** Positions of the parts of row i, centred on the middle of the back, mirrored (view from outside,
+   *  knitting runs from right to left). Returns [{key, a, b, off}] in stitches, a < b. */
+  function rowSpans(r, i) {
+    const l = r.layout(i);
+    const total = l.parts.reduce((a, x) => a + x.n, 0);
+    let pos = 0, c0 = 0;
+    const segs = [];
+    for (const p of l.parts) {
+      if (p.key === 'B' && !c0) c0 = pos + p.n / 2;
+      segs.push({ key: p.key, a: pos, b: pos + p.n, off: !!p.off });
+      pos += p.n;
+    }
+    if (l.parts[0].key === 'collar') c0 = total / 2;
+    const out = [];
+    for (const sg of segs) {
+      let a = sg.a - c0, b = sg.b - c0;
+      // wrap the parts before the back half-way round so that the cut runs through the belly centre
+      if (b <= -total / 2) { a += total; b += total; }
+      else if (a < -total / 2) { out.push({ key: sg.key, a: a + total, b: total / 2, off: sg.off }); a = -total / 2; }
+      out.push({ key: sg.key, a, b, off: sg.off });
+    }
+    // rounding: bind-offs from the start (cutA) and the end (cutB) of the flat row
+    if (l.flat && (l.cutA || l.cutB)) {
+      const lo = -total / 2 + l.cutA, hi = total / 2 - l.cutB;
+      return out.map(sg => ({ ...sg, a: Math.max(sg.a, lo), b: Math.min(sg.b, hi) })).filter(sg => sg.b > sg.a)
+        .map(sg => ({ key: sg.key, a: -sg.b, b: -sg.a, off: sg.off }));
+    }
+    return out.map(sg => ({ key: sg.key, a: -sg.b, b: -sg.a, off: sg.off }));
+  }
+
+  function map(r, cur, opt) {
+    opt = opt || {};
+    const { v, n } = r;
+    const cw = 100 / v.stitches10, rh = 100 / v.rows10;          // size of a stitch in mm
+    const rows = [];                                              // [index, spans] for every collar round and body row
+    for (let k = 1; k <= n.K; k++) rows.push([k - n.K - 1, rowSpans(r, 0)]);
+    for (let i = 1; i <= n.T; i++) rows.push([i, rowSpans(r, i)]);
+    const maxHalf = Math.max(...rows.map(([, sp]) => Math.max(...sp.map(s => Math.max(-s.a, s.b)))));
+    const left = opt.small ? 8 : 92, cx = left + maxHalf * cw + 4;
+    const W = cx + maxHalf * cw + (opt.small ? 8 : 70), H = rows.length * rh + 30;
+    const y = k => 20 + k * rh;                                   // k = position in rows[]
+    let o = '<svg class="' + (opt.small ? 'map small' : 'map') + '" viewBox="0 0 ' + W + ' ' + H + '" font-size="' + (opt.small ? 14 : 10) + '" fill="' + COL.ink + '">';
+
+    // Merge rows with identical geometry into one rectangle per part.
+    let k = 0;
+    while (k < rows.length) {
+      const sig = JSON.stringify(rows[k][1]);
+      let e = k + 1;
+      while (e < rows.length && JSON.stringify(rows[e][1]) === sig && !rows[e][1].some(s => s.off)) e++;
+      for (const s of rows[k][1]) {
+        const fill = s.off ? 'url(#offh)' : COL[s.key];
+        o += '<rect x="' + (cx + s.a * cw) + '" y="' + y(k) + '" width="' + ((s.b - s.a) * cw) + '" height="' + ((e - k) * rh + 0.3) + '" fill="' + fill + '"' +
+          (s.off ? ' stroke="' + COL.off + '" stroke-width=".8"' : '') + '/>';
+      }
+      k = e;
+    }
+    // part borders = stitch markers: draw a thin line between neighbouring parts for every body row
+    let marks = '';
+    rows.forEach(([i, sp], kk) => {
+      if (i < 1) return;
+      sp.forEach((s, j) => { if (j) marks += 'M' + (cx + s.a * cw) + ',' + y(kk) + 'v' + rh; });
+    });
+    o += '<path d="' + marks + '" stroke="' + COL.line + '" stroke-width=".5" fill="none"/>';
+    // herringbone panel and leash hole
+    const row = i => n.K + i - 1;                                  // rows[] position of body index i
+    const pa = n.Pw / 2;
+    o += panelRect(cx - pa * cw, y(row(n.fs)), n.Pw * cw, (n.fe - n.fs + 1) * rh, n.strips);
+    o += '<ellipse cx="' + cx + '" cy="' + y(row(n.hIdx) + 1) + '" rx="' + (n.H * cw / 2) + '" ry="' + (rh * 1.2) + '" fill="#fff" stroke="' + COL.ink + '" stroke-width=".8"/>';
+    o += '<line x1="' + cx + '" y1="' + y(0) + '" x2="' + cx + '" y2="' + y(rows.length) + '" stroke="' + COL.muted + '" stroke-width=".5" stroke-dasharray="2 3"/>';
+
+    if (!opt.small) {
+      // section labels on the left, with their round numbers
+      const secs = [[0, n.K, 'Kragen', 'Rd 1–' + n.K], [row(1), row(n.Ar) + 1, 'Schulter', 'Rd 1–' + n.Ar], [row(n.legOff), row(n.legOn) + 1, 'Beinlöcher', 'Rd ' + n.legOff + '–' + n.legOn],
+        [row(n.legOn) + 1, row(n.flat1), 'Körper', 'bis Rd ' + (n.flat1 - 1)], [row(n.flat1), row(n.rStart), 'Rücken in Reihen', 'R 1–' + (n.rStart - n.flat1)],
+        [row(n.rStart), row(n.T) + 1, 'Rundung', 'R ' + (n.rStart - n.flat1 + 1) + '–' + (n.T - n.flat1 + 1)]];
+      for (const [a, b, name, sub] of secs) {
+        const ym = (y(a) + y(b)) / 2;
+        o += '<line x1="4" y1="' + y(a) + '" x2="' + (left - 6) + '" y2="' + y(a) + '" stroke="' + COL.line + '" stroke-width=".5"/>';
+        o += '<text x="6" y="' + (ym - 1) + '" font-weight="700">' + esc(name) + '</text><text x="6" y="' + (ym + 10) + '" fill="' + COL.muted + '" font-size="9">' + esc(sub) + '</text>';
+      }
+      o += '<text x="' + cx + '" y="12" text-anchor="middle" font-size="9" fill="' + COL.muted + '">Rückenmitte</text>';
+      o += '<text x="' + cx + '" y="' + (H - 6) + '" text-anchor="middle" font-size="9" fill="' + COL.muted + '">← Strickrichtung</text>';
+      o += '<text x="' + (cx - maxHalf * cw) + '" y="' + (H - 6) + '" font-size="9" fill="' + COL.muted + '">Bauchmitte</text>';
+      o += '<text x="' + (cx + maxHalf * cw) + '" y="' + (H - 6) + '" text-anchor="end" font-size="9" fill="' + COL.muted + '">Bauchmitte</text>';
+    }
+    // current round
+    if (cur !== undefined && cur !== null) {
+      const kk = cur < 1 ? n.K + cur : row(cur);                  // collar rounds are passed as -K..-1
+      const yy = y(kk) + rh / 2;
+      o += '<line x1="' + (opt.small ? 0 : left - 4) + '" y1="' + yy + '" x2="' + W + '" y2="' + yy + '" stroke="' + COL.cur + '" stroke-width="' + (opt.small ? 4 : 2) + '"/>';
+      if (!opt.small) o += '<text x="' + (W - 4) + '" y="' + (yy - 4) + '" text-anchor="end" fill="' + COL.cur + '" font-weight="700">du bist hier</text>';
+    }
+    return o + '</svg>';
+  }
+
+  /** Legend for the map and the band. */
+  function legend() {
+    const item = (fill, t) => '<span class="lg"><i style="background:' + fill + '"></i>' + t + '</span>';
+    return '<div class="legend">' + item(COL.collar, 'Kragen') + item(COL.S, 'Bauch') + item(COL.W, 'Brustkeil') + item(COL.G, 'Seitenkeil') +
+      item(COL.B, 'Rücken') + item(COL.X, 'neu angeschlagen') + item('repeating-linear-gradient(45deg,#efe7da 0 3px,#b5a38d 3px 5px)', 'Fischgrät') +
+      item('repeating-linear-gradient(45deg,#f7d9d4 0 3px,#c0392b 3px 4px)', 'abketten') + '</div>';
+  }
+
+  // ---------- 3. band: one round in knitting order ----------
+  function band(r, i) {
+    const { n } = r;
+    const l = r.layout(i);
+    const parts = [];
+    for (const p of l.parts) {
+      if (p.key === 'B' && i >= n.fs && i <= n.fe) {      // show the herringbone panel inside the back
+        parts.push({ key: 'B', n: n.pl, label: 'Rücken' }, { key: 'F', n: n.Pw, label: 'Fischgrät' }, { key: 'B', n: n.pr, label: 'Rücken' });
+      } else parts.push({ key: p.key, n: p.n, off: p.off, label: p.key === 'collar' ? 'Kragen 2 re, 2 li' : NAME[p.key] });
+    }
+    if (l.flat && (l.cutA || l.cutB)) { parts[0] = { ...parts[0], n: parts[0].n - l.cutA }; parts[parts.length - 1] = { ...parts[parts.length - 1], n: parts[parts.length - 1].n - l.cutB }; }
+    const live = parts.filter(p => p.n > 0);
+    // Width: proportional, but every part at least 34 px so the numbers stay readable.
+    const total = 340, minW = 34;
+    const raw = live.map(p => p.n), sum = raw.reduce((a, b) => a + b, 0);
+    let ws = raw.map(x => Math.max(minW, x / sum * total));
+    const k = total / ws.reduce((a, b) => a + b, 0); ws = ws.map(x => x * k);
+    let o = '<svg class="band" viewBox="0 0 ' + (total + 8) + ' 66" font-size="10" fill="' + COL.ink + '">';
+    o += '<text x="4" y="9" font-size="8.5" fill="' + COL.muted + '">' + (l.flat ? 'Reihenanfang (Hinreihe)' : 'Rundenbeginn') + ' → Strickrichtung →</text>';
+    let x = 4;
+    live.forEach((p, j) => {
+      const fill = p.off ? 'url(#offh)' : p.key === 'F' ? 'url(#hA)' : COL[p.key];
+      o += '<rect x="' + x + '" y="20" width="' + ws[j] + '" height="26" fill="' + fill + '" stroke="' + COL.line + '" stroke-width=".6"/>';
+      o += '<text x="' + (x + ws[j] / 2) + '" y="37" text-anchor="middle" font-weight="700">' + p.n + '</text>';
+      const name = p.off ? (ws[j] < 50 ? 'abk.' : 'abketten') : ws[j] < 60 ? (SHORT[p.key] || p.label) : p.label;
+      o += '<text x="' + (x + ws[j] / 2) + '" y="58" text-anchor="middle" font-size="8.5">' + esc(name) + '</text>';
+      if (j) o += '<path d="M' + x + ',19 l-3,-5 h6 Z" fill="' + COL.cur + '"/>';   // stitch marker
+      x += ws[j];
+    });
+    return o + '</svg>';
+  }
+
+  // ---------- 4. herringbone chart (standard notation) ----------
+  function chart(r, hlRow) {
+    const rows = r.chart, cols = rows[0].length, c = 13, left = 4, top = 26;
+    const W = left + cols * c + 26, H = top + 8 * c + 30;
+    let o = '<svg class="chart" viewBox="0 0 ' + W + ' ' + H + '" width="' + (W * 1.15) + '" font-size="9" fill="' + COL.ink + '">';
+    // strip labels: chart column x shows stitch (cols-1-x) in knitting order
+    for (let s = 0; s < r.n.strips; s++) {
+      const firstK = 1 + s * 9, xRight = left + (cols - 1 - firstK) * c + c, xLeft = xRight - 8 * c;
+      o += '<path d="M' + (xLeft + 1) + ',' + (top - 4) + ' v-4 h' + (8 * c - 2) + ' v4" fill="none" stroke="' + COL.muted + '"/>';
+      o += '<text x="' + (xLeft + 4 * c) + '" y="' + (top - 11) + '" text-anchor="middle" font-weight="700">Streifen ' + (s % 2 ? 'B' : 'A') + '</text>';
+    }
+    rows.forEach((row, ri) => {
+      const y = top + (7 - ri) * c;
+      row.forEach((st, k) => {
+        const x = left + (cols - 1 - k) * c;
+        const sep = (k % 9) === 0;
+        o += '<rect x="' + x + '" y="' + y + '" width="' + c + '" height="' + c + '" fill="' + (sep ? '#f3ede3' : '#fff') + '" stroke="#9c9084" stroke-width=".6"/>';
+        if (st === 'p') o += '<line x1="' + (x + 3) + '" y1="' + (y + c / 2) + '" x2="' + (x + c - 3) + '" y2="' + (y + c / 2) + '" stroke="' + COL.ink + '" stroke-width="1.6"/>';
+      });
+      if (hlRow === ri + 1) o += '<rect x="' + (left - 1) + '" y="' + (y - 1) + '" width="' + (cols * c + 2) + '" height="' + (c + 2) + '" fill="rgba(180,95,60,.22)" stroke="' + COL.cur + '" stroke-width="2"/>';
+      o += '<text x="' + (left + cols * c + 5) + '" y="' + (y + 9.5) + '"' + (hlRow === ri + 1 ? ' fill="' + COL.cur + '" font-weight="700"' : '') + '>' + (ri + 1) + '</text>';
+    });
+    // repeat bracket of 8 rows on the right side and the reading direction
+    o += '<text x="' + left + '" y="' + (top + 8 * c + 13) + '" fill="' + COL.muted + '">← jede Runde von rechts nach links lesen · Rundenbeginn des Felds rechts</text>';
+    o += '<text x="' + left + '" y="' + (top + 8 * c + 25) + '" fill="' + COL.muted + '">Reihe 1–8 wiederholen · grau hinterlegt = Trennmasche</text>';
+    return o + '</svg>';
+  }
+
+  function chartLegend() {
+    return '<div class="legend"><span class="lg"><i class="sym"></i>rechte M</span><span class="lg"><i class="sym p"></i>linke M</span>' +
+      '<span class="lg">Rückreihen: stricken, wie die M erscheinen</span></div>';
+  }
+
+  // ---------- 5. rounding: stepped bind-offs at the tail end ----------
+  function rounding(r) {
+    const { n } = r;
+    const before = 3, rowsN = n.Er + 1 + before, cw = 3.2, rh = 9, top = 16, cx = 200;
+    const W = 400, H = top + rowsN * rh + 22;
+    let o = '<svg class="round" viewBox="0 0 ' + W + ' ' + H + '" font-size="8.5" fill="' + COL.ink + '">';
+    let cutA = 0, cutB = 0;
+    for (let j = -before; j <= n.Er; j++) {
+      const off = j >= 0 ? n.rounding[j] : 0, rs = (n.rStart + j - n.flat1) % 2 === 0;   // right-side rows start at the right edge (view from outside)
+      const left = cx - (n.F / 2 - cutB) * cw, right = cx + (n.F / 2 - cutA) * cw;
+      const y = top + (j + before) * rh, last = j === n.Er;
+      o += '<rect x="' + left + '" y="' + y + '" width="' + (right - left) + '" height="' + rh + '" fill="' + (last ? '#f7d9d4' : COL.B) + '" stroke="' + COL.line + '" stroke-width=".4"/>';
+      if (off && !last) {
+        const xa = rs ? right - off * cw : left;
+        o += '<rect x="' + xa + '" y="' + y + '" width="' + (off * cw) + '" height="' + rh + '" fill="url(#offh)" stroke="' + COL.off + '" stroke-width=".6"/>';
+        o += '<text x="' + (rs ? right + 4 : left - 4) + '" y="' + (y + 7) + '" text-anchor="' + (rs ? 'start' : 'end') + '" fill="' + COL.off + '">' + off + '</text>';
+        if (rs) cutA += off; else cutB += off;
+      }
+      if (last) o += '<text x="' + cx + '" y="' + (y + 7) + '" text-anchor="middle" fill="' + COL.off + '">letzte Reihe: alle ' + off + ' M abketten</text>';
+      o += '<text x="4" y="' + (y + 7) + '" fill="' + COL.muted + '">R ' + (n.rStart + j - n.flat1 + 1) + '</text>';
+    }
+    o += '<text x="' + cx + '" y="10" text-anchor="middle" fill="' + COL.muted + '">Ansicht von außen · rot = am Reihenanfang abketten (Zahl = Maschen)</text>';
+    o += '<text x="' + cx + '" y="' + (H - 6) + '" text-anchor="middle" fill="' + COL.muted + '">Hinreihen beginnen rechts, Rückreihen links</text>';
+    return o + '</svg>';
+  }
+
+  /** One hidden SVG with the shared defs; must be in the page once (not display:none, or patterns break). */
+  const defs = () => '<svg width="0" height="0" style="position:absolute" aria-hidden="true">' + DEFS + '</svg>';
+
+  return { defs, schematic, map, band, chart, chartLegend, legend, rounding, rowSpans };
+})();
+if (typeof module !== 'undefined') module.exports = Draw;
 
 /* App shell: renders the pattern from Pattern.compute(), keeps ticks, counter position and
  * measurements in localStorage, and handles the three tabs (Anleitung, Zähler, Maße). */
@@ -580,49 +941,31 @@ if (typeof module !== 'undefined') module.exports = Pattern;
     });
   }
 
-  // ----- schematic drawing of the sweater (top view) -----
-  function schema(v, n) {
-    const W = 340, s = 220 / (v.collar + v.back);           // px per cm along the length
-    const neckW = v.neck / 2 * 3.2, chestW = v.chest / 2 * 3.2;
-    const x0 = 40, cx = x0 + v.collar * s, lx = cx + v.neckToLeg * s, bx = lx + v.legToBellyEnd * s, ex = x0 + (v.collar + v.back) * s;
-    const hc = Math.min(neckW, 70) / 2, hb = Math.min(chestW, 140) / 2, mid = 44 + hb, H = mid + hb + 34;
-    const body = 'M' + cx + ',' + (mid - hc * 1.1) + ' C' + (lx - 10) + ',' + (mid - hb) + ' ' + (lx) + ',' + (mid - hb) + ' ' + (bx) + ',' + (mid - hb) +
-      ' L' + (ex - 30) + ',' + (mid - hb) + ' Q' + ex + ',' + (mid - hb) + ' ' + ex + ',' + mid + ' Q' + ex + ',' + (mid + hb) + ' ' + (ex - 30) + ',' + (mid + hb) +
-      ' L' + bx + ',' + (mid + hb) + ' C' + lx + ',' + (mid + hb) + ' ' + (lx - 10) + ',' + (mid + hb) + ' ' + cx + ',' + (mid + hc * 1.1) + ' Z';
-    const dim = (xa, xb, y, t) => '<line x1="' + xa + '" y1="' + y + '" x2="' + xb + '" y2="' + y + '" stroke="#b45f3c" stroke-width="1.2" marker-start="url(#a)" marker-end="url(#a)"/>' +
-      '<text x="' + (xa + xb) / 2 + '" y="' + (y - 4) + '" text-anchor="middle">' + t + '</text>';
-    const pw = (n.Pw / n.B) * hb * 2 * 0.9;
-    return '<svg class="schema" viewBox="0 0 ' + W + ' ' + H + '" font-size="10" fill="#3b3530">' +
-      '<defs><marker id="a" viewBox="0 0 6 6" refX="3" refY="3" markerWidth="5" markerHeight="5" orient="auto-start-reverse"><path d="M0,0 L6,3 L0,6 Z" fill="#b45f3c"/></marker>' +
-      '<pattern id="hb" width="8" height="8" patternUnits="userSpaceOnUse"><path d="M0,8 L8,0" stroke="#c9bcae" stroke-width="1.6"/></pattern></defs>' +
-      '<rect x="' + x0 + '" y="' + (mid - hc) + '" width="' + (cx - x0) + '" height="' + (hc * 2) + '" rx="4" fill="#ece4d8" stroke="#a89b8c"/>' +
-      '<path d="' + body + '" fill="#f1ebe2" stroke="#a89b8c"/>' +
-      '<rect x="' + (cx + (v.neckToLeg - 3) * s) + '" y="' + (mid - pw / 2) + '" width="' + ((v.back - v.neckToLeg + 3 - 0.2 * v.back - 2.5) * s) + '" height="' + pw + '" fill="url(#hb)" stroke="#c9bcae"/>' +
-      '<circle cx="' + (lx + 2 * s + 6) + '" cy="' + mid + '" r="5" fill="#fff" stroke="#a89b8c"/>' +
-      '<line x1="' + lx + '" y1="' + (mid - hb) + '" x2="' + (lx + v.legHole * s * 0.6) + '" y2="' + (mid - hb) + '" stroke="#3b3530" stroke-width="3"/>' +
-      '<line x1="' + lx + '" y1="' + (mid + hb) + '" x2="' + (lx + v.legHole * s * 0.6) + '" y2="' + (mid + hb) + '" stroke="#3b3530" stroke-width="3"/>' +
-      dim(x0, cx, 14, 'Kragen ' + fmt(v.collar)) + dim(cx, lx, 28, fmt(v.neckToLeg)) + dim(lx, bx, 14, fmt(v.legToBellyEnd) + ' Bauch') +
-      dim(cx, ex, H - 8, 'Rückenlänge ' + fmt(v.back) + ' cm') +
-      '<text x="' + (lx + 2) + '" y="' + (mid - hb - 6) + '">Beinloch</text>' +
-      '<text x="' + (lx + 2 * s + 6) + '" y="' + (mid + 16) + '" text-anchor="middle">Leinenloch</text>' +
-      '<text x="' + ((lx + ex) / 2 + 20) + '" y="' + (mid - pw / 2 - 4) + '" text-anchor="middle">Fischgrät-Feld</text>' +
-      '</svg>';
+  /** Pictures shown under the steps of a section. */
+  function figures(id) {
+    if (!pat.ok) return '';   // no drawings while the measurements do not fit together
+    const n = pat.n, fig = (title, svg, cap) => '<div class="fig-wrap"><h3 class="fig">' + title + '</h3>' + svg + (cap ? '<p class="cap">' + cap + '</p>' : '') + '</div>';
+    switch (id) {
+      case 'setup': return fig('Einteilung der Runde', Draw.band(pat, 1), 'Zahlen = Maschen. Die roten Fähnchen sind die Maschenmarkierer. Gestrickt wird von links nach rechts in diesem Bild, beginnend am Rundenbeginn (Bauch).') + Draw.legend();
+      case 'shoulder': return fig('Runde 1 (Anfang)', Draw.band(pat, 1)) + fig('Runde ' + n.Ar + ' (nach allen Zunahmen)', Draw.band(pat, n.Ar),
+        'Brustkeil und Seitenkeile sind gewachsen, Bauchseiten und Rücken bleiben gleich breit.');
+      case 'herring': return '<div class="fig-wrap"><h3 class="fig">Strickschrift Fischgrät-Feld (' + n.Pw + ' M)</h3><div class="scroll">' + Draw.chart(pat) + '</div>' + Draw.chartLegend() +
+        '<p class="cap">Standard-Strickschrift: jede Runde von rechts nach links lesen, Reihe 1 unten. Leeres Kästchen = rechte M, Strich = linke M. Die schrägen Rippen wandern alle 2 Reihen um 1 M, in Streifen A nach links, in Streifen B nach rechts: so entsteht das Fischgrät.</p></div>';
+      case 'legs': return fig('Rd ' + n.legOff + ': Beinlöcher abketten', Draw.band(pat, n.legOff)) + fig('Rd ' + n.legOn + ': neue Maschen über den Beinlöchern', Draw.band(pat, n.legOn));
+      case 'body': return fig('Runde im Körper', Draw.band(pat, n.legOn + 2), 'Ab hier bleibt die Einteilung gleich bis zum Bauchende.');
+      case 'flat': return fig('Reihe 1: Bauchteil abketten', Draw.band(pat, n.flat1)) + fig('Ab Reihe 2: nur noch der Rücken', Draw.band(pat, n.flat1 + 1));
+      case 'round': return fig('Rundung hinten', Draw.rounding(pat), 'Jeder Balken ist eine Reihe. Rot und die Zahl daneben: so viele M am Anfang der Reihe abketten.');
+      default: return '';
+    }
   }
 
-  // ----- herringbone chart: one cell per stitch, 8 pattern rows; row 1 at the bottom -----
-  function chartSvg(chart) {
-    const cols = chart[0].length, cell = 9, w = cols * cell + 24, h = 8 * cell + 2;
-    let out = '<svg class="chart" viewBox="0 0 ' + w + ' ' + h + '">';
-    chart.forEach((row, r) => {
-      const y = (7 - r) * cell + 1;
-      out += '<text x="2" y="' + (y + 7.5) + '" font-size="7" fill="#857a70">' + (r + 1) + '</text>';
-      row.forEach((st, c) => {
-        // Written left to right in knitting order (as in the text instructions).
-        const x = 14 + c * cell;
-        out += '<rect x="' + x + '" y="' + y + '" width="' + cell + '" height="' + cell + '" fill="' + (st === 'k' ? '#fffdf9' : '#6d625a') + '" stroke="#e4dbcf" stroke-width=".5"/>';
-      });
-    });
-    return out + '</svg>';
+  /** Map position of the counter: collar rounds as -K..-1, body rows as 1..T, nothing for finishing. */
+  function curIndex() {
+    const p = steps[state.pos];
+    if (!p) return null;
+    if (p.idx) return p.idx;
+    if (p.id[0] === 'K') return Number(p.id.slice(1)) - 1 - pat.n.K;
+    return null;
   }
 
   // ----- Anleitung tab -----
@@ -636,7 +979,8 @@ if (typeof module !== 'undefined') module.exports = Pattern;
       '<div><b>' + n.C + ' M</b><span>Brustumfang (≈ ' + fmt(v.chest) + ' cm)</span></div>' +
       '<div><b>' + fmt(v.back) + ' cm</b><span>Rückenlänge</span></div>' +
       '<div><b>≈ ' + n.grams + ' g</b><span>Wolle, Nadel ' + fmt(v.needle) + ' mm</span></div>' +
-      '</div>' + schema(v, n) + warn;
+      '</div>' + warn + (!pat.ok ? '' : '<h3 class="fig">Schnittzeichnung</h3>' + Draw.schematic(pat) +
+      '<p class="cap">Maße in cm, Maschenzahlen in M. Oberseite: der Rücken mit Fischgrät-Feld und Leinenloch. Unterseite: der Brustkeil läuft vom Kragen bis zwischen die Vorderbeine; hinter dem Bauchende ist der Pulli unten offen.</p>');
 
     const html = pat.sections.map(sec => {
       const doneCount = sec.steps.filter((_, i) => state.done[sec.id + ':' + i]).length;
@@ -646,16 +990,20 @@ if (typeof module !== 'undefined') module.exports = Pattern;
         const id = sec.id + ':' + i, d = state.done[id];
         return '<li class="step' + (d ? ' done' : '') + '" data-step="' + id + '"><span class="box">' + (d ? '✓' : '') + '</span><span class="txt">' + esc(t) + '</span></li>';
       }).join('') + '</ul>';
-      if (sec.id === 'herring') body += '<div class="chart-wrap">' + chartSvg(pat.chart) + '<p>Diagramm des ganzen Feldes (' + n.Pw + ' M), Musterreihe 1 unten. Hell = rechte M, dunkel = linke M. Von links nach rechts gelesen, in der Reihenfolge, in der du strickst.</p></div>';
+      body += figures(sec.id);
       return '<details class="sec' + (all ? ' done' : '') + '" data-sec="' + sec.id + '"' + open + '><summary><span class="chev">›</span>' + esc(sec.title) +
         '<span class="count">' + doneCount + '/' + sec.steps.length + '</span></summary>' + body + '</details>';
     }).join('');
+    // Round map (all rounds unrolled) before the round plan.
+    const mapHtml = !pat.ok ? '' : '<details class="sec" data-sec="map"' + (state.open.map ? ' open' : '') + '><summary><span class="chev">›</span>Rundenkarte (alle Runden als Bild)</summary>' +
+      '<div class="fig-wrap">' + Draw.map(pat, curIndex()) + Draw.legend() +
+      '<p class="cap">Der ganze Pulli aufgeschnitten an der Bauchmitte und flach ausgebreitet, von außen gesehen. Oben der Kragen, unten das Schwanzende. Jede Zeile ist eine Runde bzw. Reihe, die Breite ist die Maschenzahl. Man sieht, wie Brustkeil und Seitenkeile wachsen, wo die Beinlöcher abgekettet werden und wie der Rücken ab dem Bauchende allein weiterläuft. Die dünnen Linien zwischen den Teilen sind die Maschenmarkierer.</p></div></details>';
     // Full round plan as the last, collapsible section.
     const planHtml = '<details class="sec" data-sec="plan"' + (state.open.plan ? ' open' : '') + '><summary><span class="chev">›</span>Rundenplan (alle ' + steps.length + ' Schritte)<span class="count">' +
       Math.min(state.pos, steps.length) + '/' + steps.length + '</span></summary><ul class="plan">' +
       steps.map((p, i) => '<li class="' + (i === state.pos ? 'cur' : i < state.pos ? 'past' : '') + '"><b>' + esc(p.part + ' · ' + p.label) + '</b>' + esc(p.text) + (p.sts ? ' <i>(' + p.sts + ' M)</i>' : '') + '</li>').join('') +
       '</ul></details>';
-    $('#sections').innerHTML = html + planHtml;
+    $('#sections').innerHTML = html + mapHtml + planHtml;
   }
 
   // ----- Zähler tab -----
@@ -670,6 +1018,16 @@ if (typeof module !== 'undefined') module.exports = Pattern;
     $('#c-text').textContent = done ? 'Alle Schritte sind abgehakt. Viel Freude damit!' : p.text;
     $('#c-sts').textContent = done || !p.sts ? '' : 'Danach auf der Nadel: ' + p.sts + ' M';
     $('#c-next').disabled = done;
+    // Pictures for the current step: division of the round, where am I, chart row.
+    let pics = '';
+    const ci = done ? null : curIndex();
+    if (ci !== null && pat.ok) {
+      pics += '<h3 class="fig">So ist die ' + (p.flat ? 'Reihe' : 'Runde') + ' eingeteilt</h3>' + Draw.band(pat, ci < 1 ? 0 : ci);
+      const m = /Fischgrät-Musterreihe (\d)/.exec(p.label);
+      if (m) pics += '<h3 class="fig">Fischgrät: Reihe ' + m[1] + ' der Strickschrift</h3><div class="scroll">' + Draw.chart(pat, Number(m[1])) + '</div>';
+      pics += '<h3 class="fig">Wo bin ich?</h3><div class="where">' + Draw.map(pat, ci, { small: true }) + '</div>';
+    }
+    $('#c-pics').innerHTML = pics;
     $('#c-prev').disabled = state.pos === 0;
     $('#c-next-list').innerHTML = steps.slice(state.pos + 1, state.pos + 4)
       .map(q => '<div class="next-item"><b>' + esc(q.label) + '</b>' + esc(q.text) + '</div>').join('');
@@ -681,6 +1039,7 @@ if (typeof module !== 'undefined') module.exports = Pattern;
   }
 
   function recompute() {
+    if (!$('#defs').innerHTML) $('#defs').innerHTML = Draw.defs();
     pat = Pattern.compute(state.input);
     const errBox = $('#errors');
     errBox.hidden = !pat.errors.length;

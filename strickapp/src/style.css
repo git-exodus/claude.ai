@@ -40,10 +40,27 @@ details.sec.done > summary { color: var(--ok); }
 .step.done .box { background: var(--ok); border-color: var(--ok); }
 .step.done .txt { color: var(--muted); text-decoration: line-through; text-decoration-color: rgba(0,0,0,.25); }
 
+/* drawings */
+.fig { font-size: 14px; margin: 14px 0 6px; color: var(--ink); }
+.fig-wrap { padding: 0 14px 12px; }
+.cap { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
+.map, .band, .round, .schema { width: 100%; height: auto; display: block; }
+.map { background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.where { display: flex; justify-content: center; }
+.where .map { width: 55%; max-width: 200px; }
+.pics { text-align: left; margin-bottom: 12px; }
+.scroll { overflow-x: auto; -webkit-overflow-scrolling: touch; background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 4px; }
+.scroll .chart { max-width: none; border: 0; }
+.legend { display: flex; flex-wrap: wrap; gap: 4px 12px; font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+.lg { display: inline-flex; align-items: center; gap: 5px; }
+.lg i { width: 14px; height: 14px; border-radius: 3px; border: 1px solid #a89b8c; display: inline-block; }
+.lg i.sym { background: #fff; }
+.lg i.sym.p { background: linear-gradient(#3b3530, #3b3530) center/8px 2px no-repeat #fff; }
+
 /* herringbone chart */
 .chart-wrap { padding: 0 14px 14px; }
 .chart-wrap p { font-size: 13px; color: var(--muted); margin: 6px 0 0; }
-.chart { width: 100%; height: auto; display: block; background: #fff; border: 1px solid var(--line); border-radius: 8px; }
+.chart { height: auto; display: block; background: #fff; }
 
 /* round plan */
 .plan { list-style: none; margin: 0; padding: 0 10px 10px; max-height: 60vh; overflow: auto; }

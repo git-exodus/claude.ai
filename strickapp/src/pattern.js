@@ -381,7 +381,29 @@ const Pattern = (() => {
     const chart = [];
     for (let p = 1; p <= 8; p++) chart.push(panelSeq(p));
 
-    return { ok: errors.length === 0, errors, warnings, v, n, sections, plan, chart, total: { collar: N, final: sts } };
+    /** Stitch layout of one round/row, for the drawings. i <= 0: collar; 1..T: rounds/rows after the collar.
+     *  Returns the parts in knitting order: {key, n, off} (off = bound off in this row, not live),
+     *  plus cutA/cutB = sts already bound off at the start/end of the flat back by the rounding (after this row)
+     *  and hole = {at, n} when the leash hole is bound off in this row. */
+    function layout(i) {
+      if (i <= 0) return { parts: [{ key: 'collar', n: N }], cutA: 0, cutB: 0 };
+      const parts = [];
+      let cutA = 0, cutB = 0;
+      if (i <= legOff) {
+        const w = 1 + 2 * [...incW].filter(x => x <= i).length, g = 1 + 2 * [...incG].filter(x => x <= i).length;
+        const off = i === legOff;
+        parts.push({ key: 'S', n: S }, { key: 'W', n: w }, { key: 'S', n: S }, { key: 'G', n: g, off }, { key: 'B', n: B }, { key: 'G', n: g, off });
+      } else {
+        if (i <= flat1) parts.push({ key: 'P', n: P, off: i === flat1 });
+        parts.push({ key: 'X', n: X }, { key: 'B', n: B }, { key: 'X', n: X });
+        if (i >= rStart) for (let j = 0; j <= i - rStart && j < rounding.length - 1; j++) { if (j % 2) cutB += rounding[j]; else cutA += rounding[j]; }
+        if (i === T) { cutA = F; cutB = 0; }
+      }
+      const hole = i === hIdx ? { at: holeStart, n: H } : null;
+      return { parts, cutA, cutB, hole, flat: i >= flat1 };
+    }
+
+    return { ok: errors.length === 0, errors, warnings, v, n, sections, plan, chart, layout, total: { collar: N, final: sts } };
   }
 
   function fmt(x) { return String(x).replace('.', ','); }

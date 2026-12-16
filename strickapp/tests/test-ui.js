@@ -23,10 +23,14 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log('FAIL: ' + m); }
   // Pattern tab
   ok(await page.locator('#summary .facts').count() === 1, 'summary shown');
   ok((await page.textContent('#summary')).includes('84 M'), 'collar cast-on 84 M in summary');
-  ok(await page.locator('details.sec').count() === 12, 'basics + 10 sections + round plan');
+  ok(await page.locator('details.sec').count() === 13, 'basics + 10 sections + round map + round plan');
+  ok(await page.locator('#summary svg.schema').count() === 1, 'schematic drawn');
   await shot('1-anleitung');
   await page.click('details[data-sec="herring"] > summary');
-  ok(await page.locator('.chart rect').count() === 37 * 8, 'chart has 37 x 8 cells');
+  ok(await page.locator('details[data-sec="herring"] .chart rect').count() === 37 * 8, 'chart has 37 x 8 cells');
+  ok(await page.locator('details[data-sec="herring"] .chart line').count() === 4 * 4 * 8, 'half of the strip cells are purl (dash), separators knit');
+  ok(await page.locator('details[data-sec="setup"] svg.band').count() === 1, 'round division drawn');
+  ok(await page.locator('details[data-sec="round"] svg.round').count() === 1, 'rounding drawn');
   await page.locator('details[data-sec="herring"]').scrollIntoViewIfNeeded();
   await shot('2-fischgraet');
   await page.click('details[data-sec="herring"] .step >> nth=0');
@@ -44,6 +48,8 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log('FAIL: ' + m); }
   await page.click('#c-next');
   await page.selectOption('#c-jump', { label: 'Beinlöcher (Schritt 89)' });
   ok((await page.textContent('#c-text')).includes('19 M abketten'), 'jump to leg holes');
+  ok(await page.locator('#c-pics svg.band').count() === 1 && await page.locator('#c-pics svg.map').count() === 1, 'counter shows band and map');
+  ok(await page.locator('#c-pics .chart').count() === 1, 'counter shows chart in a panel round');
   await shot('3-zaehler');
 
   // Form tab
@@ -56,6 +62,7 @@ const ok = (c, m) => { checks++; if (!c) { fails++; console.log('FAIL: ' + m); }
   await page.click('.tabs button[data-tab="size"]');
   await page.fill('input[name="chest"]', '20');
   ok(await page.isVisible('#errors'), 'bad value shows an error');
+  ok(await page.locator('svg.schema, svg.map, svg.band').count() === 0, 'no drawings with bad values');
   await page.fill('input[name="chest"]', '47');
   ok(!(await page.isVisible('#errors')), 'error gone again');
 

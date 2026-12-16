@@ -3,6 +3,7 @@
 'use strict';
 const path = require('path');
 const Pattern = require(path.join(__dirname, '..', 'src', 'pattern.js'));
+const Draw = require(path.join(__dirname, '..', 'src', 'draw.js'));
 
 let checks = 0, fails = 0;
 function ok(cond, msg) { checks++; if (!cond) { fails++; if (fails <= 40) console.log('FAIL: ' + msg); } }
@@ -106,6 +107,20 @@ function checkPattern(input, tag) {
     ok(a2 === (a + a).slice(7, 15) && b2 === (b + b).slice(1, 9), tag + ': diagonal shift A/B');
   }
   ok(r.chart.every(row => row.length === n.Pw), tag + ': chart width');
+
+  // --- drawing layout matches the plan ---
+  for (const p of body) {
+    const l = r.layout(p.idx);
+    const live = l.parts.filter(x => !x.off).reduce((a, x) => a + x.n, 0) - l.cutA - l.cutB - (l.hole ? l.hole.n : 0);
+    ok(live === p.sts, tag + ': layout row ' + p.idx + ' has ' + live + ' M, plan ' + p.sts);
+  }
+  ok(r.layout(0).parts[0].n === n.N, tag + ': layout collar');
+
+  // --- drawings: no negative sizes, no NaN, for every round ---
+  const svgs = [Draw.schematic(r), Draw.map(r, 1), Draw.map(r, n.T, { small: true }), Draw.rounding(r), Draw.chart(r, 3)];
+  for (let i = 0; i <= n.T; i++) svgs.push(Draw.band(r, i));
+  const badSvg = svgs.findIndex(t => /NaN|undefined|Infinity|(width|height|rx|ry|r)="-/.test(t));
+  ok(badSvg < 0, tag + ': drawing ' + badSvg + ' is broken');
 
   // --- no broken text ---
   const all = JSON.stringify(r.sections) + JSON.stringify(r.plan);
