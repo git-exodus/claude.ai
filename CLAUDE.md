@@ -1,7 +1,8 @@
 # CLAUDE.md
 
-Dieses Repository enthält das Handyspiel **Burgwacht** (Ordner `burgwacht/`) und Sicherungskopien
-früherer Versionen (Ordner `Backup/`).
+Dieses Repository enthält das Handyspiel **Burgwacht** (Ordner `burgwacht/`), Sicherungskopien
+früherer Versionen (Ordner `Backup/`) und die Strick-App **Hundepulli Fischgrät** (Ordner `strickapp/`,
+eigene `strickapp/README.md`; die Schritte unten gelten dort sinngemäß, ohne Artefakt-Link).
 
 **Lies vor jeder Arbeit `burgwacht/README.md` vollständig.** Dort stehen Aufbau, Bauen, Ausliefern,
 alle Spielwerte, Tests und Fallstricke. Diese Datei fasst nur die Regeln zusammen, die nie vergessen
