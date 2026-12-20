@@ -1,0 +1,1388 @@
+<!doctype html><html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no"><title>ABC-Finger</title>
+<style>
+/* ABC-Finger – all styles. Bright, rounded, big touch targets for small fingers. */
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body {
+  font-family: system-ui, 'Segoe UI', Roboto, sans-serif;
+  background: linear-gradient(170deg, #fff6d8 0%, #ffe3ec 45%, #dff1ff 100%);
+  color: #2e3350;
+  user-select: none; -webkit-user-select: none;
+  touch-action: manipulation;
+}
+button { font: inherit; color: inherit; border: 0; cursor: pointer; }
+[hidden] { display: none !important; }
+
+#app { position: fixed; inset: 0; display: flex; flex-direction: column; }
+.screen { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 12px 14px 16px; }
+.glyph { display: block; overflow: visible; }
+
+/* ---------- home ---------- */
+#home { align-items: center; justify-content: center; gap: 22px; position: relative; }
+.home-title { margin-bottom: 4px; animation: bob 3s ease-in-out infinite; }
+.card {
+  width: min(92vw, 420px); min-height: 150px; border-radius: 30px;
+  display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto;
+  align-items: center; padding: 18px 22px; text-align: left;
+  box-shadow: 0 8px 0 rgba(0,0,0,.12), 0 14px 28px rgba(0,0,0,.12);
+  transition: transform .1s;
+}
+.card:active { transform: translateY(5px); box-shadow: 0 3px 0 rgba(0,0,0,.12); }
+.card-trace { background: linear-gradient(135deg, #ffd166, #ff9f68); }
+.card-gap { background: linear-gradient(135deg, #8ee3c8, #6ab8ff); }
+.card-icon { grid-row: 1; grid-column: 1; }
+.card-emoji-big { font-size: 64px; line-height: 1; }
+.card-emoji { grid-row: 1; grid-column: 2; font-size: 54px; }
+.card-label { grid-row: 2; grid-column: 1 / 3; font-weight: 800; font-size: 20px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.15); }
+
+.corner {
+  position: absolute; top: 12px; right: 12px; width: 52px; height: 52px; border-radius: 50%;
+  background: rgba(255,255,255,.7); font-size: 26px; display: grid; place-items: center;
+}
+.corner .ring { position: absolute; inset: 0; border-radius: 50%; border: 4px solid transparent; }
+.corner.holding .ring { border-color: #ff9f1c; animation: hold 1.2s linear forwards; }
+@keyframes hold { from { clip-path: inset(0 0 100% 0); } to { clip-path: inset(0 0 0 0); } }
+
+/* ---------- bars and round buttons ---------- */
+.bar { display: flex; align-items: center; justify-content: space-between; gap: 10px; min-height: 64px; }
+.bar-title { font-size: 34px; }
+.round {
+  width: 58px; height: 58px; flex: none; border-radius: 50%; background: #fff; font-size: 26px;
+  display: grid; place-items: center; box-shadow: 0 4px 0 rgba(0,0,0,.1);
+}
+.round:active { transform: translateY(3px); box-shadow: 0 1px 0 rgba(0,0,0,.1); }
+.round.ghost { visibility: hidden; }
+.round.big { width: 76px; height: 76px; font-size: 34px; }
+
+/* ---------- letter grid ---------- */
+.grid {
+  flex: 1; overflow-y: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(76px, 1fr));
+  gap: 12px; padding: 10px 2px 20px; align-content: start;
+}
+.tile {
+  position: relative; aspect-ratio: 1; border-radius: 22px; background: #fff;
+  display: grid; place-items: center; box-shadow: 0 5px 0 rgba(0,0,0,.08);
+}
+.tile:active { transform: translateY(3px); }
+.tile-star { position: absolute; top: -6px; right: -4px; font-size: 22px; }
+
+/* ---------- trace ---------- */
+.pic-card {
+  flex: 1; min-width: 0; height: 64px; background: #fff; border-radius: 20px; display: flex; align-items: center;
+  justify-content: center; gap: 8px; padding: 0 10px; box-shadow: 0 4px 0 rgba(0,0,0,.08); overflow: hidden;
+}
+.pic { font-size: 40px; line-height: 1; }
+#trace-area { flex: 1; min-height: 0; position: relative; margin: 10px 0; background: rgba(255,255,255,.55); border-radius: 28px; }
+#trace-canvas { position: absolute; inset: 0; touch-action: none; }
+.controls { display: flex; justify-content: space-between; align-items: center; padding: 0 6px; }
+#trace.done .pic-card { animation: pop .6s ease; }
+#trace.done .next { background: #7bd389; animation: pulse 1s ease-in-out infinite; }
+
+/* ---------- gap game ---------- */
+.stars { font-size: 26px; font-weight: 800; background: #fff; padding: 8px 16px; border-radius: 30px; }
+.gap-pic { font-size: min(34vw, 150px); line-height: 1.15; background: none; margin: 4px auto 0; }
+.gap-pic.pop { animation: pop .6s ease; }
+.gap-word { display: flex; justify-content: center; margin: 10px 0 18px; min-height: 80px; align-items: center; }
+.gapbox { fill: #fff7d6; stroke: #ffb703; stroke-width: 5; stroke-dasharray: 12 9; animation: blink 1.2s ease-in-out infinite; }
+.gapq { fill: #ffb703; stroke: none; font: 900 70px system-ui, sans-serif; text-anchor: middle; }
+.options { margin-top: auto; display: flex; justify-content: center; gap: 14px; padding-bottom: 10px; }
+.opt {
+  width: min(27vw, 120px); height: min(27vw, 120px); border-radius: 26px; background: #fff;
+  display: grid; place-items: center; box-shadow: 0 7px 0 rgba(0,0,0,.12);
+}
+.opt:active { transform: translateY(4px); box-shadow: 0 3px 0 rgba(0,0,0,.12); }
+.opt.right { background: #b8f2c4; animation: pop .5s ease; }
+.opt.wrong { opacity: .35; animation: shake .45s ease; }
+
+/* ---------- settings ---------- */
+.overlay { position: fixed; inset: 0; background: rgba(30,35,60,.5); display: grid; place-items: center; z-index: 5; }
+.panel { width: min(92vw, 420px); background: #fff; border-radius: 26px; padding: 20px; }
+.panel h2 { margin: 0 0 12px; font-size: 21px; }
+.row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #eef0f6; font-weight: 700; font-size: 18px; }
+.row small { display: block; font-weight: 600; font-size: 14px; color: #8a90a8; }
+.row input { display: none; }
+.switch { width: 56px; height: 32px; border-radius: 16px; background: #d3d7e4; position: relative; flex: none; transition: background .2s; }
+.switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: left .2s; }
+.row input:checked + .switch { background: #4cc46a; }
+.row input:checked + .switch::after { left: 27px; }
+.seg { display: flex; background: #eef0f6; border-radius: 14px; padding: 3px; }
+.seg button { padding: 8px 16px; border-radius: 11px; background: none; font-weight: 800; font-size: 18px; color: #7a8099; }
+.seg button.on { background: #fff; color: #2e3350; box-shadow: 0 2px 4px rgba(0,0,0,.1); }
+.close { margin-top: 16px; width: 100%; padding: 14px; border-radius: 16px; background: #4c8dff; color: #fff; font-weight: 800; font-size: 18px; }
+.version { margin: 12px 0 0; text-align: center; font-size: 13px; color: #9aa0b4; }
+
+#fx { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+
+@keyframes bob { 50% { transform: translateY(-8px) rotate(-2deg); } }
+@keyframes pop { 40% { transform: scale(1.18); } }
+@keyframes pulse { 50% { transform: scale(1.12); } }
+@keyframes shake { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
+@keyframes blink { 50% { opacity: .45; } }
+</style>
+</head><body>
+<div id="app">
+
+  <!-- Home: two big cards, gear for parents (hold to open). -->
+  <section id="home" class="screen">
+    <button id="gear" class="corner" aria-label="Einstellungen (gedrückt halten)">⚙️<span class="ring"></span></button>
+    <div id="home-title" class="home-title"></div>
+    <button id="go-trace" class="card card-trace">
+      <span id="home-trace-icon" class="card-icon"></span>
+      <span class="card-emoji">✍️</span>
+      <span class="card-label">Buchstaben malen</span>
+    </button>
+    <button id="go-gap" class="card card-gap">
+      <span class="card-icon card-emoji-big">🐭</span>
+      <span class="card-emoji">🧩</span>
+      <span class="card-label">Welcher Buchstabe fehlt?</span>
+    </button>
+  </section>
+
+  <!-- Letter overview. -->
+  <section id="letters" class="screen" hidden>
+    <header class="bar">
+      <button class="round" data-home aria-label="Start">🏠</button>
+      <span class="bar-title">✍️</span>
+      <span class="round ghost"></span>
+    </header>
+    <div id="letter-grid" class="grid"></div>
+  </section>
+
+  <!-- Tracing a letter. -->
+  <section id="trace" class="screen" hidden>
+    <header class="bar">
+      <button id="trace-back" class="round" aria-label="Zurück">🔤</button>
+      <div id="trace-card" class="pic-card">
+        <span id="trace-pic" class="pic"></span>
+        <span id="trace-word"></span>
+      </div>
+      <button id="tr-say" class="round" aria-label="Vorlesen">🔊</button>
+    </header>
+    <div id="trace-area"><canvas id="trace-canvas"></canvas></div>
+    <footer class="controls">
+      <button id="tr-prev" class="round big" aria-label="Vorheriger">◀</button>
+      <button id="tr-again" class="round big" aria-label="Nochmal">↺</button>
+      <button id="tr-next" class="round big next" aria-label="Nächster">▶</button>
+    </footer>
+  </section>
+
+  <!-- Gap game. -->
+  <section id="gap" class="screen" hidden>
+    <header class="bar">
+      <button class="round" data-home aria-label="Start">🏠</button>
+      <span id="gap-stars" class="stars">⭐ 0</span>
+      <button id="gap-say" class="round" aria-label="Vorlesen">🔊</button>
+    </header>
+    <button id="gap-pic" class="gap-pic"></button>
+    <div id="gap-word" class="gap-word"></div>
+    <div id="gap-options" class="options"></div>
+  </section>
+
+  <!-- Parent settings. -->
+  <div id="settings" class="overlay" hidden>
+    <div class="panel">
+      <h2>Einstellungen für Eltern</h2>
+      <div class="row">
+        <span>Buchstaben</span>
+        <div class="seg">
+          <button id="set-upper">ABC</button>
+          <button id="set-lower">abc</button>
+        </div>
+      </div>
+      <label class="row"><span>Umlaute<small>Ä Ö Ü ß</small></span><input id="set-umlaut" type="checkbox"><i class="switch"></i></label>
+      <label class="row"><span>Doppellaute<small>Au Ei Eu Sch Ch</small></span><input id="set-digraph" type="checkbox"><i class="switch"></i></label>
+      <label class="row"><span>Ton und Sprache</span><input id="set-sound" type="checkbox"><i class="switch"></i></label>
+      <button id="set-close" class="close">Fertig</button>
+      <p id="version" class="version"></p>
+    </div>
+  </div>
+
+  <canvas id="fx"></canvas>
+</div>
+
+<script>
+(() => {
+'use strict';
+
+/* ===== 01-words.js ===== */
+/*
+ * 01-words.js – word collection and letter data (no side effects).
+ *
+ * WORDS        the picture words for the gap game ("Buchstabe fehlt") and the
+ *              picture card on the tracing screen. Each entry: [word, emoji].
+ *              Words are stored in normal German spelling (nouns capitalised).
+ * BASE_LETTERS A–Z, always active.
+ * UMLAUTS      Ä Ö Ü ß, active when the parent switch "Umlaute" is on.
+ * DIGRAPHS     Au Ei Eu Sch Ch, active when the parent switch "Doppellaute" is on.
+ * LETTER_WORD  which word belongs to a symbol on the tracing screen
+ *              ("A wie Apfel"); `inside: true` means the symbol is not at the
+ *              start of the word ("X wie in Taxi").
+ */
+
+const VERSION = '0.1';
+
+const WORDS = [
+  ['Apfel', '🍎'], ['Auto', '🚗'], ['Affe', '🐒'], ['Ameise', '🐜'], ['Ananas', '🍍'],
+  ['Ball', '⚽'], ['Baum', '🌳'], ['Banane', '🍌'], ['Bär', '🐻'], ['Biene', '🐝'],
+  ['Buch', '📖'], ['Brot', '🍞'], ['Blume', '🌸'],
+  ['Clown', '🤡'],
+  ['Dino', '🦕'], ['Delfin', '🐬'], ['Drache', '🐉'],
+  ['Ente', '🦆'], ['Ei', '🥚'], ['Eis', '🍦'], ['Esel', '🫏'], ['Eule', '🦉'], ['Elefant', '🐘'],
+  ['Fisch', '🐟'], ['Frosch', '🐸'], ['Fuchs', '🦊'], ['Feuer', '🔥'], ['Fahrrad', '🚲'],
+  ['Giraffe', '🦒'], ['Gabel', '🍴'], ['Geschenk', '🎁'], ['Gurke', '🥒'],
+  ['Hund', '🐕'], ['Haus', '🏠'], ['Hase', '🐰'], ['Herz', '❤️'], ['Hut', '🎩'], ['Huhn', '🐔'],
+  ['Igel', '🦔'], ['Insel', '🏝️'],
+  ['Jacke', '🧥'],
+  ['Katze', '🐱'], ['Kuh', '🐄'], ['Käse', '🧀'], ['Kuchen', '🍰'], ['Krone', '👑'], ['Kerze', '🕯️'],
+  ['Löwe', '🦁'], ['Lama', '🦙'], ['Lampe', '💡'],
+  ['Maus', '🐭'], ['Mond', '🌙'], ['Milch', '🥛'], ['Möhre', '🥕'], ['Mütze', '🧢'],
+  ['Nase', '👃'], ['Nest', '🪺'], ['Nudel', '🍝'],
+  ['Oma', '👵'], ['Opa', '👴'], ['Ohr', '👂'], ['Orange', '🍊'],
+  ['Pferd', '🐴'], ['Pilz', '🍄'], ['Pizza', '🍕'], ['Pinguin', '🐧'], ['Pommes', '🍟'],
+  ['Qualle', '🪼'],
+  ['Rakete', '🚀'], ['Regen', '🌧️'], ['Ring', '💍'], ['Rose', '🌹'], ['Roboter', '🤖'],
+  ['Sonne', '☀️'], ['Stern', '⭐'], ['Schaf', '🐑'], ['Schiff', '🚢'], ['Schnecke', '🐌'],
+  ['Socke', '🧦'], ['Schuh', '👟'],
+  ['Tiger', '🐯'], ['Tomate', '🍅'], ['Torte', '🎂'], ['Taxi', '🚕'], ['Teddy', '🧸'],
+  ['Uhr', '⏰'], ['Ufo', '🛸'],
+  ['Vogel', '🐦'], ['Vulkan', '🌋'],
+  ['Wal', '🐳'], ['Wurm', '🪱'], ['Wolke', '☁️'], ['Wolf', '🐺'], ['Wurst', '🌭'],
+  ['Hexe', '🧙‍♀️'],
+  ['Zebra', '🦓'], ['Zug', '🚂'], ['Zahn', '🦷'], ['Zitrone', '🍋'],
+  // Word 100: the list shown to the client had 99 words and none with ß,
+  // so this one completes the 100 and gives the ß switch a word.
+  ['Fuß', '🦶'],
+];
+
+const BASE_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('');
+const UMLAUTS = ['Ä', 'Ö', 'Ü', 'ß'];
+const DIGRAPHS = ['Au', 'Ei', 'Eu', 'Sch', 'Ch'];
+
+/** Symbol (canonical spelling as above) -> picture word for the tracing screen. */
+const LETTER_WORD = {
+  A: { word: 'Apfel' }, B: { word: 'Ball' }, C: { word: 'Clown' }, D: { word: 'Dino' },
+  E: { word: 'Ente' }, F: { word: 'Fisch' }, G: { word: 'Giraffe' }, H: { word: 'Hund' },
+  I: { word: 'Igel' }, J: { word: 'Jacke' }, K: { word: 'Katze' }, L: { word: 'Lama' },
+  M: { word: 'Maus' }, N: { word: 'Nase' }, O: { word: 'Oma' }, P: { word: 'Pilz' },
+  Q: { word: 'Qualle' }, R: { word: 'Rakete' }, S: { word: 'Sonne' }, T: { word: 'Tiger' },
+  U: { word: 'Uhr' }, V: { word: 'Vogel' }, W: { word: 'Wal' },
+  X: { word: 'Taxi', inside: true }, Y: { word: 'Teddy', inside: true }, Z: { word: 'Zebra' },
+  'Ä': { word: 'Bär', inside: true }, 'Ö': { word: 'Löwe', inside: true },
+  'Ü': { word: 'Mütze', inside: true }, 'ß': { word: 'Fuß', inside: true },
+  Au: { word: 'Auto' }, Ei: { word: 'Eis' }, Eu: { word: 'Eule' }, Sch: { word: 'Schaf' },
+  Ch: { word: 'Buch', inside: true },
+};
+
+/** What the speech output says for a symbol (letter names, not sounds). */
+const SPOKEN_NAME = { 'ß': 'Eszett', Y: 'Ypsilon', Sch: 'Sch', Ch: 'Ch' };
+
+/** Emoji of a word, or '' if the word is unknown. */
+function emojiOf(word) {
+  const entry = WORDS.find(w => w[0] === word);
+  return entry ? entry[1] : '';
+}
+
+/* ===== 02-glyphs.js ===== */
+/*
+ * 02-glyphs.js – the letter shapes, written as finger strokes.
+ *
+ * Every letter is a list of strokes in the order a child writes them. A stroke
+ * is a list of points [x, y] in "glyph units":
+ *   y = 0    top line (capital height / ascender)
+ *   y = 45   middle line (height of small letters)
+ *   y = 100  base line
+ *   y = 135  descender line (g, j, p, q, y)
+ * Dots (ä, i, j …) are strokes with a single point: the child taps them.
+ *
+ * Helpers:
+ *   P(...points)                    a polyline
+ *   A(cx, cy, rx, ry, from, to)     an elliptic arc, angles in degrees, screen
+ *                                   orientation (0 = right, 90 = down, -90 = up);
+ *                                   from > to runs counter-clockwise on screen
+ *   S(...parts)                     joins polylines/arcs into one stroke
+ *
+ * glyphOf(symbol) returns { strokes, width } with x shifted so the letter starts
+ * at x = 0. Digraphs (Au, Sch …) are composed from their letters.
+ */
+
+const P = (...pts) => pts;
+
+function A(cx, cy, rx, ry, from, to) {
+  const n = Math.max(2, Math.ceil(Math.abs(to - from) / 8));
+  const pts = [];
+  for (let i = 0; i <= n; i++) {
+    const a = (from + (to - from) * i / n) * Math.PI / 180;
+    pts.push([cx + rx * Math.cos(a), cy + ry * Math.sin(a)]);
+  }
+  return pts;
+}
+
+function S(...parts) {
+  const out = [];
+  for (const part of parts) {
+    for (const p of part) {
+      const last = out[out.length - 1];
+      if (!last || Math.hypot(last[0] - p[0], last[1] - p[1]) > 0.01) out.push(p);
+    }
+  }
+  return out;
+}
+
+/** Capital letters. Height 0..100. */
+const UPPER = {
+  A: [P([40, 0], [0, 100]), P([40, 0], [80, 100]), P([16, 62], [64, 62])],
+  B: [P([0, 0], [0, 100]), S(P([0, 0], [32, 0]), A(32, 25, 25, 25, -90, 90), P([0, 50])),
+      S(P([0, 50], [36, 50]), A(36, 75, 26, 25, -90, 90), P([0, 100]))],
+  C: [A(50, 50, 46, 50, -40, -320)],
+  D: [P([0, 0], [0, 100]), S(P([0, 0], [28, 0]), A(28, 50, 44, 50, -90, 90), P([0, 100]))],
+  E: [P([0, 0], [0, 100]), P([0, 0], [58, 0]), P([0, 50], [48, 50]), P([0, 100], [58, 100])],
+  F: [P([0, 0], [0, 100]), P([0, 0], [58, 0]), P([0, 50], [48, 50])],
+  G: [S(A(50, 50, 46, 50, -40, -360), P([58, 50]))],
+  H: [P([0, 0], [0, 100]), P([68, 0], [68, 100]), P([0, 50], [68, 50])],
+  I: [P([0, 0], [0, 100])],
+  J: [S(P([48, 0], [48, 70]), A(24, 70, 24, 30, 0, 180))],
+  K: [P([0, 0], [0, 100]), P([62, 0], [0, 58]), P([22, 40], [64, 100])],
+  L: [P([0, 0], [0, 100], [56, 100])],
+  M: [P([0, 100], [0, 0], [45, 62], [90, 0], [90, 100])],
+  N: [P([0, 100], [0, 0], [70, 100], [70, 0])],
+  O: [A(46, 50, 46, 50, -90, -450)],
+  P: [P([0, 0], [0, 100]), S(P([0, 0], [32, 0]), A(32, 27, 27, 27, -90, 90), P([0, 54]))],
+  Q: [A(46, 50, 46, 50, -90, -450), P([52, 68], [94, 106])],
+  R: [P([0, 0], [0, 100]), S(P([0, 0], [32, 0]), A(32, 27, 27, 27, -90, 90), P([0, 54])),
+      P([28, 54], [64, 100])],
+  S: [S(A(34, 25, 32, 25, -30, -270), A(34, 75, 34, 25, -90, 150))],
+  T: [P([0, 0], [70, 0]), P([35, 0], [35, 100])],
+  U: [S(P([0, 0], [0, 64]), A(34, 64, 34, 36, 180, 0), P([68, 0]))],
+  V: [P([0, 0], [36, 100], [72, 0])],
+  W: [P([0, 0], [22, 100], [50, 30], [78, 100], [100, 0])],
+  X: [P([0, 0], [68, 100]), P([68, 0], [0, 100])],
+  Y: [P([0, 0], [36, 50]), P([72, 0], [36, 50], [36, 100])],
+  Z: [P([0, 0], [68, 0], [0, 100], [70, 100])],
+};
+
+/** Small letters. Body 45..100, ascenders from 0, descenders to 135. */
+const LOWER = {
+  a: [A(26, 72.5, 26, 27.5, -15, -375), P([52, 45], [52, 100])],
+  b: [P([0, 0], [0, 100]), A(26, 72.5, 26, 27.5, 180, 540)],
+  c: [A(27, 72.5, 27, 27.5, -40, -320)],
+  d: [A(26, 72.5, 26, 27.5, -15, -375), P([52, 0], [52, 100])],
+  e: [S(P([0, 72.5], [52, 72.5]), A(26, 72.5, 26, 27.5, 0, -320))],
+  f: [S(A(38, 16, 16, 16, -20, -180), P([22, 100])), P([4, 45], [44, 45])],
+  g: [A(26, 72.5, 26, 27.5, -15, -375), S(P([52, 45], [52, 108]), A(27, 108, 25, 27, 0, 160))],
+  h: [P([0, 0], [0, 100]), S(A(25, 70, 25, 25, 180, 360), P([50, 100]))],
+  i: [P([0, 45], [0, 100]), P([0, 22])],
+  j: [S(P([24, 45], [24, 110]), A(4, 110, 20, 25, 0, 160)), P([24, 22])],
+  k: [P([0, 0], [0, 100]), P([44, 45], [0, 80]), P([14, 69], [48, 100])],
+  l: [P([0, 0], [0, 100])],
+  m: [P([0, 45], [0, 100]), S(A(20, 68, 20, 23, 180, 360), P([40, 100])),
+      S(A(60, 68, 20, 23, 180, 360), P([80, 100]))],
+  n: [P([0, 45], [0, 100]), S(A(25, 70, 25, 25, 180, 360), P([50, 100]))],
+  o: [A(28, 72.5, 28, 27.5, -90, -450)],
+  p: [P([0, 45], [0, 135]), A(26, 72.5, 26, 27.5, 180, 540)],
+  q: [A(26, 72.5, 26, 27.5, -15, -375), P([52, 45], [52, 135])],
+  r: [P([0, 45], [0, 100]), A(26, 72, 26, 25, 180, 305)],
+  s: [S(A(22, 58.75, 21, 13.75, -30, -270), A(22, 86.25, 23, 13.75, -90, 150))],
+  t: [P([16, 12], [16, 100]), P([0, 45], [36, 45])],
+  u: [S(P([0, 45], [0, 75]), A(25, 75, 25, 25, 180, 0), P([50, 45])), P([50, 45], [50, 100])],
+  v: [P([0, 45], [26, 100], [52, 45])],
+  w: [P([0, 45], [17, 100], [35, 60], [53, 100], [70, 45])],
+  x: [P([0, 45], [46, 100]), P([46, 45], [0, 100])],
+  y: [P([0, 45], [26, 100]), P([52, 45], [12, 135])],
+  z: [P([0, 45], [46, 45], [0, 100], [48, 100])],
+  // ß is the same in both modes (it has no common capital form).
+  'ß': [S(P([0, 100], [0, 25]), A(22, 25, 22, 22, 180, 360), P([26, 50]),
+          A(26, 75, 24, 25, -90, 150))],
+};
+
+// Umlauts = base letter + two dots above it.
+function withDots(strokes, y) {
+  const xs = strokes.flat().map(p => p[0]);
+  const mid = (Math.min(...xs) + Math.max(...xs)) / 2;
+  return [...strokes, P([mid - 16, y]), P([mid + 16, y])];
+}
+UPPER['Ä'] = withDots(UPPER.A, -20);
+UPPER['Ö'] = withDots(UPPER.O, -20);
+UPPER['Ü'] = withDots(UPPER.U, -20);
+UPPER['ß'] = LOWER['ß'];
+LOWER['ä'] = withDots(LOWER.a, 22);
+LOWER['ö'] = withDots(LOWER.o, 22);
+LOWER['ü'] = withDots(LOWER.u, 22);
+
+/** Gap between two letters inside a word or digraph, in glyph units. */
+const LETTER_GAP = 22;
+/** Smallest width a letter takes in a word (so I and l are not squeezed). */
+const MIN_ADVANCE = 14;
+
+const glyphCache = new Map();
+
+/**
+ * Shape of one character or of a whole string (digraphs, words).
+ * Returns { strokes, width, letters: [{ ch, x0, x1 }] } with x starting at 0.
+ * Characters are looked up as written: 'A' uses UPPER, 'a' uses LOWER.
+ */
+function glyphOf(text) {
+  if (glyphCache.has(text)) return glyphCache.get(text);
+  const strokes = [];
+  const letters = [];
+  let x = 0;
+  for (const ch of text) {
+    const src = UPPER[ch] || LOWER[ch];
+    if (!src) throw new Error('No glyph for ' + ch);
+    const xs = src.flat().map(p => p[0]);
+    const minX = Math.min(...xs), w = Math.max(...xs) - minX;
+    const pad = Math.max(0, (MIN_ADVANCE - w) / 2);
+    for (const st of src) strokes.push(st.map(p => [p[0] - minX + x + pad, p[1]]));
+    letters.push({ ch, x0: x, x1: x + w + 2 * pad });
+    x += w + 2 * pad + LETTER_GAP;
+  }
+  const g = { strokes, width: x - LETTER_GAP, letters };
+  glyphCache.set(text, g);
+  return g;
+}
+
+/** Points along a polyline, `step` glyph units apart (first and last point included). */
+function resample(points, step) {
+  if (points.length === 1) return [points[0].slice()];
+  const out = [points[0].slice()];
+  let carry = 0;
+  for (let i = 1; i < points.length; i++) {
+    const [x0, y0] = points[i - 1], [x1, y1] = points[i];
+    const len = Math.hypot(x1 - x0, y1 - y0);
+    let d = step - carry;
+    while (d <= len) {
+      out.push([x0 + (x1 - x0) * d / len, y0 + (y1 - y0) * d / len]);
+      d += step;
+    }
+    carry = len - (d - step);
+  }
+  const last = points[points.length - 1];
+  const end = out[out.length - 1];
+  if (Math.hypot(end[0] - last[0], end[1] - last[1]) > step * 0.3) out.push(last.slice());
+  else out[out.length - 1] = last.slice();
+  return out;
+}
+
+/* ===== 03-state.js ===== */
+/*
+ * 03-state.js – settings, progress, and spelling helpers.
+ *
+ * DB is saved in localStorage under SAVE_KEY:
+ *   settings.upper    true = capital letters, false = small letters
+ *   settings.umlaut   Ä Ö Ü ß switched on
+ *   settings.digraph  Au Ei Eu Sch Ch switched on
+ *   settings.sound    speech and sounds on
+ *   traced            { 'A': true, 'a': true, 'Sch': true, … } letters traced at least once
+ *   stars             stars collected in the gap game
+ */
+
+const SAVE_KEY = 'abc-finger-v1';
+
+function blankDB() {
+  return {
+    settings: { upper: true, umlaut: false, digraph: false, sound: true },
+    traced: {},
+    stars: 0,
+  };
+}
+
+/** Loads the saved data and repairs anything missing or broken. */
+function loadDB() {
+  const db = blankDB();
+  try {
+    const raw = JSON.parse(localStorage.getItem(SAVE_KEY) || 'null');
+    if (raw && typeof raw === 'object') {
+      for (const k of Object.keys(db.settings)) {
+        if (raw.settings && typeof raw.settings[k] === 'boolean') db.settings[k] = raw.settings[k];
+      }
+      if (raw.traced && typeof raw.traced === 'object') {
+        for (const k of Object.keys(raw.traced)) if (raw.traced[k] === true) db.traced[k] = true;
+      }
+      if (Number.isFinite(raw.stars) && raw.stars >= 0) db.stars = Math.floor(raw.stars);
+    }
+  } catch (e) { /* broken save: start fresh */ }
+  return db;
+}
+
+const DB = loadDB();
+
+function save() {
+  try { localStorage.setItem(SAVE_KEY, JSON.stringify(DB)); } catch (e) { /* storage full or blocked */ }
+}
+
+/** Upper case that keeps ß (JavaScript would turn it into "SS"). */
+function upper(s) {
+  return s.split('ß').map(p => p.toUpperCase()).join('ß');
+}
+
+/**
+ * How a symbol or word is written in the current mode.
+ *   capital mode: everything in capitals ("MAUS", "SCH")
+ *   small mode:   nouns keep their capital first letter ("Maus"); single
+ *                 symbols are written small ("a", "sch") unless `first` is set
+ *                 (the symbol starts a word, so it is written "Sch").
+ */
+function spell(text, first = false) {
+  if (DB.settings.upper) return upper(text);
+  const low = text.toLowerCase();
+  return first ? upper(low[0]) + low.slice(1) : low;
+}
+
+/** Writes a word in the current mode. */
+function spellWord(word) {
+  return DB.settings.upper ? upper(word) : word;
+}
+
+/** Symbols in canonical spelling ('A', 'Ä', 'Sch') that are active right now. */
+function activeSymbols() {
+  return [
+    ...BASE_LETTERS,
+    ...(DB.settings.umlaut ? UMLAUTS : []),
+    ...(DB.settings.digraph ? DIGRAPHS : []),
+  ];
+}
+
+/** Canonical symbol of a written unit ('a' -> 'A', 'sch' -> 'Sch', 'ß' -> 'ß'). */
+function canonical(unit) {
+  if (unit === 'ß') return 'ß';
+  const low = unit.toLowerCase();
+  return upper(low[0]) + low.slice(1);
+}
+
+/** Key under which tracing progress is stored: the symbol as shown in the current mode. */
+function tracedKey(symbol) {
+  return spell(symbol);
+}
+
+/**
+ * Splits a word into the units the gap game can leave out.
+ * With digraphs on, "sch", "ch", "au", "ei", "eu" count as one unit
+ * ("Schaf" -> Sch, a, f); otherwise every character is a unit.
+ * Returns [{ text, start }] with `text` in the word's own spelling.
+ */
+function tokenize(word) {
+  const units = [];
+  const low = word.toLowerCase();
+  const multi = DB.settings.digraph ? ['sch', 'ch', 'au', 'ei', 'eu'] : [];
+  let i = 0;
+  while (i < word.length) {
+    const m = multi.find(d => low.startsWith(d, i));
+    const len = m ? m.length : 1;
+    units.push({ text: word.slice(i, i + len), start: i });
+    i += len;
+  }
+  return units;
+}
+
+/** True if this unit may be the missing piece with the current switches. */
+function unitAllowed(unit) {
+  const c = canonical(unit.text);
+  if (UMLAUTS.includes(c)) return DB.settings.umlaut;
+  return BASE_LETTERS.includes(c) || DIGRAPHS.includes(c);
+}
+
+/* ===== 04-audio.js ===== */
+/*
+ * 04-audio.js – speech output and short sound effects.
+ *
+ * Speech: in the APK the page runs in an Android WebView, which has no
+ * speechSynthesis. MainActivity therefore offers window.Android.speak(text),
+ * which uses the phone's own text-to-speech in German. In a normal browser the
+ * Web Speech API is used instead. Both are skipped when sound is switched off.
+ *
+ * Sounds are made with WebAudio (no sound files). Browsers only allow audio
+ * after the first touch, so the context is created/resumed on the first
+ * pointerdown (see unlockAudio in 09-main.js).
+ */
+
+let audioCtx = null;
+
+function getAudio() {
+  if (!audioCtx) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!AC) return null;
+    audioCtx = new AC();
+  }
+  if (audioCtx.state === 'suspended') audioCtx.resume();
+  return audioCtx;
+}
+
+/** Last spoken text, read by the tests. */
+let lastSpoken = '';
+
+/** Says `text` in German (cancels whatever is being said). */
+function speak(text) {
+  lastSpoken = text;
+  if (!DB.settings.sound) return;
+  try {
+    if (window.Android && window.Android.speak) { window.Android.speak(text); return; }
+    if (window.speechSynthesis) {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = 'de-DE';
+      u.rate = 0.85;
+      u.pitch = 1.1;
+      speechSynthesis.speak(u);
+    }
+  } catch (e) { /* no speech available */ }
+}
+
+/** Plays a few sine/triangle notes: notes = [[frequency, start s, length s], …]. */
+function tones(notes, type = 'triangle', volume = 0.18) {
+  if (!DB.settings.sound) return;
+  const ac = getAudio();
+  if (!ac) return;
+  const t0 = ac.currentTime + 0.02;
+  for (const [f, start, len] of notes) {
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = type;
+    osc.frequency.value = f;
+    gain.gain.setValueAtTime(0, t0 + start);
+    gain.gain.linearRampToValueAtTime(volume, t0 + start + 0.02);
+    gain.gain.exponentialRampToValueAtTime(0.001, t0 + start + len);
+    osc.connect(gain).connect(ac.destination);
+    osc.start(t0 + start);
+    osc.stop(t0 + start + len + 0.05);
+  }
+}
+
+/** Named sound effects. */
+const SFX = {
+  pop: () => tones([[660, 0, 0.12]], 'sine', 0.15),
+  stroke: () => tones([[784, 0, 0.15], [1047, 0.08, 0.2]], 'sine', 0.15),
+  win: () => tones([[523, 0, 0.2], [659, 0.12, 0.2], [784, 0.24, 0.2], [1047, 0.36, 0.45]]),
+  wrong: () => tones([[220, 0, 0.18], [196, 0.12, 0.25]], 'sine', 0.12),
+};
+
+/* ===== 05-ui.js ===== */
+/*
+ * 05-ui.js – shared drawing and screen helpers.
+ *
+ * Letters are never drawn with a font: everything uses the stroke shapes from
+ * 02-glyphs.js, so the letters in words, buttons and the tracing area all look
+ * the same (single-storey "a", school-style "t" and so on).
+ *
+ *   colorOf(symbol)        fixed colour of a symbol (neighbouring letters differ)
+ *   textSVG(text, opts)    SVG markup of a string drawn with the stroke shapes
+ *   wordSVG(units, opts)   like textSVG, but per unit, with an optional gap box
+ *   showScreen(id)         switches between home, letters, trace and gap
+ *   confetti()             a burst of confetti over the whole screen
+ */
+
+const $ = id => document.getElementById(id);
+
+const PALETTE = ['#e63946', '#f77f00', '#d4a000', '#2a9d38', '#1d8fe1', '#7b3fe4', '#e0409a', '#00a3a3'];
+const ALL_SYMBOLS = [...BASE_LETTERS, ...UMLAUTS, ...DIGRAPHS];
+
+function colorOf(symbol) {
+  const i = ALL_SYMBOLS.indexOf(canonical(symbol));
+  return PALETTE[(i < 0 ? 0 : i) % PALETTE.length];
+}
+
+/** Vertical frame (glyph units) used for words, so all words line up the same way. */
+function frameOf() {
+  return DB.settings.upper ? [-30, 106] : [4, 140];
+}
+
+const STROKE_W = 13;
+
+/** SVG path markup for a list of strokes, shifted by dx. Single points become dots. */
+function strokePaths(strokes, dx, color) {
+  return strokes.map(st => {
+    if (st.length === 1) {
+      return `<circle cx="${(st[0][0] + dx).toFixed(1)}" cy="${st[0][1].toFixed(1)}" r="${STROKE_W * 0.62}" fill="${color}"/>`;
+    }
+    const d = st.map((p, i) => (i ? 'L' : 'M') + (p[0] + dx).toFixed(1) + ' ' + p[1].toFixed(1)).join('');
+    return `<path d="${d}" stroke="${color}"/>`;
+  }).join('');
+}
+
+/**
+ * SVG of `text` (already spelled for the current mode).
+ *   color   colour of the whole text
+ *   height  CSS height in px (width follows from the shape)
+ */
+function textSVG(text, { color = '#333', height = 60 } = {}) {
+  return wordSVG([text], { colors: [color], height });
+}
+
+/**
+ * SVG of a word made of units (['M', 'a', 'u', 's'] or ['Sch', 'a', 'f']).
+ *   colors     colour per unit (array), missing entries are dark grey
+ *   gap        index of the missing unit, or -1
+ *   gapWidth   width of the gap box in glyph units
+ *   height     CSS height in px
+ */
+function wordSVG(units, { colors = [], gap = -1, gapWidth = 60, height = 60 } = {}) {
+  const [top, bottom] = frameOf();
+  const pad = STROKE_W;
+  let x = pad, body = '';
+  units.forEach((u, i) => {
+    if (i === gap) {
+      body += `<rect class="gapbox" x="${x}" y="${top + 6}" width="${gapWidth}" height="${bottom - top - 12}" rx="14"/>` +
+        `<text class="gapq" x="${x + gapWidth / 2}" y="${(top + bottom) / 2 + 22}">?</text>`;
+      x += gapWidth + LETTER_GAP;
+      return;
+    }
+    const g = glyphOf(u);
+    body += strokePaths(g.strokes, x, colors[i] || '#3a3a4a');
+    x += g.width + LETTER_GAP;
+  });
+  const w = x - LETTER_GAP + pad;
+  const h = bottom - top;
+  return `<svg class="glyph" viewBox="0 ${top} ${w.toFixed(1)} ${h}" style="height:${height}px;width:${(height * w / h).toFixed(1)}px" ` +
+    `fill="none" stroke-width="${STROKE_W}" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
+}
+
+/** Name of the screen on display: 'home', 'letters', 'trace' or 'gap'. */
+let screen = 'home';
+
+function showScreen(id) {
+  screen = id;
+  for (const el of document.querySelectorAll('.screen')) el.hidden = el.id !== id;
+  if (id === 'trace') resizeTrace();
+}
+
+/* ---------- confetti ---------- */
+
+const fx = { canvas: null, ctx: null, parts: [], running: false };
+
+function confetti(amount = 90) {
+  const c = fx.canvas;
+  const w = c.width, h = c.height;
+  for (let i = 0; i < amount; i++) {
+    fx.parts.push({
+      x: w * (0.2 + Math.random() * 0.6), y: h * 0.45,
+      vx: (Math.random() - 0.5) * w * 1.4, vy: -h * (0.6 + Math.random() * 0.7),
+      r: (6 + Math.random() * 8) * (window.devicePixelRatio || 1),
+      rot: Math.random() * 6, vr: (Math.random() - 0.5) * 12,
+      color: PALETTE[i % PALETTE.length], life: 2.2 + Math.random(),
+      round: Math.random() < 0.3,
+    });
+  }
+  if (!fx.running) { fx.running = true; fx.last = performance.now(); requestAnimationFrame(fxFrame); }
+}
+
+function fxFrame(now) {
+  const dt = Math.min(0.05, (now - fx.last) / 1000);
+  fx.last = now;
+  const { ctx, canvas } = fx;
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  for (const p of fx.parts) {
+    p.vy += canvas.height * 1.3 * dt;
+    p.vx *= 1 - 1.2 * dt;
+    p.x += p.vx * dt; p.y += p.vy * dt;
+    p.rot += p.vr * dt; p.life -= dt;
+    ctx.save();
+    ctx.globalAlpha = Math.max(0, Math.min(1, p.life));
+    ctx.translate(p.x, p.y); ctx.rotate(p.rot);
+    ctx.fillStyle = p.color;
+    if (p.round) { ctx.beginPath(); ctx.arc(0, 0, p.r * 0.6, 0, Math.PI * 2); ctx.fill(); }
+    else ctx.fillRect(-p.r / 2, -p.r / 4, p.r, p.r / 2);
+    ctx.restore();
+  }
+  fx.parts = fx.parts.filter(p => p.life > 0 && p.y < canvas.height + 50);
+  if (fx.parts.length) requestAnimationFrame(fxFrame);
+  else { fx.running = false; ctx.clearRect(0, 0, canvas.width, canvas.height); }
+}
+
+function resizeFx() {
+  const dpr = window.devicePixelRatio || 1;
+  fx.canvas.width = innerWidth * dpr;
+  fx.canvas.height = innerHeight * dpr;
+}
+
+/* ===== 06-letters.js ===== */
+/*
+ * 06-letters.js – the letter overview (grid of all active letters).
+ *
+ * Each tile shows the letter in its colour; letters traced at least once in
+ * the current mode get a star. Tapping a tile opens the tracing screen.
+ */
+
+function renderLetters() {
+  const grid = $('letter-grid');
+  grid.innerHTML = '';
+  activeSymbols().forEach((sym, i) => {
+    const b = document.createElement('button');
+    b.className = 'tile';
+    b.id = 'tile-' + i;
+    b.innerHTML = textSVG(spell(sym), { color: colorOf(sym), height: 58 }) +
+      (DB.traced[tracedKey(sym)] ? '<span class="tile-star">⭐</span>' : '');
+    b.onclick = () => { SFX.pop(); openTrace(i); };
+    grid.appendChild(b);
+  });
+}
+
+function openLetters() {
+  renderLetters();
+  showScreen('letters');
+}
+
+/* ===== 07-trace.js ===== */
+/*
+ * 07-trace.js – tracing a letter with the finger.
+ *
+ * The letter is drawn as a wide light "road" with a dashed middle line. The
+ * stroke to do next shows a numbered start dot and an arrow. While the finger
+ * follows the stroke, the road fills with the letter's colour.
+ *
+ * How following works (kept forgiving for 3–5 year olds):
+ *   - Each stroke is resampled into checkpoints CP_STEP glyph units apart.
+ *   - A stroke starts when the finger touches near its first checkpoint.
+ *   - Then the finger only has to come within TOLERANCE of one of the next
+ *     LOOKAHEAD checkpoints; progress jumps to the farthest one reached.
+ *     The lookahead stops shortcuts across the letter (e.g. closing an O at once).
+ *   - Lifting the finger keeps the progress; the child continues where it stopped.
+ *   - Dots (i, j, ä …) are done by tapping near them.
+ *   - When the finger rests for IDLE_DEMO seconds, a glowing dot shows the way.
+ */
+
+const CP_STEP = 4;          // glyph units between checkpoints
+const TOLERANCE = 21;       // glyph units the finger may be off the line
+const MIN_TOL_PX = 30;      // …but never less than this many CSS pixels
+const LOOKAHEAD = 9;        // checkpoints the finger may skip ahead
+const IDLE_DEMO = 2.5;      // seconds without touch before the hint dot runs
+
+const trace = {
+  list: [], index: 0, symbol: 'A', text: 'A',
+  glyph: null, cps: [],          // checkpoints per stroke
+  stroke: 0, pos: 0, started: false, done: false,
+  view: { s: 1, ox: 0, oy: 0, w: 0, h: 0, top: 0, bottom: 0 },
+  finger: null, down: false, idle: 0, time: 0,
+};
+
+/** Opens the tracing screen on the active symbol with the given index. */
+function openTrace(index) {
+  trace.list = activeSymbols();
+  trace.index = (index + trace.list.length) % trace.list.length;
+  trace.symbol = trace.list[trace.index];
+  trace.text = spell(trace.symbol);
+  trace.glyph = glyphOf(trace.text);
+  trace.cps = trace.glyph.strokes.map(st => resample(st, CP_STEP));
+  resetTrace();
+  renderTraceCard();
+  showScreen('trace');
+  speak(SPOKEN_NAME[trace.symbol] || upper(trace.symbol));
+}
+
+function resetTrace() {
+  trace.stroke = 0; trace.pos = 0; trace.started = false; trace.done = false;
+  trace.idle = 0; trace.finger = null;
+  $('trace').classList.remove('done');
+}
+
+/** Picture card above the letter: emoji and the word with the letter in colour. */
+function renderTraceCard() {
+  const info = LETTER_WORD[trace.symbol];
+  const word = spellWord(info.word);
+  $('trace-pic').textContent = emojiOf(info.word);
+  // Split the word so that the traced symbol is one unit and can be coloured.
+  const low = word.toLowerCase(), key = trace.symbol.toLowerCase();
+  let at = info.inside ? low.indexOf(key, 1) : low.indexOf(key);
+  if (at < 0) at = low.indexOf(key);
+  const units = [], colors = [];
+  for (let i = 0; i < word.length;) {
+    if (i === at) { units.push(word.slice(i, i + key.length)); colors.push(colorOf(trace.symbol)); i += key.length; }
+    else { units.push(word[i]); colors.push('#9aa0b4'); i++; }
+  }
+  $('trace-word').innerHTML = wordSVG(units, { colors, height: 46 });
+}
+
+/** Sentence for the finished letter: "A wie Apfel" or "X, wie in Taxi". */
+function tracePhrase() {
+  const info = LETTER_WORD[trace.symbol];
+  const name = SPOKEN_NAME[trace.symbol] || upper(trace.symbol);
+  return info.inside ? `${name}, wie in ${info.word}` : `${name} wie ${info.word}`;
+}
+
+/** Fits the letter into the canvas. Called on open and on resize. */
+function resizeTrace() {
+  const c = $('trace-canvas');
+  const box = $('trace-area').getBoundingClientRect();
+  const dpr = window.devicePixelRatio || 1;
+  c.width = Math.max(1, box.width * dpr);
+  c.height = Math.max(1, box.height * dpr);
+  c.style.width = box.width + 'px';
+  c.style.height = box.height + 'px';
+  if (!trace.glyph) return;
+  // Fixed school lines: capitals use 0..100 (+ room for umlaut dots),
+  // small letters use 0..135 so ascenders and descenders are visible.
+  const top = DB.settings.upper ? -32 : -12;
+  const bottom = DB.settings.upper ? 114 : 148;
+  const gw = trace.glyph.width + 70;
+  const s = Math.min(box.height * 0.96 / (bottom - top), box.width * 0.94 / gw);
+  trace.view = {
+    s, w: box.width, h: box.height, top, bottom,
+    ox: (box.width - trace.glyph.width * s) / 2,
+    oy: (box.height - (bottom - top) * s) / 2 - top * s,
+  };
+}
+
+/** Glyph units -> CSS pixels. */
+function toPx(p) {
+  const v = trace.view;
+  return [v.ox + p[0] * v.s, v.oy + p[1] * v.s];
+}
+
+/** Finger position (CSS pixels) -> glyph units. */
+function toGlyph(x, y) {
+  const v = trace.view;
+  return [(x - v.ox) / v.s, (y - v.oy) / v.s];
+}
+
+function tolerance() {
+  return Math.max(TOLERANCE, MIN_TOL_PX / trace.view.s);
+}
+
+/** Moves the progress along the current stroke for a finger at glyph point g. */
+function feedTrace(g) {
+  if (trace.done) return;
+  const cps = trace.cps[trace.stroke];
+  const tol = tolerance();
+  const near = p => Math.hypot(p[0] - g[0], p[1] - g[1]) <= tol;
+  if (!trace.started) {
+    // Starting is a little easier than following: 1.3 × the tolerance.
+    if (Math.hypot(cps[0][0] - g[0], cps[0][1] - g[1]) > tol * 1.3) return;
+    trace.started = true;
+    trace.pos = 0;
+  }
+  for (let j = Math.min(cps.length - 1, trace.pos + LOOKAHEAD); j > trace.pos; j--) {
+    if (near(cps[j])) { trace.pos = j; break; }
+  }
+  if (trace.pos >= cps.length - 1) finishStroke();
+}
+
+function finishStroke() {
+  trace.stroke++;
+  trace.pos = 0;
+  trace.started = false;
+  if (trace.stroke >= trace.cps.length) finishLetter();
+  else SFX.stroke();
+}
+
+function finishLetter() {
+  trace.done = true;
+  DB.traced[tracedKey(trace.symbol)] = true;
+  save();
+  $('trace').classList.add('done');
+  SFX.win();
+  confetti();
+  setTimeout(() => { if (trace.done && screen === 'trace') speak(tracePhrase()); }, 500);
+}
+
+/* ---------- drawing ---------- */
+
+function drawTrace(dt) {
+  const c = $('trace-canvas');
+  const ctx = c.getContext('2d');
+  const dpr = window.devicePixelRatio || 1;
+  const v = trace.view, s = v.s;
+  const color = colorOf(trace.symbol);
+  ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  ctx.clearRect(0, 0, v.w, v.h);
+  if (!trace.glyph) return;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+
+  // School lines.
+  const line = (y, dash, alpha) => {
+    const py = v.oy + y * s;
+    ctx.setLineDash(dash);
+    ctx.strokeStyle = `rgba(90,110,160,${alpha})`;
+    ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(8, py); ctx.lineTo(v.w - 8, py); ctx.stroke();
+  };
+  line(0, [], 0.25);
+  line(100, [], 0.45);
+  if (!DB.settings.upper) { line(45, [10, 8], 0.3); line(135, [], 0.2); }
+  ctx.setLineDash([]);
+
+  const pathOf = pts => {
+    ctx.beginPath();
+    pts.forEach((p, i) => { const [x, y] = toPx(p); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); });
+  };
+  const dot = (p, r) => { const [x, y] = toPx(p); ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); };
+
+  // The road: outline, then white.
+  for (const [w, col] of [[34, '#d5dbee'], [28, '#ffffff']]) {
+    for (const st of trace.glyph.strokes) {
+      if (st.length === 1) { dot(st[0], w * s * 0.62); ctx.fillStyle = col; ctx.fill(); }
+      else { pathOf(st); ctx.strokeStyle = col; ctx.lineWidth = w * s; ctx.stroke(); }
+    }
+  }
+
+  // Dashed middle line on strokes not yet done.
+  ctx.setLineDash([3 * s, 6 * s]);
+  ctx.strokeStyle = color + '88';
+  ctx.lineWidth = Math.max(2, 2.5 * s);
+  trace.glyph.strokes.forEach((st, i) => {
+    if (i < trace.stroke || st.length === 1) return;
+    pathOf(st); ctx.stroke();
+  });
+  ctx.setLineDash([]);
+
+  // Filled part: finished strokes plus progress on the current one.
+  ctx.strokeStyle = color;
+  ctx.fillStyle = color;
+  trace.cps.forEach((cps, i) => {
+    let pts = null;
+    if (i < trace.stroke || trace.done) pts = cps;
+    else if (i === trace.stroke && trace.started) pts = cps.slice(0, trace.pos + 1);
+    if (!pts) return;
+    if (cps.length === 1 || pts.length === 1) { dot(pts[0], 22 * s * 0.6); ctx.fill(); }
+    else { pathOf(pts); ctx.lineWidth = 22 * s; ctx.stroke(); }
+  });
+
+  if (!trace.done) {
+    const cps = trace.cps[trace.stroke];
+    const pulse = 1 + 0.12 * Math.sin(trace.time * 6);
+    // Arrow showing the direction of the current stroke.
+    if (cps.length > 1 && !trace.started) {
+      const a = toPx(cps[0]), b = toPx(cps[Math.min(cps.length - 1, 7)]);
+      const ang = Math.atan2(b[1] - a[1], b[0] - a[0]);
+      const tip = [a[0] + Math.cos(ang) * 34 * s, a[1] + Math.sin(ang) * 34 * s];
+      ctx.fillStyle = '#ffb703';
+      ctx.beginPath();
+      ctx.moveTo(tip[0] + Math.cos(ang) * 10 * s, tip[1] + Math.sin(ang) * 10 * s);
+      ctx.lineTo(tip[0] + Math.cos(ang + 2.4) * 11 * s, tip[1] + Math.sin(ang + 2.4) * 11 * s);
+      ctx.lineTo(tip[0] + Math.cos(ang - 2.4) * 11 * s, tip[1] + Math.sin(ang - 2.4) * 11 * s);
+      ctx.closePath(); ctx.fill();
+    }
+    // Numbered start dot (or the tap target for a dot).
+    const start = trace.started ? cps[trace.pos] : cps[0];
+    dot(start, 15 * s * (trace.started ? 1 : pulse));
+    ctx.fillStyle = trace.started ? '#ffffff' : color;
+    ctx.fill();
+    ctx.lineWidth = 3; ctx.strokeStyle = color; ctx.stroke();
+    if (!trace.started) {
+      const [x, y] = toPx(start);
+      ctx.fillStyle = '#fff';
+      ctx.font = `900 ${Math.round(17 * s)}px system-ui, sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillText(String(trace.stroke + 1), x, y + 1);
+    }
+    // Hint dot running along the rest of the stroke after a pause.
+    if (trace.idle > IDLE_DEMO && cps.length > 1) {
+      const rest = cps.slice(trace.started ? trace.pos : 0);
+      const k = Math.floor(((trace.idle - IDLE_DEMO) % 1.8) / 1.8 * rest.length);
+      dot(rest[Math.min(rest.length - 1, k)], 11 * s);
+      ctx.fillStyle = 'rgba(255,183,3,0.9)'; ctx.fill();
+    }
+  }
+
+  // Sparkle under the finger.
+  if (trace.down && trace.finger) {
+    ctx.beginPath(); ctx.arc(trace.finger[0], trace.finger[1], 14, 0, Math.PI * 2);
+    ctx.fillStyle = color + '55'; ctx.fill();
+  }
+}
+
+/* ---------- input ---------- */
+
+function setupTraceInput() {
+  const c = $('trace-canvas');
+  const at = e => {
+    const r = c.getBoundingClientRect();
+    return [e.clientX - r.left, e.clientY - r.top];
+  };
+  c.addEventListener('pointerdown', e => {
+    e.preventDefault();
+    try { c.setPointerCapture(e.pointerId); } catch (err) { /* synthetic events */ }
+    trace.down = true; trace.idle = 0;
+    trace.finger = at(e);
+    feedTrace(toGlyph(...trace.finger));
+  });
+  c.addEventListener('pointermove', e => {
+    if (!trace.down) return;
+    trace.finger = at(e); trace.idle = 0;
+    feedTrace(toGlyph(...trace.finger));
+  });
+  const up = () => { trace.down = false; trace.idle = 0; };
+  c.addEventListener('pointerup', up);
+  c.addEventListener('pointercancel', up);
+
+  $('tr-prev').onclick = () => { SFX.pop(); openTrace(trace.index - 1); };
+  $('tr-next').onclick = () => { SFX.pop(); openTrace(trace.index + 1); };
+  $('tr-again').onclick = () => { SFX.pop(); resetTrace(); };
+  $('tr-say').onclick = () => speak(tracePhrase());
+  $('trace-card').onclick = () => speak(tracePhrase());
+}
+
+/* ===== 08-gap.js ===== */
+/*
+ * 08-gap.js – the gap game "Welcher Buchstabe fehlt?".
+ *
+ * A round: a picture (emoji), its word with one unit missing, and three big
+ * letter buttons. The child taps one:
+ *   right -> the letter appears in the gap, confetti, a star, the word is spoken,
+ *            and the next round starts after NEXT_DELAY ms
+ *   wrong -> the button shakes and greys out; no penalty, the child tries again
+ *
+ * Which unit may be missing follows the parent switches (see unitAllowed and
+ * tokenize in 03-state.js): umlauts only with "Umlaute" on, Sch/Ch/Au/Ei/Eu as
+ * one unit only with "Doppellaute" on. The last RECENT words are not repeated.
+ */
+
+const NEXT_DELAY = 2300;
+const RECENT = 20;
+
+const gap = {
+  word: '', emoji: '', units: [], index: 0, answer: '', options: [],
+  solved: false, recent: [], timer: 0,
+};
+
+function openGap() {
+  showScreen('gap');
+  newGapRound();
+}
+
+function pick(list) { return list[Math.floor(Math.random() * list.length)]; }
+
+function shuffle(list) {
+  for (let i = list.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [list[i], list[j]] = [list[j], list[i]];
+  }
+  return list;
+}
+
+/** Starts a new round. `forceWord` (canonical word) is used by the tests. */
+function newGapRound(forceWord) {
+  clearTimeout(gap.timer);
+  const fresh = WORDS.filter(w => !gap.recent.includes(w[0]));
+  const entry = forceWord ? WORDS.find(w => w[0] === forceWord) : pick(fresh.length ? fresh : WORDS);
+  gap.recent = [...gap.recent, entry[0]].slice(-RECENT);
+  gap.word = spellWord(entry[0]);
+  gap.emoji = entry[1];
+  gap.units = tokenize(gap.word);
+  const allowed = gap.units.map((u, i) => (unitAllowed(u) ? i : -1)).filter(i => i >= 0);
+  gap.index = pick(allowed);
+  gap.answer = gap.units[gap.index].text;
+  gap.options = gapOptions(gap.answer, gap.index === 0);
+  gap.solved = false;
+  renderGap();
+  setTimeout(() => { if (screen === 'gap' && !gap.solved) speak(entry[0]); }, 300);
+}
+
+/**
+ * The answer plus two different wrong choices, shuffled. All three are written
+ * the same way as the gap (capital at the start of a word in small mode).
+ * A missing Sch/Ch/Au/Ei/Eu gets one other digraph among the wrong choices.
+ */
+function gapOptions(answer, first) {
+  const ans = canonical(answer);
+  const pool = activeSymbols().filter(s => s !== ans);
+  const wrong = [];
+  if (DIGRAPHS.includes(ans)) wrong.push(pick(pool.filter(s => DIGRAPHS.includes(s))));
+  while (wrong.length < 2) {
+    const s = pick(pool.filter(x => !DIGRAPHS.includes(x)));
+    if (!wrong.includes(s)) wrong.push(s);
+  }
+  return shuffle([answer, ...wrong.map(s => spell(s, first))]);
+}
+
+function renderGap() {
+  $('gap-pic').textContent = gap.emoji;
+  $('gap-pic').classList.remove('pop');
+  $('gap-stars').textContent = '⭐ ' + DB.stars;
+  renderGapWord();
+  const box = $('gap-options');
+  box.innerHTML = '';
+  gap.options.forEach((opt, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.id = 'opt-' + i;
+    b.innerHTML = textSVG(opt, { color: colorOf(opt), height: 64 });
+    b.onclick = () => chooseGap(i);
+    box.appendChild(b);
+  });
+}
+
+function renderGapWord() {
+  const texts = gap.units.map(u => u.text);
+  const colors = texts.map((t, i) => (i === gap.index ? colorOf(gap.answer) : '#3a3a4a'));
+  const gw = Math.max(62, glyphOf(gap.answer).width + 26);
+  // Scale long words down so they fit the screen width.
+  const height = Math.min(78, Math.max(40, 560 / Math.max(4, gap.word.length)));
+  $('gap-word').innerHTML = wordSVG(texts, { colors, gap: gap.solved ? -1 : gap.index, gapWidth: gw, height });
+}
+
+function chooseGap(i) {
+  if (gap.solved) return;
+  const b = $('opt-' + i);
+  if (gap.options[i] === gap.answer) {
+    gap.solved = true;
+    b.classList.add('right');
+    renderGapWord();
+    $('gap-pic').classList.add('pop');
+    DB.stars++;
+    save();
+    $('gap-stars').textContent = '⭐ ' + DB.stars;
+    SFX.win();
+    confetti(70);
+    speak('Super! ' + canonicalWord());
+    gap.timer = setTimeout(() => { if (screen === 'gap') newGapRound(); }, NEXT_DELAY);
+  } else if (!b.disabled) {
+    b.disabled = true;
+    b.classList.add('wrong');
+    SFX.wrong();
+  }
+}
+
+/** The word in normal spelling (for speech, which would spell out "MAUS"). */
+function canonicalWord() {
+  const entry = WORDS.find(w => spellWord(w[0]) === gap.word);
+  return entry ? entry[0] : gap.word;
+}
+
+function setupGap() {
+  $('gap-pic').onclick = () => speak(canonicalWord());
+  $('gap-say').onclick = () => speak(canonicalWord());
+}
+
+/* ===== 09-main.js ===== */
+/*
+ * 09-main.js – home screen, parent settings, back button, main loop, start.
+ *
+ * Parent settings open only after holding the gear for HOLD_MS, so a child
+ * does not change them by accident. Every change is saved at once.
+ *
+ * window.__back() is called by MainActivity for the Android back button.
+ * It returns true if it handled the press and false if the app should close.
+ */
+
+const HOLD_MS = 1200;
+
+function renderHome() {
+  // Not .map(spell): map would pass the index as spell's `first` argument.
+  const word = ['A', 'B', 'C'].map(s => spell(s));
+  $('home-title').innerHTML = wordSVG(word, { colors: word.map(colorOf), height: 96 });
+  $('home-trace-icon').innerHTML = wordSVG(['A', 'b'], { colors: ['#e63946', '#1d8fe1'], height: 54 });
+}
+
+/* ---------- parent settings ---------- */
+
+function setupSettings() {
+  const gear = $('gear');
+  let holdTimer = 0;
+  const start = e => {
+    e.preventDefault();
+    gear.classList.add('holding');
+    holdTimer = setTimeout(() => { gear.classList.remove('holding'); openSettings(); }, HOLD_MS);
+  };
+  const stop = () => { clearTimeout(holdTimer); gear.classList.remove('holding'); };
+  gear.addEventListener('pointerdown', start);
+  gear.addEventListener('pointerup', stop);
+  gear.addEventListener('pointerleave', stop);
+  gear.addEventListener('pointercancel', stop);
+
+  $('set-upper').onclick = () => changeSetting('upper', true);
+  $('set-lower').onclick = () => changeSetting('upper', false);
+  for (const k of ['umlaut', 'digraph', 'sound']) {
+    $('set-' + k).onchange = e => changeSetting(k, e.target.checked);
+  }
+  $('set-close').onclick = closeSettings;
+  $('version').textContent = 'ABC-Finger · Version ' + VERSION;
+}
+
+function openSettings() {
+  renderSettings();
+  $('settings').hidden = false;
+}
+
+function closeSettings() {
+  $('settings').hidden = true;
+  renderHome();
+}
+
+function renderSettings() {
+  $('set-upper').classList.toggle('on', DB.settings.upper);
+  $('set-lower').classList.toggle('on', !DB.settings.upper);
+  for (const k of ['umlaut', 'digraph', 'sound']) $('set-' + k).checked = DB.settings[k];
+}
+
+function changeSetting(key, value) {
+  DB.settings[key] = value;
+  save();
+  renderSettings();
+}
+
+/* ---------- navigation ---------- */
+
+/** Android back button: settings -> close, trace -> letters, letters/gap -> home. */
+window.__back = () => {
+  if (!$('settings').hidden) { closeSettings(); return true; }
+  if (screen === 'trace') { openLetters(); return true; }
+  if (screen === 'letters' || screen === 'gap') { goHome(); return true; }
+  return false;
+};
+
+function goHome() {
+  clearTimeout(gap.timer);
+  renderHome();
+  showScreen('home');
+}
+
+/* ---------- loop and start ---------- */
+
+let lastFrame = performance.now();
+
+function frame(now) {
+  const dt = Math.min(0.1, (now - lastFrame) / 1000);
+  lastFrame = now;
+  if (screen === 'trace') {
+    trace.time += dt;
+    if (!trace.down) trace.idle += dt;
+    drawTrace(dt);
+  }
+  requestAnimationFrame(frame);
+}
+
+function unlockAudio() {
+  getAudio();
+}
+
+function start() {
+  fx.canvas = $('fx');
+  fx.ctx = fx.canvas.getContext('2d');
+  resizeFx();
+  addEventListener('resize', () => { resizeFx(); if (screen === 'trace') resizeTrace(); });
+  addEventListener('pointerdown', unlockAudio, { once: true });
+
+  $('go-trace').onclick = () => { SFX.pop(); openLetters(); };
+  $('go-gap').onclick = () => { SFX.pop(); openGap(); };
+  for (const b of document.querySelectorAll('[data-home]')) b.onclick = () => { SFX.pop(); goHome(); };
+  $('trace-back').onclick = () => { SFX.pop(); openLetters(); };
+
+  setupSettings();
+  setupTraceInput();
+  setupGap();
+  renderHome();
+  showScreen('home');
+  requestAnimationFrame(frame);
+}
+
+start();
+
+/* ===== 99-debug.js ===== */
+/*
+ * 99-debug.js – hooks for the automated tests (tests/*.js). Not used by the app.
+ *
+ * window.__abc gives the tests access to the app's data and lets them drive
+ * screens without guessing pixel positions.
+ */
+window.__abc = {
+  DB, WORDS, LETTER_WORD, UPPER, LOWER, trace, gap,
+  activeSymbols, glyphOf, resample, tokenize, spell, spellWord, unitAllowed,
+  openTrace, openGap, openLetters, goHome, newGapRound, changeSetting, openSettings,
+  renderHome,
+  screen: () => screen,
+  spoken: () => lastSpoken,
+  /** Current stroke checkpoints of the tracing screen in CSS pixels, relative to the canvas. */
+  strokesPx: () => trace.cps.map(cps => cps.map(toPx)),
+};
+})();
+</script>
+</body></html>
