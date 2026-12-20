@@ -7,18 +7,41 @@
  *            and the next round starts after NEXT_DELAY ms
  *   wrong -> the button shakes and greys out; no penalty, the child tries again
  *
- * Which unit may be missing follows the parent switches (see unitAllowed and
- * tokenize in 03-state.js): umlauts only with "Umlaute" on, Sch/Ch/Au/Ei/Eu as
- * one unit only with "Doppellaute" on. The last RECENT words are not repeated.
+ * Two ways of choosing the word:
+ *   all letters chosen ("Alle")  -> any word, any allowed unit may be missing;
+ *                                   the last RECENT words are not repeated
+ *   some letters chosen (A, B …) -> only words of these letters (wordPlaces in
+ *                                   03-state.js), the chosen letter is missing,
+ *                                   usually at the start ("_NTE"). The words go
+ *                                   round as a shuffled deck: every word once,
+ *                                   then the deck is shuffled again.
+ *
+ * Which unit may be missing also follows the parent switches (see unitAllowed
+ * and tokenize in 03-state.js): umlauts only with "Umlaute" on, Sch/Ch/Au/Ei/Eu
+ * as one unit only with "Doppellaute" on.
  */
 
 const NEXT_DELAY = 2300;
-const RECENT = 20;
+const RECENT = 20;   // words not repeated in "Alle" mode
 
 const gap = {
   word: '', emoji: '', units: [], index: 0, answer: '', options: [],
   solved: false, recent: [], timer: 0,
+  deck: [], deckKey: '',   // shuffled word places for the chosen letters
 };
+
+/** Next place from the deck of the chosen letters; rebuilds the deck when it is empty or the choice changed. */
+function nextFromDeck() {
+  const key = selectedSymbols().join(',') + '|' + DB.settings.upper + DB.settings.digraph;
+  if (key !== gap.deckKey || !gap.deck.length) {
+    const last = gap.deckKey === key ? gap.recent[gap.recent.length - 1] : null;
+    gap.deck = shuffle(selectedSymbols().flatMap(wordPlaces));
+    // Do not start the new round of the deck with the word just played.
+    if (gap.deck.length > 1 && gap.deck[gap.deck.length - 1].entry[0] === last) gap.deck.unshift(gap.deck.pop());
+    gap.deckKey = key;
+  }
+  return gap.deck.pop();
+}
 
 function openGap() {
   showScreen('gap');
@@ -38,14 +61,26 @@ function shuffle(list) {
 /** Starts a new round. `forceWord` (canonical word) is used by the tests. */
 function newGapRound(forceWord) {
   clearTimeout(gap.timer);
-  const fresh = WORDS.filter(w => !gap.recent.includes(w[0]));
-  const entry = forceWord ? WORDS.find(w => w[0] === forceWord) : pick(fresh.length ? fresh : WORDS);
+  let entry, index = -1;
+  if (forceWord) {
+    entry = WORDS.find(w => w[0] === forceWord);
+  } else if (allSelected()) {
+    const fresh = WORDS.filter(w => !gap.recent.includes(w[0]));
+    entry = pick(fresh.length ? fresh : WORDS);
+  } else {
+    const place = nextFromDeck();
+    entry = place.entry;
+    index = place.index;
+  }
   gap.recent = [...gap.recent, entry[0]].slice(-RECENT);
   gap.word = spellWord(entry[0]);
   gap.emoji = entry[1];
   gap.units = tokenize(gap.word);
-  const allowed = gap.units.map((u, i) => (unitAllowed(u) ? i : -1)).filter(i => i >= 0);
-  gap.index = pick(allowed);
+  if (index < 0) {
+    const allowed = gap.units.map((u, i) => (unitAllowed(u) ? i : -1)).filter(i => i >= 0);
+    index = pick(allowed);
+  }
+  gap.index = index;
   gap.answer = gap.units[gap.index].text;
   gap.options = gapOptions(gap.answer, gap.index === 0);
   gap.solved = false;

@@ -14,6 +14,25 @@
       <span class="card-emoji">🧩</span>
       <span class="card-label">Welcher Buchstabe fehlt?</span>
     </button>
+    <button id="go-pick" class="card card-pick">
+      <span id="home-pick-icon" class="card-icon"></span>
+      <span class="card-emoji">✅</span>
+      <span class="card-label">Meine Buchstaben</span>
+    </button>
+  </section>
+
+  <!-- "Meine Buchstaben": choose the letters to practise. -->
+  <section id="pick" class="screen" hidden>
+    <header class="bar">
+      <button class="round" data-home aria-label="Start">🏠</button>
+      <span id="pick-count" class="stars">Alle</span>
+      <span class="round ghost"></span>
+    </header>
+    <div class="pick-buttons">
+      <button id="pick-all" class="pill">✅ Alle</button>
+      <button id="pick-none" class="pill">⬜ Keine</button>
+    </div>
+    <div id="pick-grid" class="grid"></div>
   </section>
 
   <!-- Letter overview. -->
@@ -36,7 +55,11 @@
       </div>
       <button id="tr-say" class="round" aria-label="Vorlesen">🔊</button>
     </header>
-    <div id="trace-area"><canvas id="trace-canvas"></canvas></div>
+    <div id="trace-area">
+      <canvas id="trace-canvas"></canvas>
+      <!-- After finishing: all words of the letter (07-trace.js showTraceGallery). -->
+      <div id="trace-gallery" class="gallery" hidden></div>
+    </div>
     <footer class="controls">
       <button id="tr-prev" class="round big" aria-label="Vorheriger">◀</button>
       <button id="tr-again" class="round big" aria-label="Nochmal">↺</button>

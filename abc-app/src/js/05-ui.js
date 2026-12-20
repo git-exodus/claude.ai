@@ -8,7 +8,7 @@
  *   colorOf(symbol)        fixed colour of a symbol (neighbouring letters differ)
  *   textSVG(text, opts)    SVG markup of a string drawn with the stroke shapes
  *   wordSVG(units, opts)   like textSVG, but per unit, with an optional gap box
- *   showScreen(id)         switches between home, letters, trace and gap
+ *   showScreen(id)         switches between home, pick, letters, trace and gap
  *   confetti()             a burst of confetti over the whole screen
  */
 
@@ -77,7 +77,7 @@ function wordSVG(units, { colors = [], gap = -1, gapWidth = 60, height = 60 } = 
     `fill="none" stroke-width="${STROKE_W}" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
 }
 
-/** Name of the screen on display: 'home', 'letters', 'trace' or 'gap'. */
+/** Name of the screen on display: 'home', 'pick', 'letters', 'trace' or 'gap'. */
 let screen = 'home';
 
 function showScreen(id) {

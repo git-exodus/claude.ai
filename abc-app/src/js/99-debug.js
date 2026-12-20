@@ -8,7 +8,8 @@ window.__abc = {
   DB, WORDS, LETTER_WORD, UPPER, LOWER, trace, gap,
   activeSymbols, glyphOf, resample, tokenize, spell, spellWord, unitAllowed,
   openTrace, openGap, openLetters, goHome, newGapRound, changeSetting, openSettings,
-  renderHome,
+  renderHome, openPick, pickAll, pickNone, togglePick, selectedSymbols, allSelected, wordPlaces, wordsFor,
+  tracePhrase,
   screen: () => screen,
   spoken: () => lastSpoken,
   /** Current stroke checkpoints of the tracing screen in CSS pixels, relative to the canvas. */

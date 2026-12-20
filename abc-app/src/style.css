@@ -17,10 +17,10 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 .glyph { display: block; overflow: visible; }
 
 /* ---------- home ---------- */
-#home { align-items: center; justify-content: center; gap: 22px; position: relative; }
+#home { align-items: center; justify-content: center; gap: 16px; position: relative; }
 .home-title { margin-bottom: 4px; animation: bob 3s ease-in-out infinite; }
 .card {
-  width: min(92vw, 420px); min-height: 150px; border-radius: 30px;
+  width: min(92vw, 420px); min-height: 124px; border-radius: 30px;
   display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto;
   align-items: center; padding: 18px 22px; text-align: left;
   box-shadow: 0 8px 0 rgba(0,0,0,.12), 0 14px 28px rgba(0,0,0,.12);
@@ -29,6 +29,10 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 .card:active { transform: translateY(5px); box-shadow: 0 3px 0 rgba(0,0,0,.12); }
 .card-trace { background: linear-gradient(135deg, #ffd166, #ff9f68); }
 .card-gap { background: linear-gradient(135deg, #8ee3c8, #6ab8ff); }
+.card-pick { background: linear-gradient(135deg, #d7b8ff, #ff9ccf); min-height: 104px; }
+.pick-all { font-weight: 900; font-size: 30px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.15); }
+.pick-more { font-weight: 900; font-size: 30px; color: #fff; margin-left: 4px; }
+#home-pick-icon { display: flex; align-items: flex-end; }
 .card-icon { grid-row: 1; grid-column: 1; }
 .card-emoji-big { font-size: 64px; line-height: 1; }
 .card-emoji { grid-row: 1; grid-column: 2; font-size: 54px; }
@@ -65,6 +69,14 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 .tile:active { transform: translateY(3px); }
 .tile-star { position: absolute; top: -6px; right: -4px; font-size: 22px; }
 
+/* ---------- letter choice ---------- */
+.pick-buttons { display: flex; gap: 12px; justify-content: center; margin-top: 6px; }
+.pill { padding: 12px 22px; border-radius: 30px; background: #fff; font-weight: 800; font-size: 20px; box-shadow: 0 4px 0 rgba(0,0,0,.1); }
+.pill:active { transform: translateY(3px); }
+.tile.unpicked { background: rgba(255,255,255,.55); box-shadow: none; }
+.tile.picked { outline: 4px solid #7bd389; }
+.tile-check { position: absolute; top: -8px; right: -6px; width: 28px; height: 28px; border-radius: 50%; background: #4cc46a; color: #fff; font-size: 16px; font-weight: 900; display: grid; place-items: center; }
+
 /* ---------- trace ---------- */
 .pic-card {
   flex: 1; min-width: 0; height: 64px; background: #fff; border-radius: 20px; display: flex; align-items: center;
@@ -73,6 +85,15 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 .pic { font-size: 40px; line-height: 1; }
 #trace-area { flex: 1; min-height: 0; position: relative; margin: 10px 0; background: rgba(255,255,255,.55); border-radius: 28px; }
 #trace-canvas { position: absolute; inset: 0; touch-action: none; }
+.gallery {
+  position: absolute; left: 8px; right: 8px; bottom: 8px; display: flex; gap: 10px; overflow-x: auto;
+  padding: 10px; background: rgba(255,255,255,.92); border-radius: 22px; box-shadow: 0 4px 14px rgba(0,0,0,.12);
+  animation: slideup .4s ease;
+}
+.chip { flex: none; display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 8px 10px; border-radius: 16px; background: #f4f6fc; }
+.chip:active { transform: scale(.95); }
+.chip-pic { font-size: 40px; line-height: 1; }
+@keyframes slideup { from { transform: translateY(40px); opacity: 0; } }
 .controls { display: flex; justify-content: space-between; align-items: center; padding: 0 6px; }
 #trace.done .pic-card { animation: pop .6s ease; }
 #trace.done .next { background: #7bd389; animation: pulse 1s ease-in-out infinite; }

@@ -30,9 +30,9 @@ const trace = {
   finger: null, down: false, idle: 0, time: 0,
 };
 
-/** Opens the tracing screen on the active symbol with the given index. */
+/** Opens the tracing screen on the chosen symbol with the given index. */
 function openTrace(index) {
-  trace.list = activeSymbols();
+  trace.list = selectedSymbols();
   trace.index = (index + trace.list.length) % trace.list.length;
   trace.symbol = trace.list[trace.index];
   trace.text = spell(trace.symbol);
@@ -48,6 +48,24 @@ function resetTrace() {
   trace.stroke = 0; trace.pos = 0; trace.started = false; trace.done = false;
   trace.idle = 0; trace.finger = null;
   $('trace').classList.remove('done');
+  $('trace-gallery').hidden = true;
+}
+
+/**
+ * Splits a written word so that `symbol` is one unit and can be coloured:
+ * returns { units, colors } for wordSVG. `inside` looks for the symbol after
+ * the first letter first ("X wie in Taxi").
+ */
+function splitWordFor(word, symbol, inside = false) {
+  const low = word.toLowerCase(), key = symbol.toLowerCase();
+  let at = inside ? low.indexOf(key, 1) : low.indexOf(key);
+  if (at < 0) at = low.indexOf(key);
+  const units = [], colors = [];
+  for (let i = 0; i < word.length;) {
+    if (i === at) { units.push(word.slice(i, i + key.length)); colors.push(colorOf(symbol)); i += key.length; }
+    else { units.push(word[i]); colors.push('#9aa0b4'); i++; }
+  }
+  return { units, colors };
 }
 
 /** Picture card above the letter: emoji and the word with the letter in colour. */
@@ -55,23 +73,39 @@ function renderTraceCard() {
   const info = LETTER_WORD[trace.symbol];
   const word = spellWord(info.word);
   $('trace-pic').textContent = emojiOf(info.word);
-  // Split the word so that the traced symbol is one unit and can be coloured.
-  const low = word.toLowerCase(), key = trace.symbol.toLowerCase();
-  let at = info.inside ? low.indexOf(key, 1) : low.indexOf(key);
-  if (at < 0) at = low.indexOf(key);
-  const units = [], colors = [];
-  for (let i = 0; i < word.length;) {
-    if (i === at) { units.push(word.slice(i, i + key.length)); colors.push(colorOf(trace.symbol)); i += key.length; }
-    else { units.push(word[i]); colors.push('#9aa0b4'); i++; }
-  }
+  const { units, colors } = splitWordFor(word, trace.symbol, info.inside);
   $('trace-word').innerHTML = wordSVG(units, { colors, height: 46 });
 }
 
-/** Sentence for the finished letter: "A wie Apfel" or "X, wie in Taxi". */
-function tracePhrase() {
+/**
+ * Sentence for the finished letter: "A wie Apfel" or "X, wie in Taxi".
+ * With `all` set, the other words of the letter follow, at most SPOKEN_WORDS
+ * in total ("E wie Ente, Ei, Eis, Eule, Elefant, Erdbeere"); the gallery shows all.
+ */
+const SPOKEN_WORDS = 6;
+
+function tracePhrase(all = false) {
   const info = LETTER_WORD[trace.symbol];
   const name = SPOKEN_NAME[trace.symbol] || upper(trace.symbol);
-  return info.inside ? `${name}, wie in ${info.word}` : `${name} wie ${info.word}`;
+  const words = all ? wordsFor(trace.symbol).map(w => w[0]).slice(0, SPOKEN_WORDS) : [info.word];
+  if (!words.includes(info.word)) words.unshift(info.word);
+  return (info.inside ? `${name}, wie in ` : `${name} wie `) + words.join(', ');
+}
+
+/** After finishing: all words of the letter as picture chips; tapping one says it. */
+function showTraceGallery() {
+  const box = $('trace-gallery');
+  box.innerHTML = '';
+  for (const [word, emoji] of wordsFor(trace.symbol)) {
+    const chip = document.createElement('button');
+    chip.className = 'chip';
+    const { units, colors } = splitWordFor(spellWord(word), trace.symbol);
+    chip.innerHTML = `<span class="chip-pic">${emoji}</span>` + wordSVG(units, { colors, height: 26 });
+    chip.onclick = () => speak(word);
+    box.appendChild(chip);
+  }
+  box.hidden = false;
+  box.scrollLeft = 0;
 }
 
 /** Fits the letter into the canvas. Called on open and on resize. */
@@ -146,7 +180,8 @@ function finishLetter() {
   $('trace').classList.add('done');
   SFX.win();
   confetti();
-  setTimeout(() => { if (trace.done && screen === 'trace') speak(tracePhrase()); }, 500);
+  showTraceGallery();
+  setTimeout(() => { if (trace.done && screen === 'trace') speak(tracePhrase(true)); }, 500);
 }
 
 /* ---------- drawing ---------- */
@@ -283,6 +318,6 @@ function setupTraceInput() {
   $('tr-prev').onclick = () => { SFX.pop(); openTrace(trace.index - 1); };
   $('tr-next').onclick = () => { SFX.pop(); openTrace(trace.index + 1); };
   $('tr-again').onclick = () => { SFX.pop(); resetTrace(); };
-  $('tr-say').onclick = () => speak(tracePhrase());
-  $('trace-card').onclick = () => speak(tracePhrase());
+  $('tr-say').onclick = () => speak(tracePhrase(trace.done));
+  $('trace-card').onclick = () => speak(tracePhrase(trace.done));
 }

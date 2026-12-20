@@ -8,6 +8,8 @@
  *   settings.sound    speech and sounds on
  *   traced            { 'A': true, 'a': true, 'Sch': true, … } letters traced at least once
  *   stars             stars collected in the gap game
+ *   selected          symbols chosen on the "Meine Buchstaben" screen (canonical
+ *                     spelling: 'A', 'Ä', 'Sch'), or null for "all letters"
  */
 
 const SAVE_KEY = 'abc-finger-v1';
@@ -17,6 +19,7 @@ function blankDB() {
     settings: { upper: true, umlaut: false, digraph: false, sound: true },
     traced: {},
     stars: 0,
+    selected: null,
   };
 }
 
@@ -33,6 +36,10 @@ function loadDB() {
         for (const k of Object.keys(raw.traced)) if (raw.traced[k] === true) db.traced[k] = true;
       }
       if (Number.isFinite(raw.stars) && raw.stars >= 0) db.stars = Math.floor(raw.stars);
+      if (Array.isArray(raw.selected)) {
+        const known = [...BASE_LETTERS, ...UMLAUTS, ...DIGRAPHS];
+        db.selected = known.filter(k => raw.selected.includes(k));
+      }
     }
   } catch (e) { /* broken save: start fresh */ }
   return db;
@@ -76,6 +83,22 @@ function activeSymbols() {
   ];
 }
 
+/**
+ * Active symbols the child chose to practise. With nothing chosen (or only
+ * symbols whose switch is off) all active symbols count.
+ */
+function selectedSymbols() {
+  const active = activeSymbols();
+  if (!DB.selected) return active;
+  const chosen = active.filter(s => DB.selected.includes(s));
+  return chosen.length ? chosen : active;
+}
+
+/** True if every active symbol is chosen ("Alle"). */
+function allSelected() {
+  return selectedSymbols().length === activeSymbols().length;
+}
+
 /** Canonical symbol of a written unit ('a' -> 'A', 'sch' -> 'Sch', 'ß' -> 'ß'). */
 function canonical(unit) {
   if (unit === 'ß') return 'ß';
@@ -113,4 +136,32 @@ function unitAllowed(unit) {
   const c = canonical(unit.text);
   if (UMLAUTS.includes(c)) return DB.settings.umlaut;
   return BASE_LETTERS.includes(c) || DIGRAPHS.includes(c);
+}
+
+/**
+ * Places in words where `symbol` can be the missing piece, as
+ * [{ entry: [word, emoji], index }] with `index` = unit index in tokenize().
+ * Symbols are practised at the start of a word; those in INSIDE_OK may also
+ * sit inside (first occurrence per word). Uses the current switches, so with
+ * Doppellaute on "Schaf" belongs to Sch, not to S.
+ */
+function wordPlaces(symbol) {
+  const places = [];
+  for (const entry of WORDS) {
+    const units = tokenize(spellWord(entry[0]));
+    const index = INSIDE_OK.includes(symbol)
+      ? units.findIndex(u => canonical(u.text) === symbol)
+      : (canonical(units[0].text) === symbol ? 0 : -1);
+    if (index >= 0) places.push({ entry, index });
+  }
+  return places;
+}
+
+/** Words of a symbol for the gallery, its picture word (LETTER_WORD) first. */
+function wordsFor(symbol) {
+  const words = wordPlaces(symbol).map(p => p.entry);
+  const main = LETTER_WORD[symbol] && LETTER_WORD[symbol].word;
+  const i = words.findIndex(w => w[0] === main);
+  if (i > 0) words.unshift(words.splice(i, 1)[0]);
+  return words;
 }

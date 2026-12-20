@@ -63,7 +63,7 @@ async function setSettings(page, s) {
       noWordFor: Object.keys(__abc.LETTER_WORD).filter(k => !names.includes(__abc.LETTER_WORD[k].word)),
     };
   });
-  ok(data.count === 100 && data.unique === 100, '100 different words', data.count + '/' + data.unique);
+  ok(data.count === 300 && data.unique === 300, '300 different words', data.count + '/' + data.unique);
   ok(data.noEmoji.length === 0, 'every word has a picture', data.noEmoji.join(','));
   ok(data.uncovered.length === 0, 'every letter A–Z appears in some word', data.uncovered.join(','));
   ok(data.noWordFor.length === 0, 'every tracing word is in the word list', data.noWordFor.join(','));
@@ -91,6 +91,42 @@ async function setSettings(page, s) {
   });
   ok(spelling.up === 'FUß SCH', 'capital mode keeps ß and writes SCH', spelling.up);
   ok(spelling.low === 'Maus sch Sch', 'small mode: nouns capitalised, symbols small', spelling.low);
+
+
+  /* ---------- word lists per letter ---------- */
+  const lists = await page.evaluate(() => {
+    const r = {};
+    const syms = ['A','B','C','D','E','F','G','H','I','J','K','L','M','N','O','P','Q','R','S','T','U','V','W','X','Y','Z'];
+    __abc.changeSetting('umlaut', false); __abc.changeSetting('digraph', false);
+    r.counts = syms.map(s => s + __abc.wordPlaces(s).length).join(' ');
+    // Every word must sit in the list of its first letter.
+    const covered = new Set(syms.flatMap(s => __abc.wordPlaces(s).map(p => p.entry[0])));
+    r.orphans = __abc.WORDS.map(w => w[0]).filter(w => !covered.has(w));
+    // In each list the missing piece really is that letter.
+    r.wrong = syms.flatMap(s => __abc.wordPlaces(s).filter(p => {
+      const u = __abc.tokenize(__abc.spellWord(p.entry[0]))[p.index].text;
+      return u.toUpperCase() !== s;
+    }).map(p => s + ':' + p.entry[0]));
+    r.x = __abc.wordPlaces('X').map(p => p.entry[0]).join(',');
+    r.y = __abc.wordPlaces('Y').map(p => p.entry[0] + p.index).join(',');
+    __abc.changeSetting('umlaut', true); __abc.changeSetting('digraph', true);
+    r.empty = ['Ä','Ö','Ü','ß','Au','Ei','Eu','Sch','Ch', ...syms].filter(s => __abc.wordPlaces(s).length === 0);
+    r.sWithSch = __abc.wordPlaces('S').filter(p => p.entry[0].startsWith('Sch')).length;
+    r.sch = __abc.wordPlaces('Sch').length;
+    r.ae = __abc.wordPlaces('Ä').map(p => p.entry[0]).join(',');
+    __abc.changeSetting('umlaut', false); __abc.changeSetting('digraph', false);
+    r.galleryE = __abc.wordsFor('E').map(w => w[0]).slice(0, 3).join(',');
+    return r;
+  });
+  console.log('  words per letter: ' + lists.counts);
+  ok(lists.orphans.length === 0, 'every word is in the list of its first letter', lists.orphans.join(','));
+  ok(lists.wrong.length === 0, 'in every letter list the missing piece is that letter', lists.wrong.slice(0, 5).join(','));
+  ok(lists.x === 'Axt,Hexe,Taxi', 'X list: Axt, Hexe, Taxi (X inside)', lists.x);
+  ok(lists.y === 'Baby3,Cowboy5,Handy4,Pony3,Teddy4,Yoga0', 'Y list: Yoga at the start, Baby/Cowboy/Handy/Pony/Teddy inside', lists.y);
+  ok(lists.empty.length === 0, 'every letter, umlaut and digraph has at least one word', lists.empty.join(','));
+  ok(lists.sWithSch === 0 && lists.sch === 14, 'with Doppellaute on, Sch-words belong to Sch, not to S', lists.sWithSch + '/' + lists.sch);
+  ok(lists.ae.split(',').length >= 5, 'Ä list has words with ä inside', lists.ae);
+  ok(lists.galleryE === 'Ente,Ei,Eis', 'E gallery starts with the picture word Ente', lists.galleryE);
 
   /* ---------- switches and letter overview ---------- */
   const counts = [];
@@ -137,12 +173,12 @@ async function setSettings(page, s) {
   await page.evaluate(() => __abc.openTrace(0));
   await traceLetter(page);
   await page.waitForTimeout(700);
-  ok(await page.evaluate(() => __abc.spoken()) === 'A wie Apfel', 'speech after A: "A wie Apfel"', await page.evaluate(() => __abc.spoken()));
+  ok(await page.evaluate(() => __abc.spoken()) === 'A wie Apfel, Affe, Ameise, Ananas, Anker, Arm', 'speech after A: "A wie Apfel" and the next 5 A-words', await page.evaluate(() => __abc.spoken()));
   await page.screenshot({ path: 'trace-done.png' });
   await page.evaluate(() => __abc.openTrace(23));
   await traceLetter(page);
   await page.waitForTimeout(700);
-  ok(await page.evaluate(() => __abc.spoken()) === 'X, wie in Taxi', 'speech after X: "X, wie in Taxi"', await page.evaluate(() => __abc.spoken()));
+  ok(await page.evaluate(() => __abc.spoken()) === 'X, wie in Taxi, Axt, Hexe', 'speech after X: "X, wie in Taxi, Axt, Hexe"', await page.evaluate(() => __abc.spoken()));
 
   // Scribbling must not finish a letter.
   const box = await page.locator('#trace-canvas').boundingBox();
@@ -255,6 +291,98 @@ async function setSettings(page, s) {
   await page.screenshot({ path: 'gap-solved.png' });
   await page.waitForTimeout(2600);
   ok(await page.evaluate(() => !__abc.gap.solved && __abc.gap.word !== 'MAUS'), 'next round starts by itself');
+
+
+  /* ---------- letter choice ("Meine Buchstaben") ---------- */
+  await page.evaluate(() => __abc.goHome());
+  ok(await page.isVisible('#go-pick'), 'home has the card "Meine Buchstaben"');
+  await page.click('#go-pick');
+  ok(await page.evaluate(() => __abc.screen()) === 'pick' && await page.locator('#pick-grid .tile').count() === 26, 'choice screen shows all 26 letters');
+  ok(await page.locator('#pick-grid .tile.picked').count() === 26 && await page.textContent('#pick-count') === 'Alle', 'at first all letters are chosen');
+  await page.click('#pick-none');
+  ok(await page.locator('#pick-grid .tile.picked').count() === 0, '"Keine" clears the choice');
+  for (const i of [0, 1, 2]) await page.click('#pick-' + i);
+  ok(await page.evaluate(() => __abc.selectedSymbols().join('')) === 'ABC' && await page.textContent('#pick-count') === '3', 'tapping A, B, C chooses exactly these');
+  await page.screenshot({ path: 'pick.png' });
+  await page.click('#pick-1');
+  ok(await page.evaluate(() => __abc.selectedSymbols().join('')) === 'AC', 'tapping a chosen letter again removes it');
+  await page.click('#pick-1');
+  ok(await page.evaluate(() => window.__back()) && await page.evaluate(() => __abc.screen()) === 'home', 'back button leaves the choice screen');
+  ok(await page.locator('#home-pick-icon path').count() > 0 && !(await page.textContent('#home-pick-icon')).includes('Alle'), 'home card previews the chosen letters');
+  await page.screenshot({ path: 'home-pick.png' });
+  await page.goto(URL); await page.waitForTimeout(200);
+  ok(await page.evaluate(() => __abc.selectedSymbols().join('')) === 'ABC', 'the choice survives a restart');
+  await page.evaluate(() => __abc.openLetters());
+  ok(await page.locator('#letter-grid .tile').count() === 3, 'letter overview shows only the chosen letters');
+  await page.click('#tile-2');
+  ok(await page.evaluate(() => __abc.trace.symbol) === 'C', 'tile opens the right letter');
+  await page.click('#tr-next');
+  ok(await page.evaluate(() => __abc.trace.symbol) === 'A', 'next after the last chosen letter wraps to the first');
+
+  // Gap game with only E: every E-word once, E missing at the start, then again.
+  await page.evaluate(() => { __abc.pickNone(); __abc.togglePick('E'); __abc.openGap(); });
+  const deck = await page.evaluate(() => {
+    const n = __abc.wordPlaces('E').length, words = [], bad = [];
+    __abc.gap.deck = []; __abc.gap.deckKey = '';
+    for (let r = 0; r < n * 3; r++) {
+      __abc.newGapRound();
+      const g = __abc.gap;
+      words.push(g.word);
+      if (g.answer !== 'E' || g.index !== 0) bad.push(g.word + '/' + g.answer + g.index);
+    }
+    const first = words.slice(0, n), second = words.slice(n, 2 * n);
+    const repeatsAtSeam = words.some((w, i) => i > 0 && w === words[i - 1]);
+    return { n, firstUnique: new Set(first).size, secondUnique: new Set(second).size, bad, repeatsAtSeam };
+  });
+  ok(deck.firstUnique === deck.n && deck.secondUnique === deck.n, `only E chosen: all ${deck.n} E-words come once, then all again`, deck.firstUnique + '/' + deck.secondUnique);
+  ok(deck.bad.length === 0, 'only E chosen: the E at the start is missing every time', deck.bad.slice(0, 3).join(','));
+  ok(!deck.repeatsAtSeam, 'no word twice in a row, also when the list starts again');
+  await page.evaluate(() => __abc.newGapRound());
+  await page.waitForTimeout(100);
+  await page.screenshot({ path: 'gap-e.png' });
+
+  const mixed = await page.evaluate(() => {
+    __abc.pickNone(); ['A', 'B', 'C'].forEach(__abc.togglePick);
+    const answers = new Set(), bad = [];
+    for (let r = 0; r < 120; r++) {
+      __abc.newGapRound();
+      answers.add(__abc.gap.answer);
+      if (!['A', 'B', 'C'].includes(__abc.gap.answer) || __abc.gap.index !== 0) bad.push(__abc.gap.word);
+    }
+    __abc.pickNone(); __abc.togglePick('X');
+    const xs = new Set();
+    for (let r = 0; r < 9; r++) { __abc.newGapRound(); xs.add(__abc.gap.word + ':' + __abc.gap.answer); }
+    __abc.changeSetting('upper', false);
+    __abc.newGapRound();
+    const lowX = __abc.gap.answer + ' ' + __abc.gap.options.every(o => o === o.toLowerCase());
+    __abc.changeSetting('upper', true);
+    __abc.changeSetting('digraph', true);
+    __abc.pickNone(); __abc.togglePick('Sch');
+    const sch = new Set();
+    for (let r = 0; r < 30; r++) { __abc.newGapRound(); sch.add(__abc.gap.answer); }
+    __abc.changeSetting('digraph', false);
+    __abc.pickAll();
+    return { answers: [...answers].sort().join(''), bad, xs: [...xs].sort().join(','), lowX, sch: [...sch].join(',') };
+  });
+  ok(mixed.answers === 'ABC' && mixed.bad.length === 0, 'A, B, C chosen: words of all three mixed, first letter missing', mixed.answers + ' ' + mixed.bad.slice(0, 3));
+  ok(mixed.xs === 'AXT:X,HEXE:X,TAXI:X', 'X chosen: the X inside Axt, Hexe, Taxi is missing', mixed.xs);
+  ok(mixed.lowX === 'x true', 'X inside a word is written small in small mode', mixed.lowX);
+  ok(mixed.sch === 'SCH', 'Sch chosen (Doppellaute on): SCH is missing', mixed.sch);
+  ok(await page.evaluate(() => __abc.allSelected() && __abc.DB.selected === null), '"Alle" brings back all letters');
+
+  // Gallery after tracing E.
+  await page.evaluate(() => __abc.openTrace(4));
+  ok(await page.isHidden('#trace-gallery'), 'word gallery is hidden while tracing');
+  await traceLetter(page);
+  const chips = await page.locator('#trace-gallery .chip').count();
+  ok(await page.isVisible('#trace-gallery') && chips === await page.evaluate(() => __abc.wordsFor('E').length), 'after tracing E the gallery shows all E-words', chips);
+  await page.waitForTimeout(700);
+  ok(await page.evaluate(() => __abc.spoken()) === 'E wie Ente, Ei, Eis, Eule, Elefant, Erdbeere', 'speech lists the first E-words', await page.evaluate(() => __abc.spoken()));
+  await page.screenshot({ path: 'trace-gallery.png' });
+  await page.click('#trace-gallery .chip >> nth=4');
+  ok(await page.evaluate(() => __abc.spoken()) === 'Elefant', 'tapping a picture in the gallery says the word', await page.evaluate(() => __abc.spoken()));
+  await page.click('#tr-again');
+  ok(await page.isHidden('#trace-gallery'), 'again button hides the gallery');
 
   /* ---------- settings and back button ---------- */
   await page.evaluate(() => __abc.goHome());

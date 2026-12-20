@@ -15,6 +15,7 @@ function renderHome() {
   const word = ['A', 'B', 'C'].map(s => spell(s));
   $('home-title').innerHTML = wordSVG(word, { colors: word.map(colorOf), height: 96 });
   $('home-trace-icon').innerHTML = wordSVG(['A', 'b'], { colors: ['#e63946', '#1d8fe1'], height: 54 });
+  renderPickPreview();
 }
 
 /* ---------- parent settings ---------- */
@@ -66,11 +67,11 @@ function changeSetting(key, value) {
 
 /* ---------- navigation ---------- */
 
-/** Android back button: settings -> close, trace -> letters, letters/gap -> home. */
+/** Android back button: settings -> close, trace -> letters, letters/gap/pick -> home. */
 window.__back = () => {
   if (!$('settings').hidden) { closeSettings(); return true; }
   if (screen === 'trace') { openLetters(); return true; }
-  if (screen === 'letters' || screen === 'gap') { goHome(); return true; }
+  if (screen === 'letters' || screen === 'gap' || screen === 'pick') { goHome(); return true; }
   return false;
 };
 
@@ -108,6 +109,9 @@ function start() {
 
   $('go-trace').onclick = () => { SFX.pop(); openLetters(); };
   $('go-gap').onclick = () => { SFX.pop(); openGap(); };
+  $('go-pick').onclick = () => { SFX.pop(); openPick(); };
+  $('pick-all').onclick = () => { SFX.pop(); pickAll(); };
+  $('pick-none').onclick = () => { SFX.pop(); pickNone(); };
   for (const b of document.querySelectorAll('[data-home]')) b.onclick = () => { SFX.pop(); goHome(); };
   $('trace-back').onclick = () => { SFX.pop(); openLetters(); };
 
