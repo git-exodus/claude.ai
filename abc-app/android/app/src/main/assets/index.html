@@ -14,34 +14,47 @@ body {
 button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 [hidden] { display: none !important; }
 
-#app { position: fixed; inset: 0; display: flex; flex-direction: column; }
+#app { position: fixed; inset: 0; display: flex; flex-direction: column;
+  padding: env(safe-area-inset-top, 0px) env(safe-area-inset-right, 0px) env(safe-area-inset-bottom, 0px) env(safe-area-inset-left, 0px); }
 .screen { flex: 1; display: flex; flex-direction: column; min-height: 0; padding: 12px 14px 16px; }
 .glyph { display: block; overflow: visible; }
 
 /* ---------- home ---------- */
-#home { align-items: center; justify-content: center; gap: 16px; position: relative; }
-.home-title { margin-bottom: 4px; animation: bob 3s ease-in-out infinite; }
+#home { position: relative; overflow-y: auto; padding-bottom: 24px; }
+.home-title { display: flex; justify-content: center; margin: 4px 0 12px; animation: bob 3s ease-in-out infinite; }
+.home-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; width: min(100%, 460px); margin: 0 auto; }
 .card {
-  width: min(92vw, 420px); min-height: 124px; border-radius: 30px;
-  display: grid; grid-template-columns: 1fr auto; grid-template-rows: 1fr auto;
-  align-items: center; padding: 18px 22px; text-align: left;
-  box-shadow: 0 8px 0 rgba(0,0,0,.12), 0 14px 28px rgba(0,0,0,.12);
-  transition: transform .1s;
+  min-height: 112px; border-radius: 26px; display: flex; flex-direction: column; align-items: flex-start;
+  justify-content: space-between; padding: 14px 16px; text-align: left; gap: 6px;
+  box-shadow: 0 7px 0 rgba(0,0,0,.12), 0 12px 24px rgba(0,0,0,.1); transition: transform .1s;
 }
 .card:active { transform: translateY(5px); box-shadow: 0 3px 0 rgba(0,0,0,.12); }
-.card-trace { background: linear-gradient(135deg, #ffd166, #ff9f68); }
-.card-gap { background: linear-gradient(135deg, #8ee3c8, #6ab8ff); }
-.card-pick { background: linear-gradient(135deg, #d7b8ff, #ff9ccf); min-height: 104px; }
-.pick-all { font-weight: 900; font-size: 30px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.15); }
-.pick-more { font-weight: 900; font-size: 30px; color: #fff; margin-left: 4px; }
-#home-pick-icon { display: flex; align-items: flex-end; }
-.card-icon { grid-row: 1; grid-column: 1; }
-.card-emoji-big { font-size: 64px; line-height: 1; }
-.card-emoji { grid-row: 1; grid-column: 2; font-size: 54px; }
-.card-label { grid-row: 2; grid-column: 1 / 3; font-weight: 800; font-size: 20px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.15); }
+.card.wide { grid-column: 1 / -1; min-height: 96px; }
+.card-icon { font-size: 46px; line-height: 1; display: flex; align-items: flex-end; gap: 8px; }
+.card-label { font-weight: 800; font-size: 17px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.18); }
+.c1 { background: linear-gradient(135deg, #ffd166, #ff9f68); }
+.c2 { background: linear-gradient(135deg, #8ee3c8, #6ab8ff); }
+.c3 { background: linear-gradient(135deg, #ff9cb0, #ff6f91); }
+.c4 { background: linear-gradient(135deg, #a3e48f, #3fbf7f); }
+.c5 { background: linear-gradient(135deg, #ffb3e6, #c77dff); }
+.c6 { background: linear-gradient(135deg, #7fd3ff, #4f8cff); }
+.c7 { background: linear-gradient(135deg, #ffcf70, #f7a23c); }
+.c8 { background: linear-gradient(135deg, #ff8a80, #ffd54f); }
+.c9 { background: linear-gradient(135deg, #b0b8d1, #6f7aa3); }
+.c10 { background: linear-gradient(135deg, #80e8e0, #33b5c8); }
+.c11 { background: linear-gradient(135deg, #d7b8ff, #ff9ccf); }
+.pick-all { font-weight: 900; font-size: 34px; color: #fff; text-shadow: 0 2px 0 rgba(0,0,0,.15); }
+.pick-more { font-weight: 900; font-size: 28px; color: #fff; }
+.pick-nums { font-weight: 900; font-size: 26px; color: #fff; margin-left: 10px; text-shadow: 0 2px 0 rgba(0,0,0,.15); }
+
+/* ---------- sub-menu ---------- */
+.menu-list { display: flex; flex-direction: column; gap: 16px; width: min(100%, 420px); margin: 16px auto 0; }
+.menu-item { min-height: 120px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 18px; }
+.menu-item .card-icon { font-size: 56px; }
+.menu-item .card-label { font-size: 24px; }
 
 .corner {
-  position: absolute; top: 12px; right: 12px; width: 52px; height: 52px; border-radius: 50%;
+  position: absolute; top: 12px; right: 12px; z-index: 3; width: 52px; height: 52px; border-radius: 50%;
   background: rgba(255,255,255,.7); font-size: 26px; display: grid; place-items: center;
 }
 .corner .ring { position: absolute; inset: 0; border-radius: 50%; border: 4px solid transparent; }
@@ -72,6 +85,10 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 .tile-star { position: absolute; top: -6px; right: -4px; font-size: 22px; }
 
 /* ---------- letter choice ---------- */
+.pick-scroll { flex: 1; overflow-y: auto; }
+.pick-scroll .grid { overflow: visible; flex: none; }
+.pick-head { font-size: 30px; font-weight: 900; text-align: center; margin-top: 8px; }
+.pick-head span { font-size: 22px; background: #fff; padding: 4px 14px; border-radius: 20px; vertical-align: middle; }
 .pick-buttons { display: flex; gap: 12px; justify-content: center; margin-top: 6px; }
 .pill { padding: 12px 22px; border-radius: 30px; background: #fff; font-weight: 800; font-size: 20px; box-shadow: 0 4px 0 rgba(0,0,0,.1); }
 .pill:active { transform: translateY(3px); }
@@ -122,7 +139,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 .panel h2 { margin: 0 0 12px; font-size: 21px; }
 .row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0; border-bottom: 1px solid #eef0f6; font-weight: 700; font-size: 18px; }
 .row small { display: block; font-weight: 600; font-size: 14px; color: #8a90a8; }
-.row input { display: none; }
+.row input[type="checkbox"] { display: none; }   /* the switch <i> is shown instead */
 .switch { width: 56px; height: 32px; border-radius: 16px; background: #d3d7e4; position: relative; flex: none; transition: background .2s; }
 .switch::after { content: ''; position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; transition: left .2s; }
 .row input:checked + .switch { background: #4cc46a; }
@@ -140,32 +157,92 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
 @keyframes pulse { 50% { transform: scale(1.12); } }
 @keyframes shake { 20%, 60% { transform: translateX(-10px); } 40%, 80% { transform: translateX(10px); } }
 @keyframes blink { 50% { opacity: .45; } }
+
+/* ---------- trace extras (0.3) ---------- */
+.mini-count { font-size: calc(30px - var(--n) * 1.4px); letter-spacing: -2px; white-space: nowrap; }
+.gallery.count { flex-wrap: wrap; justify-content: center; overflow: visible; }
+.count-item { position: relative; font-size: 34px; opacity: .45; transition: transform .2s, opacity .2s; }
+.count-item b { position: absolute; right: -4px; bottom: -6px; font-size: 14px; background: #fff; border-radius: 10px; padding: 0 5px; opacity: 0; }
+.count-item.lit { opacity: 1; transform: scale(1.2); }
+.count-item.lit b { opacity: 1; }
+#trace[data-mode="shapes"] .pic-card .shape { flex: none; }
+
+/* ---------- quiz ---------- */
+.quiz-prompt { flex: 1; min-height: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+.quiz-prompt.pop { animation: pop .6s ease; }
+.quiz-emoji { font-size: 64px; line-height: 1.1; }
+.quiz-emoji.huge { font-size: min(40vw, 170px); }
+.silhouette { filter: brightness(0); opacity: .85; }
+.quiz-hint { font-size: 15px; font-weight: 700; color: #8a90a8; }
+.quiz-word { display: flex; align-items: center; gap: 10px; }
+.count-grid { display: grid; grid-template-columns: repeat(min(var(--n), 5), auto); gap: 6px 12px; font-size: clamp(30px, calc(70px - var(--n) * 2px), 60px); line-height: 1.1; }
+.opt .balloon { height: 92px; }
+
+/* ---------- counting ---------- */
+.count-field {
+  flex: 1; min-height: 0; display: grid; margin: 10px 0;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+  gap: 8px; place-items: center;
+}
+.count-thing { position: relative; background: none; font-size: clamp(34px, calc(110px - var(--cols) * 14px), 80px); line-height: 1; transform: rotate(var(--tilt)); transition: transform .2s; }
+.count-thing.counted { transform: scale(1.15); }
+.count-thing.counted::after {
+  content: attr(data-num); position: absolute; right: -6px; top: -6px; min-width: 30px; height: 30px; border-radius: 15px;
+  background: #4cc46a; color: #fff; font: 900 18px/30px system-ui, sans-serif; text-align: center; transform: rotate(calc(-1 * var(--tilt)));
+}
+.count-big { position: absolute; inset: 0; margin: auto; width: 220px; height: 220px; border-radius: 50%; background: #fff; display: grid; place-items: center; box-shadow: 0 10px 30px rgba(0,0,0,.18); animation: pop .6s ease; z-index: 2; }
+#count { position: relative; }
+
+/* ---------- memory ---------- */
+.memory-grid { flex: 1; display: grid; grid-template-columns: repeat(var(--cols), minmax(0, 1fr)); gap: 12px; align-content: center; width: min(100%, 440px); margin: 0 auto; }
+.mcard { position: relative; aspect-ratio: 3 / 4; border-radius: 18px; background: none; padding: 0; }
+.mcard span { position: absolute; inset: 0; border-radius: 18px; display: grid; place-items: center; backface-visibility: hidden; transition: transform .35s; box-shadow: 0 5px 0 rgba(0,0,0,.1); }
+.mback { background: linear-gradient(135deg, #7fd3ff, #c77dff); color: #fff; font-size: 40px; font-weight: 900; }
+.mface { background: #fff; font-size: clamp(36px, 12vw, 58px); transform: rotateY(180deg); }
+.mcard.up .mback { transform: rotateY(180deg); }
+.mcard.up .mface { transform: rotateY(0); }
+.mcard.found .mface { background: #d9f7df; }
+
+/* ---------- note and name ---------- */
+.note-text { font-size: 18px; font-weight: 700; line-height: 1.4; margin: 0; }
+.name-input { width: 150px; font: 700 18px system-ui, sans-serif; padding: 8px 10px; border-radius: 12px; border: 2px solid #d3d7e4; }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+/* The name is one item: no previous/next. */
+#trace[data-mode="name"] #tr-prev, #trace[data-mode="name"] #tr-next { visibility: hidden; }
 </style>
 </head><body>
 <div id="app">
 
-  <!-- Home: two big cards, gear for parents (hold to open). -->
+  <!-- Home: a tile for every game, gear for parents (hold to open). -->
   <section id="home" class="screen">
     <button id="gear" class="corner" aria-label="Einstellungen (gedrückt halten)">⚙️<span class="ring"></span></button>
     <div id="home-title" class="home-title"></div>
-    <button id="go-trace" class="card card-trace">
-      <span id="home-trace-icon" class="card-icon"></span>
-      <span class="card-emoji">✍️</span>
-      <span class="card-label">Buchstaben malen</span>
-    </button>
-    <button id="go-gap" class="card card-gap">
-      <span class="card-icon card-emoji-big">🐭</span>
-      <span class="card-emoji">🧩</span>
-      <span class="card-label">Welcher Buchstabe fehlt?</span>
-    </button>
-    <button id="go-pick" class="card card-pick">
-      <span id="home-pick-icon" class="card-icon"></span>
-      <span class="card-emoji">✅</span>
-      <span class="card-label">Meine Buchstaben</span>
-    </button>
+    <div class="home-grid">
+      <button id="go-trace" class="card c1"><span id="home-trace-icon" class="card-icon"></span><span class="card-label">Buchstaben malen</span></button>
+      <button id="go-gap" class="card c2"><span class="card-icon">🧩</span><span class="card-label">Buchstabe fehlt</span></button>
+      <button id="go-anlaut" class="card c3"><span class="card-icon">👂</span><span class="card-label">Anlaute</span></button>
+      <button id="go-case" class="card c4"><span class="card-icon">🔠</span><span class="card-label">Groß &amp; klein</span></button>
+      <button id="go-name" class="card c5"><span class="card-icon">📛</span><span class="card-label">Mein Name</span></button>
+      <button id="go-numbers" class="card c6"><span class="card-icon">🔢</span><span class="card-label">Zahlen</span></button>
+      <button id="go-shapes" class="card c7"><span class="card-icon">🔷</span><span class="card-label">Formen</span></button>
+      <button id="go-colors" class="card c8"><span class="card-icon">🎨</span><span class="card-label">Farben</span></button>
+      <button id="go-shadow" class="card c9"><span class="card-icon">👤</span><span class="card-label">Schatten</span></button>
+      <button id="go-memory" class="card c10"><span class="card-icon">🃏</span><span class="card-label">Memory</span></button>
+      <button id="go-pick" class="card c11 wide"><span id="home-pick-icon" class="card-icon"></span><span class="card-label">✅ Meine Auswahl</span></button>
+    </div>
   </section>
 
-  <!-- "Meine Buchstaben": choose the letters to practise. -->
+  <!-- Sub-menu for Zahlen and Formen (09-main.js MENUS). -->
+  <section id="menu" class="screen" hidden>
+    <header class="bar">
+      <button class="round" data-home aria-label="Start">🏠</button>
+      <span id="menu-title" class="bar-title"></span>
+      <span class="round ghost"></span>
+    </header>
+    <div id="menu-list" class="menu-list"></div>
+  </section>
+
+  <!-- "Meine Auswahl": choose the letters and numbers to practise. -->
   <section id="pick" class="screen" hidden>
     <header class="bar">
       <button class="round" data-home aria-label="Start">🏠</button>
@@ -176,14 +253,22 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
       <button id="pick-all" class="pill">✅ Alle</button>
       <button id="pick-none" class="pill">⬜ Keine</button>
     </div>
-    <div id="pick-grid" class="grid"></div>
+    <div class="pick-scroll">
+      <div id="pick-grid" class="grid pick-grid"></div>
+      <div class="pick-head">🔢 <span id="pick-num-count">Alle</span></div>
+      <div class="pick-buttons">
+        <button id="pick-num-all" class="pill">✅ Alle</button>
+        <button id="pick-num-none" class="pill">⬜ Keine</button>
+      </div>
+      <div id="pick-num-grid" class="grid pick-grid"></div>
+    </div>
   </section>
 
   <!-- Letter overview. -->
   <section id="letters" class="screen" hidden>
     <header class="bar">
       <button class="round" data-home aria-label="Start">🏠</button>
-      <span class="bar-title">✍️</span>
+      <span id="letters-title" class="bar-title">✍️</span>
       <span class="round ghost"></span>
     </header>
     <div id="letter-grid" class="grid"></div>
@@ -223,6 +308,46 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
     <div id="gap-options" class="options"></div>
   </section>
 
+  <!-- Quiz games: Anlaute, Schatten, Wie viele?, Groß & klein, Farben, Formen finden (10-quiz.js). -->
+  <section id="quiz" class="screen" hidden>
+    <header class="bar">
+      <button class="round" data-home aria-label="Start">🏠</button>
+      <span id="quiz-stars" class="stars">⭐ 0</span>
+      <button id="quiz-say" class="round" aria-label="Vorlesen">🔊</button>
+    </header>
+    <div id="quiz-prompt" class="quiz-prompt"></div>
+    <div id="quiz-options" class="options"></div>
+  </section>
+
+  <!-- Counting by tapping (11-count.js). -->
+  <section id="count" class="screen" hidden>
+    <header class="bar">
+      <button class="round" data-home aria-label="Start">🏠</button>
+      <span id="count-stars" class="stars">⭐ 0</span>
+      <button id="count-say" class="round" aria-label="Vorlesen">🔊</button>
+    </header>
+    <div id="count-field" class="count-field"></div>
+    <button id="count-big" class="count-big" hidden></button>
+  </section>
+
+  <!-- Memory (12-memory.js). -->
+  <section id="memory" class="screen" hidden>
+    <header class="bar">
+      <button class="round" data-home aria-label="Start">🏠</button>
+      <span id="memory-stars" class="stars">⭐ 0</span>
+      <span class="round ghost"></span>
+    </header>
+    <div id="memory-grid" class="memory-grid"></div>
+  </section>
+
+  <!-- Note for parents (e.g. "Mein Name" without a name). -->
+  <div id="note" class="overlay" hidden>
+    <div class="panel">
+      <p id="note-text" class="note-text"></p>
+      <button id="note-ok" class="close">OK</button>
+    </div>
+  </div>
+
   <!-- Parent settings. -->
   <div id="settings" class="overlay" hidden>
     <div class="panel">
@@ -237,6 +362,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
       <label class="row"><span>Umlaute<small>Ä Ö Ü ß</small></span><input id="set-umlaut" type="checkbox"><i class="switch"></i></label>
       <label class="row"><span>Doppellaute<small>Au Ei Eu Sch Ch</small></span><input id="set-digraph" type="checkbox"><i class="switch"></i></label>
       <label class="row"><span>Ton und Sprache</span><input id="set-sound" type="checkbox"><i class="switch"></i></label>
+      <div class="row"><span>Name des Kindes<small>für „Mein Name“</small></span><input id="set-name" class="name-input" type="text" maxlength="12" autocomplete="off" placeholder="z. B. Max"></div>
       <button id="set-close" class="close">Fertig</button>
       <p id="version" class="version"></p>
     </div>
@@ -266,7 +392,7 @@ button { font: inherit; color: inherit; border: 0; cursor: pointer; }
  *              start of the word ("X wie in Taxi").
  */
 
-const VERSION = '0.2';
+const VERSION = '0.3';
 
 const WORDS = [
   // A
@@ -393,6 +519,46 @@ function emojiOf(word) {
   return entry ? entry[1] : '';
 }
 
+/* ---------- numbers, colours, shapes (added in 0.3) ---------- */
+
+/** Spoken number words, index = number (1–20). */
+const NUMBER_WORDS = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn',
+  'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn', 'zwanzig'];
+
+/** Numbers 1–20 as strings (they are traced and chosen like letters). */
+const NUMBERS = Array.from({ length: 20 }, (_, i) => String(i + 1));
+
+/** Things that are counted in the number games (easy to tell apart, look nice in a group). */
+const COUNT_EMOJIS = ['🍎', '🐥', '⭐', '🎈', '🐞', '🍓', '🐟', '🌸', '🚗', '🦆', '🍪', '🐸', '🍌', '🐱', '⚽'];
+
+/**
+ * Colours for the colour game: name, CSS colour, and the adjective form after
+ * "den" ("Tippe auf den roten Ballon"). lila and rosa do not change.
+ */
+const COLORS = [
+  { name: 'Rot', css: '#e8312f', adj: 'roten' },
+  { name: 'Blau', css: '#2f6fe8', adj: 'blauen' },
+  { name: 'Gelb', css: '#ffd21f', adj: 'gelben' },
+  { name: 'Grün', css: '#2fb344', adj: 'grünen' },
+  { name: 'Orange', css: '#ff8a1f', adj: 'orangen' },
+  { name: 'Lila', css: '#8e44d6', adj: 'lila' },
+  { name: 'Rosa', css: '#ff8fc8', adj: 'rosa' },
+  { name: 'Braun', css: '#8b5a2b', adj: 'braunen' },
+  { name: 'Schwarz', css: '#222222', adj: 'schwarzen' },
+  { name: 'Weiß', css: '#ffffff', adj: 'weißen' },
+];
+
+/** Shapes: key, name with article (for "Wo ist der Kreis?"). Their strokes are in 02-glyphs.js. */
+const SHAPES = [
+  { key: 'kreis', name: 'Kreis', art: 'der' },
+  { key: 'quadrat', name: 'Quadrat', art: 'das' },
+  { key: 'dreieck', name: 'Dreieck', art: 'das' },
+  { key: 'rechteck', name: 'Rechteck', art: 'das' },
+  { key: 'stern', name: 'Stern', art: 'der' },
+  { key: 'herz', name: 'Herz', art: 'das' },
+  { key: 'raute', name: 'Raute', art: 'die' },
+];
+
 /* ===== 02-glyphs.js ===== */
 /*
  * 02-glyphs.js – the letter shapes, written as finger strokes.
@@ -413,7 +579,8 @@ function emojiOf(word) {
  *   S(...parts)                     joins polylines/arcs into one stroke
  *
  * glyphOf(symbol) returns { strokes, width } with x shifted so the letter starts
- * at x = 0. Digraphs (Au, Sch …) are composed from their letters.
+ * at x = 0. Digraphs (Au, Sch …), numbers (12) and words are composed from their
+ * characters. DIGITS holds 0–9, SHAPE_STROKES the shapes (see shapeGlyph).
  */
 
 const P = (...pts) => pts;
@@ -519,6 +686,39 @@ LOWER['ä'] = withDots(LOWER.a, 22);
 LOWER['ö'] = withDots(LOWER.o, 22);
 LOWER['ü'] = withDots(LOWER.u, 22);
 
+/** Digits 0–9, same height as capitals (0..100). Numbers 10–20 are composed by glyphOf. */
+const DIGITS = {
+  '0': [A(34, 50, 34, 50, -90, -450)],
+  '1': [P([8, 24], [40, 0], [40, 100])],
+  '2': [S(A(32, 30, 32, 30, -165, 30), P([0, 100], [66, 100]))],
+  '3': [S(A(30, 25, 30, 25, -160, 90), A(30, 75, 32, 25, -90, 160))],
+  '4': [P([40, 0], [0, 66], [68, 66]), P([52, 30], [52, 100])],
+  '5': [S(P([8, 0], [5, 45]), A(30, 68, 34, 32, -135, 150)), P([8, 0], [60, 0])],
+  '6': [S(A(60, 70, 56, 68, -95, -180), A(34, 70, 30, 30, 180, -180))],
+  '7': [P([0, 0], [66, 0], [22, 100])],
+  '8': [S(A(34, 25, 26, 25, -90, -270), A(34, 75, 30, 25, -90, 270), A(34, 25, 26, 25, 90, -90))],
+  '9': [S(A(32, 30, 30, 30, -10, -360), P([62, 100]))],
+};
+
+/** Shapes for tracing and the shape game (traced like letters, one or more strokes). */
+function starPoints() {
+  const pts = [];
+  for (let i = 0; i <= 10; i++) {
+    const r = i % 2 ? 22 : 55, a = (-90 + i * 36) * Math.PI / 180;
+    pts.push([55 + r * Math.cos(a), 55 + r * Math.sin(a)]);
+  }
+  return pts;
+}
+const SHAPE_STROKES = {
+  kreis: [A(50, 50, 50, 50, -90, -450)],
+  quadrat: [P([0, 0], [0, 100], [100, 100], [100, 0], [0, 0])],
+  dreieck: [P([55, 0], [0, 100], [110, 100], [55, 0])],
+  rechteck: [P([0, 20], [0, 90], [150, 90], [150, 20], [0, 20])],
+  stern: [starPoints()],
+  herz: [S(P([50, 100], [5.2, 42]), A(26, 30, 24, 24, 150, 360), A(74, 30, 24, 24, 180, 390), P([50, 100]))],
+  raute: [P([45, 0], [0, 55], [45, 110], [90, 55], [45, 0])],
+};
+
 /** Gap between two letters inside a word or digraph, in glyph units. */
 const LETTER_GAP = 22;
 /** Smallest width a letter takes in a word (so I and l are not squeezed). */
@@ -537,7 +737,7 @@ function glyphOf(text) {
   const letters = [];
   let x = 0;
   for (const ch of text) {
-    const src = UPPER[ch] || LOWER[ch];
+    const src = UPPER[ch] || LOWER[ch] || DIGITS[ch];
     if (!src) throw new Error('No glyph for ' + ch);
     const xs = src.flat().map(p => p[0]);
     const minX = Math.min(...xs), w = Math.max(...xs) - minX;
@@ -573,6 +773,13 @@ function resample(points, step) {
   return out;
 }
 
+/** Shape as a glyph-like object { strokes, width } with x starting at 0. */
+function shapeGlyph(key) {
+  const strokes = SHAPE_STROKES[key];
+  const xs = strokes.flat().map(p => p[0]);
+  return { strokes, width: Math.max(...xs) - Math.min(...xs), letters: [] };
+}
+
 /* ===== 03-state.js ===== */
 /*
  * 03-state.js – settings, progress, and spelling helpers.
@@ -584,11 +791,24 @@ function resample(points, step) {
  *   settings.sound    speech and sounds on
  *   traced            { 'A': true, 'a': true, 'Sch': true, … } letters traced at least once
  *   stars             stars collected in the gap game
- *   selected          symbols chosen on the "Meine Buchstaben" screen (canonical
+ *   selected          symbols chosen on the "Meine Auswahl" screen (canonical
  *                     spelling: 'A', 'Ä', 'Sch'), or null for "all letters"
+ *   numbers           numbers chosen there ('1' … '20'), or null for all
+ *   name              the child's name for "Mein Name" (entered by parents)
+ *   memoryPairs       pairs in the next memory game (grows after each win)
  */
 
 const SAVE_KEY = 'abc-finger-v1';
+const NAME_MAX = 12;
+const MEMORY_MIN = 3, MEMORY_MAX = 6;   // memory: 6 to 12 cards
+
+/** Keeps only letters the app can draw, at most NAME_MAX, first letter capital ("max" -> "Max"). */
+function cleanName(raw) {
+  const ok = [...String(raw)].filter(ch => /[A-Za-zÄÖÜäöüß]/.test(ch)).join('').slice(0, NAME_MAX);
+  if (!ok) return '';
+  const low = ok.toLowerCase();
+  return (low[0] === 'ß' ? 'ß' : low[0].toUpperCase()) + low.slice(1);
+}
 
 function blankDB() {
   return {
@@ -596,6 +816,9 @@ function blankDB() {
     traced: {},
     stars: 0,
     selected: null,
+    numbers: null,
+    name: '',
+    memoryPairs: 3,
   };
 }
 
@@ -616,6 +839,9 @@ function loadDB() {
         const known = [...BASE_LETTERS, ...UMLAUTS, ...DIGRAPHS];
         db.selected = known.filter(k => raw.selected.includes(k));
       }
+      if (Array.isArray(raw.numbers)) db.numbers = NUMBERS.filter(n => raw.numbers.includes(n));
+      if (typeof raw.name === 'string') db.name = cleanName(raw.name);
+      if (Number.isInteger(raw.memoryPairs)) db.memoryPairs = Math.max(MEMORY_MIN, Math.min(MEMORY_MAX, raw.memoryPairs));
     }
   } catch (e) { /* broken save: start fresh */ }
   return db;
@@ -668,6 +894,12 @@ function selectedSymbols() {
   if (!DB.selected) return active;
   const chosen = active.filter(s => DB.selected.includes(s));
   return chosen.length ? chosen : active;
+}
+
+/** Numbers chosen to practise ('1' … '20'); with none chosen all count. */
+function selectedNumbers() {
+  if (!DB.numbers || !DB.numbers.length) return NUMBERS.slice();
+  return NUMBERS.filter(n => DB.numbers.includes(n));
 }
 
 /** True if every active symbol is chosen ("Alle"). */
@@ -827,7 +1059,8 @@ const SFX = {
  *   colorOf(symbol)        fixed colour of a symbol (neighbouring letters differ)
  *   textSVG(text, opts)    SVG markup of a string drawn with the stroke shapes
  *   wordSVG(units, opts)   like textSVG, but per unit, with an optional gap box
- *   showScreen(id)         switches between home, pick, letters, trace and gap
+ *   shapeSVG(key, color)   a filled shape
+ *   showScreen(id)         switches between the screens (one <section> each)
  *   confetti()             a burst of confetti over the whole screen
  */
 
@@ -896,7 +1129,22 @@ function wordSVG(units, { colors = [], gap = -1, gapWidth = 60, height = 60 } = 
     `fill="none" stroke-width="${STROKE_W}" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
 }
 
-/** Name of the screen on display: 'home', 'pick', 'letters', 'trace' or 'gap'. */
+/**
+ * A shape (02-glyphs.js SHAPE_STROKES) as a filled SVG, `size` px high.
+ * Used on tiles, the picture card and in the shape game.
+ */
+function shapeSVG(key, color, size = 60) {
+  const pts = SHAPE_STROKES[key].flat();
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const x0 = Math.min(...xs) - 6, y0 = Math.min(...ys) - 6;
+  const w = Math.max(...xs) - x0 + 6, h = Math.max(...ys) - y0 + 6;
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('') + 'Z';
+  const stroke = color === '#ffffff' ? '#c9cede' : 'rgba(0,0,0,.18)';
+  return `<svg class="shape" viewBox="${x0} ${y0} ${w} ${h}" style="height:${size}px;width:${(size * w / h).toFixed(1)}px">` +
+    `<path d="${d}" fill="${color}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/></svg>`;
+}
+
+/** Name of the screen on display: 'home', 'menu', 'pick', 'letters', 'trace', 'gap', 'quiz', 'count' or 'memory'. */
 let screen = 'home';
 
 function showScreen(id) {
@@ -956,40 +1204,52 @@ function resizeFx() {
 
 /* ===== 06-letters.js ===== */
 /*
- * 06-letters.js – the letter overview (grid of the chosen letters).
+ * 06-letters.js – overview grids for tracing: letters, numbers or shapes.
  *
- * Shows the letters chosen on "Meine Buchstaben" (all active ones by default).
- * Each tile shows the letter in its colour; letters traced at least once in
- * the current mode get a star. Tapping a tile opens the tracing screen.
+ * Letters and numbers show the ones chosen on "Meine Auswahl" (all by default).
+ * Each tile shows the item in its colour; items traced at least once get a star
+ * (for letters per writing mode). Tapping a tile opens the tracing screen.
  */
 
+/** Which grid is shown: 'letters', 'numbers' or 'shapes' (same as trace modes). */
+let overviewMode = 'letters';
+
 function renderLetters() {
+  const m = TRACE_MODES[overviewMode];
   const grid = $('letter-grid');
   grid.innerHTML = '';
-  selectedSymbols().forEach((sym, i) => {
+  grid.dataset.mode = overviewMode;
+  $('letters-title').textContent = { letters: '✍️', numbers: '🔢', shapes: '🔷' }[overviewMode];
+  m.list().forEach((item, i) => {
     const b = document.createElement('button');
     b.className = 'tile';
     b.id = 'tile-' + i;
-    b.innerHTML = textSVG(spell(sym), { color: colorOf(sym), height: 58 }) +
-      (DB.traced[tracedKey(sym)] ? '<span class="tile-star">⭐</span>' : '');
-    b.onclick = () => { SFX.pop(); openTrace(i); };
+    const art = overviewMode === 'shapes'
+      ? shapeSVG(item, m.color(item), 52)
+      : textSVG(m.text(item), { color: m.color(item), height: 58 });
+    b.innerHTML = art + (DB.traced[m.key(item)] ? '<span class="tile-star">⭐</span>' : '');
+    b.onclick = () => { SFX.pop(); openTrace(i, overviewMode); };
     grid.appendChild(b);
   });
 }
 
-function openLetters() {
+function openLetters(mode = overviewMode) {
+  overviewMode = mode;
   renderLetters();
   showScreen('letters');
 }
 
 /* ===== 06-pick.js ===== */
 /*
- * 06-pick.js – "Meine Buchstaben": the child chooses which letters to practise.
+ * 06-pick.js – "Meine Auswahl": the child chooses which letters and numbers to practise.
  *
  * All active letters are shown as tiles; tapping one switches it on or off.
  * "Alle" chooses every letter, "Keine" clears the choice so single letters can
  * be tapped (leaving with nothing chosen counts as "all"). The choice is saved
- * in DB.selected and used by the letter overview, tracing and the gap game.
+ * in DB.selected and used by the letter overview, tracing, the gap game, the
+ * first-sound game and "Groß & klein".
+ * Below, the numbers 1–20 work the same way (DB.numbers): they are used by
+ * "Zahlen malen", "Zählen" and "Wie viele?".
  */
 
 /** Symbols chosen on this screen right now (canonical spelling). */
@@ -1013,6 +1273,35 @@ function renderPick() {
   });
   const n = activeSymbols().filter(s => chosen.has(s)).length;
   $('pick-count').textContent = n === activeSymbols().length ? 'Alle' : String(n);
+
+  const nums = new Set(DB.numbers ? DB.numbers : NUMBERS);
+  const ngrid = $('pick-num-grid');
+  ngrid.innerHTML = '';
+  NUMBERS.forEach((num, i) => {
+    const on = nums.has(num);
+    const b = document.createElement('button');
+    b.className = 'tile' + (on ? ' picked' : ' unpicked');
+    b.id = 'pnum-' + i;
+    b.innerHTML = textSVG(num, { color: on ? PALETTE[i % PALETTE.length] : '#c3c7d6', height: 50 }) +
+      (on ? '<span class="tile-check">✔</span>' : '');
+    b.onclick = () => { SFX.pop(); toggleNumber(num); };
+    ngrid.appendChild(b);
+  });
+  $('pick-num-count').textContent = nums.size === NUMBERS.length ? 'Alle' : String(nums.size);
+}
+
+function toggleNumber(num) {
+  const nums = new Set(DB.numbers ? DB.numbers : NUMBERS);
+  if (nums.has(num)) nums.delete(num); else nums.add(num);
+  DB.numbers = NUMBERS.filter(n => nums.has(n));
+  save();
+  renderPick();
+}
+
+function pickNumbers(all) {
+  DB.numbers = all ? null : [];
+  save();
+  renderPick();
 }
 
 function togglePick(sym) {
@@ -1040,19 +1329,29 @@ function openPick() {
   showScreen('pick');
 }
 
-/** Small preview of the choice for the home card: "Alle" or the first letters. */
+/** Small preview of the choice for the home card: "Alle" or the first letters, then the numbers. */
 function renderPickPreview() {
   const box = $('home-pick-icon');
-  if (allSelected()) { box.innerHTML = '<span class="pick-all">Alle</span>'; return; }
+  const nums = selectedNumbers();
+  const numText = nums.length === NUMBERS.length ? '1–20' : nums.slice(0, 4).join(' ') + (nums.length > 4 ? ' …' : '');
+  const tail = `<span class="pick-nums">${numText}</span>`;
+  if (allSelected()) { box.innerHTML = '<span class="pick-all">ABC</span>' + tail; return; }
   const syms = selectedSymbols();
   const shown = syms.slice(0, 4).map(s => spell(s));
-  box.innerHTML = wordSVG(shown, { colors: syms.slice(0, 4).map(colorOf), height: 46 }) +
-    (syms.length > 4 ? '<span class="pick-more">…</span>' : '');
+  box.innerHTML = wordSVG(shown, { colors: syms.slice(0, 4).map(colorOf), height: 40 }) +
+    (syms.length > 4 ? '<span class="pick-more">…</span>' : '') + tail;
 }
 
 /* ===== 07-trace.js ===== */
 /*
- * 07-trace.js – tracing a letter with the finger.
+ * 07-trace.js – tracing a letter, number, shape or the child's name with the finger.
+ *
+ * What is traced depends on trace.mode (see TRACE_MODES below):
+ *   letters  the chosen letters; afterwards the word gallery and "E wie Ente, …"
+ *   numbers  the chosen numbers 1–20; afterwards as many pictures as the number,
+ *            counted aloud one by one ("eins, zwei, drei")
+ *   shapes   Kreis, Quadrat, Dreieck …; afterwards the name is spoken
+ *   name     the child's name from the parent settings, letter after letter
  *
  * The letter is drawn as a wide light "road" with a dashed middle line. The
  * stroke to do next shows a numbered start dot and an arrow. While the finger
@@ -1075,33 +1374,147 @@ const MIN_TOL_PX = 30;      // …but never less than this many CSS pixels
 const LOOKAHEAD = 9;        // checkpoints the finger may skip ahead
 const IDLE_DEMO = 2.5;      // seconds without touch before the hint dot runs
 
+const COUNT_STEP = 850;     // ms between two numbers when counting the pictures
+
 const trace = {
-  list: [], index: 0, symbol: 'A', text: 'A',
+  mode: 'letters', list: [], index: 0, symbol: 'A', text: 'A', color: '#e63946',
+  timers: [],                    // pending timeouts of the counting animation
   glyph: null, cps: [],          // checkpoints per stroke
   stroke: 0, pos: 0, started: false, done: false,
   view: { s: 1, ox: 0, oy: 0, w: 0, h: 0, top: 0, bottom: 0 },
   finger: null, down: false, idle: 0, time: 0,
 };
 
-/** Opens the tracing screen on the chosen symbol with the given index. */
-function openTrace(index) {
-  trace.list = selectedSymbols();
+/**
+ * Per mode: the list to go through, how an item is written and shaped, its
+ * colour, the key for the star in the overview, what is said at the start,
+ * the picture card, and what happens when it is finished.
+ */
+const TRACE_MODES = {
+  letters: {
+    list: () => selectedSymbols(),
+    text: s => spell(s),
+    glyph: t => glyphOf(t),
+    color: s => colorOf(s),
+    key: s => tracedKey(s),
+    sayStart: s => SPOKEN_NAME[s] || upper(s),
+    card: () => renderTraceCard(),
+    done: () => { showTraceGallery(); return tracePhrase(true); },
+    say: () => tracePhrase(trace.done),
+  },
+  numbers: {
+    list: () => selectedNumbers(),
+    text: n => n,
+    glyph: t => glyphOf(t),
+    color: n => PALETTE[(Number(n) - 1) % PALETTE.length],
+    key: n => '#' + n,
+    sayStart: n => NUMBER_WORDS[Number(n)],
+    card: () => renderNumberCard(),
+    done: () => { showCountGallery(); return ''; },
+    say: () => NUMBER_WORDS[Number(trace.symbol)],
+  },
+  shapes: {
+    list: () => SHAPES.map(sh => sh.key),
+    text: k => k,
+    glyph: k => shapeGlyph(k),
+    color: k => PALETTE[SHAPES.findIndex(sh => sh.key === k) % PALETTE.length],
+    key: k => 'form:' + k,
+    sayStart: k => shapeInfo(k).name,
+    card: () => renderShapeCard(),
+    done: () => shapeInfo(trace.symbol).name + '! Super!',
+    say: () => shapeInfo(trace.symbol).name,
+  },
+  name: {
+    list: () => [DB.name],
+    text: n => spellWord(n),
+    glyph: t => glyphOf(t),
+    color: () => '#e0409a',
+    key: () => 'name',
+    sayStart: n => n,
+    card: () => renderNameCard(),
+    done: () => `Super, ${DB.name}!`,
+    say: () => DB.name,
+  },
+};
+
+function shapeInfo(key) { return SHAPES.find(sh => sh.key === key); }
+
+/** Opens the tracing screen on item `index` of the list of `mode` (default: the current mode). */
+function openTrace(index, mode = trace.mode) {
+  const m = TRACE_MODES[mode];
+  trace.mode = mode;
+  trace.list = m.list();
   trace.index = (index + trace.list.length) % trace.list.length;
   trace.symbol = trace.list[trace.index];
-  trace.text = spell(trace.symbol);
-  trace.glyph = glyphOf(trace.text);
+  trace.text = m.text(trace.symbol);
+  trace.color = m.color(trace.symbol);
+  trace.glyph = m.glyph(trace.text);
   trace.cps = trace.glyph.strokes.map(st => resample(st, CP_STEP));
   resetTrace();
-  renderTraceCard();
+  m.card();
+  $('trace').dataset.mode = mode;
   showScreen('trace');
-  speak(SPOKEN_NAME[trace.symbol] || upper(trace.symbol));
+  speak(m.sayStart(trace.symbol));
 }
 
 function resetTrace() {
   trace.stroke = 0; trace.pos = 0; trace.started = false; trace.done = false;
   trace.idle = 0; trace.finger = null;
+  stopTraceTimers();
   $('trace').classList.remove('done');
   $('trace-gallery').hidden = true;
+}
+
+function stopTraceTimers() {
+  trace.timers.forEach(clearTimeout);
+  trace.timers = [];
+}
+
+/** Card for a number: the number word under as many small pictures as the number. */
+function renderNumberCard() {
+  const n = Number(trace.symbol);
+  trace.countEmoji = COUNT_EMOJIS[(n - 1) % COUNT_EMOJIS.length];
+  $('trace-pic').textContent = '';
+  $('trace-word').innerHTML = `<span class="mini-count" style="--n:${Math.min(n, 10)}">${trace.countEmoji.repeat(n)}</span>`;
+}
+
+/** Card for a shape: a small filled shape and its name. */
+function renderShapeCard() {
+  const info = shapeInfo(trace.symbol);
+  $('trace-pic').innerHTML = shapeSVG(trace.symbol, trace.color, 40);
+  $('trace-word').innerHTML = textSVG(spellWord(info.name), { color: '#3a3a4a', height: 36 });
+}
+
+/** Card for the name. */
+function renderNameCard() {
+  $('trace-pic').textContent = '📛';
+  $('trace-word').innerHTML = textSVG(spellWord(DB.name), { color: trace.color, height: 40 });
+}
+
+/**
+ * After finishing a number: that many pictures; each lights up in turn while
+ * its number is spoken ("eins", "zwei", …), then the number is said once more.
+ */
+function showCountGallery() {
+  const n = Number(trace.symbol);
+  const box = $('trace-gallery');
+  box.innerHTML = '';
+  box.classList.add('count');
+  for (let i = 1; i <= n; i++) {
+    const el = document.createElement('span');
+    el.className = 'count-item';
+    el.innerHTML = `${trace.countEmoji}<b>${i}</b>`;
+    box.appendChild(el);
+  }
+  box.hidden = false;
+  const items = [...box.children];
+  items.forEach((el, i) => {
+    trace.timers.push(setTimeout(() => {
+      el.classList.add('lit');
+      speak(NUMBER_WORDS[i + 1]);
+    }, 600 + i * COUNT_STEP));
+  });
+  trace.timers.push(setTimeout(() => speak(NUMBER_WORDS[n] + '!'), 600 + n * COUNT_STEP + 300));
 }
 
 /**
@@ -1149,6 +1562,7 @@ function tracePhrase(all = false) {
 function showTraceGallery() {
   const box = $('trace-gallery');
   box.innerHTML = '';
+  box.classList.remove('count');
   for (const [word, emoji] of wordsFor(trace.symbol)) {
     const chip = document.createElement('button');
     chip.className = 'chip';
@@ -1171,12 +1585,21 @@ function resizeTrace() {
   c.style.width = box.width + 'px';
   c.style.height = box.height + 'px';
   if (!trace.glyph) return;
-  // Fixed school lines: capitals use 0..100 (+ room for umlaut dots),
-  // small letters use 0..135 so ascenders and descenders are visible.
-  const top = DB.settings.upper ? -32 : -12;
-  const bottom = DB.settings.upper ? 114 : 148;
+  // Fixed school lines: capitals and numbers use 0..100 (+ room for umlaut
+  // dots), small letters use 0..135 so ascenders and descenders are visible.
+  // Shapes have no lines and are fitted to their own size.
+  let top, bottom;
+  if (trace.mode === 'shapes') {
+    const ys = trace.glyph.strokes.flat().map(p => p[1]);
+    top = Math.min(...ys) - 22; bottom = Math.max(...ys) + 22;
+  } else if (trace.mode === 'numbers' || DB.settings.upper) {
+    top = -32; bottom = 114;
+  } else {
+    top = -12; bottom = 148;
+  }
   const gw = trace.glyph.width + 70;
   const s = Math.min(box.height * 0.96 / (bottom - top), box.width * 0.94 / gw);
+  trace.top = top;
   trace.view = {
     s, w: box.width, h: box.height, top, bottom,
     ox: (box.width - trace.glyph.width * s) / 2,
@@ -1227,14 +1650,15 @@ function finishStroke() {
 }
 
 function finishLetter() {
+  const m = TRACE_MODES[trace.mode];
   trace.done = true;
-  DB.traced[tracedKey(trace.symbol)] = true;
+  DB.traced[m.key(trace.symbol)] = true;
   save();
   $('trace').classList.add('done');
   SFX.win();
   confetti();
-  showTraceGallery();
-  setTimeout(() => { if (trace.done && screen === 'trace') speak(tracePhrase(true)); }, 500);
+  const phrase = m.done();
+  if (phrase) setTimeout(() => { if (trace.done && screen === 'trace') speak(phrase); }, 500);
 }
 
 /* ---------- drawing ---------- */
@@ -1244,7 +1668,7 @@ function drawTrace(dt) {
   const ctx = c.getContext('2d');
   const dpr = window.devicePixelRatio || 1;
   const v = trace.view, s = v.s;
-  const color = colorOf(trace.symbol);
+  const color = trace.color;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, v.w, v.h);
   if (!trace.glyph) return;
@@ -1259,9 +1683,11 @@ function drawTrace(dt) {
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(8, py); ctx.lineTo(v.w - 8, py); ctx.stroke();
   };
-  line(0, [], 0.25);
-  line(100, [], 0.45);
-  if (!DB.settings.upper) { line(45, [10, 8], 0.3); line(135, [], 0.2); }
+  if (trace.mode !== 'shapes') {
+    line(0, [], 0.25);
+    line(100, [], 0.45);
+    if (trace.top > -20) { line(45, [10, 8], 0.3); line(135, [], 0.2); }
+  }
   ctx.setLineDash([]);
 
   const pathOf = pts => {
@@ -1371,8 +1797,8 @@ function setupTraceInput() {
   $('tr-prev').onclick = () => { SFX.pop(); openTrace(trace.index - 1); };
   $('tr-next').onclick = () => { SFX.pop(); openTrace(trace.index + 1); };
   $('tr-again').onclick = () => { SFX.pop(); resetTrace(); };
-  $('tr-say').onclick = () => speak(tracePhrase(trace.done));
-  $('trace-card').onclick = () => speak(tracePhrase(trace.done));
+  $('tr-say').onclick = () => speak(TRACE_MODES[trace.mode].say());
+  $('trace-card').onclick = () => speak(TRACE_MODES[trace.mode].say());
 }
 
 /* ===== 08-gap.js ===== */
@@ -1544,16 +1970,83 @@ function setupGap() {
 
 /* ===== 09-main.js ===== */
 /*
- * 09-main.js – home screen, parent settings, back button, main loop, start.
+ * 09-main.js – home screen, sub-menus, parent settings, back button, main loop, start.
  *
  * Parent settings open only after holding the gear for HOLD_MS, so a child
  * does not change them by accident. Every change is saved at once.
  *
+ * Home tiles open the games; "Zahlen" and "Formen" open a sub-menu (MENUS).
  * window.__back() is called by MainActivity for the Android back button.
  * It returns true if it handled the press and false if the app should close.
  */
 
 const HOLD_MS = 1200;
+
+/** Sub-menus of the home tiles "Zahlen" and "Formen": [icon, label, action]. */
+const MENUS = {
+  numbers: { icon: '🔢', items: [
+    ['✍️', 'Zahlen malen', () => openLetters('numbers')],
+    ['👆', 'Zählen', () => openCount()],
+    ['🤔', 'Wie viele?', () => openQuiz('howmany')],
+  ] },
+  shapes: { icon: '🔷', items: [
+    ['✍️', 'Formen malen', () => openLetters('shapes')],
+    ['🔍', 'Formen finden', () => openQuiz('shapes')],
+  ] },
+};
+
+/** Which sub-menu is open (for the back button). */
+let menuOpen = '';
+
+function openMenu(id) {
+  menuOpen = id;
+  const m = MENUS[id];
+  $('menu-title').textContent = m.icon;
+  $('menu-list').innerHTML = '';
+  m.items.forEach(([icon, label, action], i) => {
+    const b = document.createElement('button');
+    b.className = 'card menu-item c' + (i + 2);
+    b.id = 'menu-' + i;
+    b.innerHTML = `<span class="card-icon">${icon}</span><span class="card-label">${label}</span>`;
+    b.onclick = () => { SFX.pop(); action(); };
+    $('menu-list').appendChild(b);
+  });
+  showScreen('menu');
+}
+
+/** "Mein Name": traces the name, or asks the parents to enter one first. */
+function openName() {
+  if (!DB.name) { showNote('Für Eltern: Bitte zuerst den Namen des Kindes eintragen. Dazu das Zahnrad ⚙️ oben rechts gedrückt halten.'); return; }
+  openTrace(0, 'name');
+}
+
+function showNote(text) {
+  $('note-text').textContent = text;
+  $('note').hidden = false;
+}
+
+/** Where "back" goes from a screen: games inside a sub-menu return to it, the rest to home. */
+function backTarget() {
+  if (screen === 'trace') return trace.mode === 'name' ? 'home' : 'letters';
+  if (screen === 'letters') return overviewMode === 'letters' ? 'home' : 'menu';
+  if (screen === 'count') return 'menu';
+  if (screen === 'quiz') return (quiz.game === 'howmany' || quiz.game === 'shapes') ? 'menu' : 'home';
+  return 'home';
+}
+
+function goBack() {
+  const t = backTarget();
+  stopTimers();
+  if (t === 'letters') openLetters(trace.mode);
+  else if (t === 'menu') openMenu(menuOpen || 'numbers');
+  else goHome();
+}
+
+/** Stops pending round timers of all games when leaving a screen. */
+function stopTimers() {
+  clearTimeout(gap.timer); clearTimeout(quiz.timer); clearTimeout(count.timer); clearTimeout(memory.timer);
+  stopTraceTimers();
+}
 
 function renderHome() {
   // Not .map(spell): map would pass the index as spell's `first` argument.
@@ -1585,6 +2078,8 @@ function setupSettings() {
     $('set-' + k).onchange = e => changeSetting(k, e.target.checked);
   }
   $('set-close').onclick = closeSettings;
+  $('set-name').oninput = e => { DB.name = cleanName(e.target.value); save(); };
+  $('set-name').onchange = e => { e.target.value = DB.name; };
   $('version').textContent = 'ABC-Finger · Version ' + VERSION;
 }
 
@@ -1602,6 +2097,7 @@ function renderSettings() {
   $('set-upper').classList.toggle('on', DB.settings.upper);
   $('set-lower').classList.toggle('on', !DB.settings.upper);
   for (const k of ['umlaut', 'digraph', 'sound']) $('set-' + k).checked = DB.settings[k];
+  $('set-name').value = DB.name;
 }
 
 function changeSetting(key, value) {
@@ -1612,16 +2108,20 @@ function changeSetting(key, value) {
 
 /* ---------- navigation ---------- */
 
-/** Android back button: settings -> close, trace -> letters, letters/gap/pick -> home. */
+/**
+ * Android back button: closes a note or the settings, otherwise goes one step
+ * up (trace -> overview -> menu/home, games -> menu/home). On home: false = exit.
+ */
 window.__back = () => {
+  if (!$('note').hidden) { $('note').hidden = true; return true; }
   if (!$('settings').hidden) { closeSettings(); return true; }
-  if (screen === 'trace') { openLetters(); return true; }
-  if (screen === 'letters' || screen === 'gap' || screen === 'pick') { goHome(); return true; }
-  return false;
+  if (screen === 'home') return false;
+  goBack();
+  return true;
 };
 
 function goHome() {
-  clearTimeout(gap.timer);
+  stopTimers();
   renderHome();
   showScreen('home');
 }
@@ -1652,22 +2152,458 @@ function start() {
   addEventListener('resize', () => { resizeFx(); if (screen === 'trace') resizeTrace(); });
   addEventListener('pointerdown', unlockAudio, { once: true });
 
-  $('go-trace').onclick = () => { SFX.pop(); openLetters(); };
-  $('go-gap').onclick = () => { SFX.pop(); openGap(); };
-  $('go-pick').onclick = () => { SFX.pop(); openPick(); };
+  const tiles = {
+    'go-trace': () => openLetters('letters'), 'go-gap': openGap, 'go-anlaut': () => openQuiz('anlaut'),
+    'go-case': () => openQuiz('case'), 'go-name': openName, 'go-numbers': () => openMenu('numbers'),
+    'go-shapes': () => openMenu('shapes'), 'go-colors': () => openQuiz('colors'),
+    'go-shadow': () => openQuiz('shadow'), 'go-memory': openMemory, 'go-pick': openPick,
+  };
+  for (const id in tiles) $(id).onclick = () => { SFX.pop(); tiles[id](); };
   $('pick-all').onclick = () => { SFX.pop(); pickAll(); };
   $('pick-none').onclick = () => { SFX.pop(); pickNone(); };
+  $('pick-num-all').onclick = () => { SFX.pop(); pickNumbers(true); };
+  $('pick-num-none').onclick = () => { SFX.pop(); pickNumbers(false); };
+  $('note-ok').onclick = () => { $('note').hidden = true; };
+  // The 🏠 button always goes home; the back button of the trace screen goes up one step.
   for (const b of document.querySelectorAll('[data-home]')) b.onclick = () => { SFX.pop(); goHome(); };
-  $('trace-back').onclick = () => { SFX.pop(); openLetters(); };
+  $('trace-back').onclick = () => { SFX.pop(); goBack(); };
 
   setupSettings();
   setupTraceInput();
   setupGap();
+  setupQuiz();
+  setupCount();
   renderHome();
   showScreen('home');
   requestAnimationFrame(frame);
 }
 
+/* ===== 10-quiz.js ===== */
+/*
+ * 10-quiz.js – one screen for all "tap the right one" games.
+ *
+ * Every game in QUIZ_GAMES builds rounds. A round is
+ *   { prompt, options, answer, say, win, reveal }
+ *     prompt   HTML shown at the top (a big letter, a shadow, pictures to count …)
+ *     options  HTML of the three choices (buttons at the bottom)
+ *     answer   index of the right choice
+ *     say      spoken question ("Was fängt mit M an?"); also on the 🔊 button
+ *     win      spoken after the right choice
+ *     reveal   optional HTML that replaces the prompt after the right choice
+ * The screen works like the gap game: right -> confetti, star, next round
+ * after QUIZ_NEXT ms; wrong -> the button shakes and greys out, no penalty.
+ *
+ * Games: anlaut (first sound), shadow (silhouette), howmany (count and pick
+ * the number), case (capital <-> small letter), colors (balloons), shapes
+ * (find the shape).
+ */
+
+const QUIZ_NEXT = 2300;
+
+const quiz = { game: 'anlaut', round: null, solved: false, timer: 0, last: '' };
+
+/** Letters that sound alike at the start of a word; never used as each other's wrong choice. */
+const SOUND_ALIKE = [['F', 'V'], ['C', 'K', 'Z'], ['I', 'Y'], ['E', 'Ä']];
+
+function soundAlike(a, b) {
+  return a === b || SOUND_ALIKE.some(g => g.includes(a) && g.includes(b));
+}
+
+/** First unit of a word with digraphs always counted ("Schaf" -> 'Sch', "Auto" -> 'Au'). */
+function firstSound(word) {
+  const low = word.toLowerCase();
+  const d = ['sch', 'ch', 'au', 'ei', 'eu'].find(x => low.startsWith(x));
+  return canonical(d ? word.slice(0, d.length) : word[0]);
+}
+
+/** Words that start with the sound of `symbol` (S-words without Sch, A-words without Au …). */
+function anlautWords(symbol) {
+  return WORDS.filter(w => firstSound(w[0]) === symbol);
+}
+
+/** n different random items of a list. */
+function sample(list, n) {
+  return shuffle(list.slice()).slice(0, n);
+}
+
+/** Puts the right option among two wrong ones at a random place. */
+function withAnswer(right, wrongs) {
+  const options = shuffle([right, ...wrongs]);
+  return { options, answer: options.indexOf(right) };
+}
+
+const bigEmoji = e => `<span class="quiz-emoji">${e}</span>`;
+const nameOf = s => SPOKEN_NAME[s] || upper(s);
+
+/** SVG balloon in the given colour. */
+function balloonSVG(css) {
+  const edge = css === '#ffffff' ? '#c9cede' : 'rgba(0,0,0,.2)';
+  return `<svg class="balloon" viewBox="0 0 60 96" style="height:96px;width:60px">` +
+    `<path d="M30 70 Q28 82 32 94" stroke="#888" stroke-width="2" fill="none"/>` +
+    `<path d="M26 72 L34 72 L30 66 Z" fill="${css}" stroke="${edge}" stroke-width="2"/>` +
+    `<ellipse cx="30" cy="36" rx="26" ry="32" fill="${css}" stroke="${edge}" stroke-width="2"/>` +
+    `<ellipse cx="20" cy="24" rx="6" ry="10" fill="rgba(255,255,255,.45)"/></svg>`;
+}
+
+const QUIZ_GAMES = {
+  /** "Was fängt mit M an?" – big letter, three pictures. */
+  anlaut: {
+    icon: '👂',
+    round() {
+      const syms = selectedSymbols().filter(s => anlautWords(s).length);
+      const pool = syms.length ? syms : BASE_LETTERS.filter(s => anlautWords(s).length);
+      const sym = pick(pool);
+      const right = pick(anlautWords(sym));
+      const wrongPool = WORDS.filter(w => !soundAlike(upper(w[0][0]), upper(sym[0])) && w[1] !== right[1]);
+      const wrongs = [];
+      while (wrongs.length < 2) {
+        const w = pick(wrongPool);
+        if (!wrongs.some(x => x[1] === w[1])) wrongs.push(w);
+      }
+      const { options, answer } = withAnswer(right, wrongs);
+      return {
+        prompt: textSVG(spell(sym), { color: colorOf(sym), height: 130 }),
+        options: options.map(w => bigEmoji(w[1])),
+        answer,
+        say: `Was fängt mit ${nameOf(sym)} an?`,
+        win: `${right[0]}! ${nameOf(sym)} wie ${right[0]}.`,
+        reveal: textSVG(spell(sym), { color: colorOf(sym), height: 90 }) +
+          `<div class="quiz-word">${bigEmoji(right[1])}${textSVG(spellWord(right[0]), { color: '#3a3a4a', height: 44 })}</div>`,
+        key: sym + right[0],
+      };
+    },
+  },
+
+  /** "Welches Bild passt zum Schatten?" – black silhouette, three pictures. */
+  shadow: {
+    icon: '👤',
+    round() {
+      const [right, ...rest] = sample(WORDS, 12);
+      const wrongs = [];
+      for (const w of rest) if (wrongs.length < 2 && w[1] !== right[1] && !wrongs.some(x => x[1] === w[1])) wrongs.push(w);
+      const { options, answer } = withAnswer(right, wrongs);
+      return {
+        prompt: `<span class="quiz-emoji huge silhouette">${right[1]}</span>`,
+        options: options.map(w => bigEmoji(w[1])),
+        answer,
+        say: 'Welches Bild passt zum Schatten?',
+        win: `${right[0]}!`,
+        reveal: `<span class="quiz-emoji huge">${right[1]}</span>`,
+        key: right[0],
+      };
+    },
+  },
+
+  /** "Wie viele sind es?" – pictures to count, three numbers. */
+  howmany: {
+    icon: '🤔',
+    round() {
+      const n = Number(pick(selectedNumbers()));
+      const e = pick(COUNT_EMOJIS);
+      const near = [];
+      for (let d = 1; near.length < 6; d++) {
+        if (n - d >= 1) near.push(n - d);
+        if (n + d <= 20) near.push(n + d);
+      }
+      const { options, answer } = withAnswer(n, sample(near.slice(0, 4), 2));
+      return {
+        prompt: `<div class="count-grid" style="--n:${n}">${`<span>${e}</span>`.repeat(n)}</div>`,
+        options: options.map(k => textSVG(String(k), { color: PALETTE[(k - 1) % PALETTE.length], height: 64 })),
+        answer,
+        say: 'Wie viele sind es?',
+        win: `${NUMBER_WORDS[n]}! Super!`,
+        key: n + e,
+      };
+    },
+  },
+
+  /** "Wo ist das kleine A?" – capital shown, find the small one (or the other way round). */
+  case: {
+    icon: '🔠',
+    round() {
+      const pool = selectedSymbols().filter(s => s !== 'ß');
+      const sym = pick(pool.length ? pool : BASE_LETTERS);
+      const toSmall = Math.random() < 0.5;
+      const show = toSmall ? upper(sym) : sym.toLowerCase();
+      const form = s => (toSmall ? s.toLowerCase() : upper(s));
+      const others = sample(activeSymbols().filter(s => s !== sym && s !== 'ß'), 2);
+      const { options, answer } = withAnswer(sym, others);
+      return {
+        prompt: textSVG(show, { color: colorOf(sym), height: 130 }),
+        options: options.map(s => textSVG(form(s), { color: colorOf(s), height: 64 })),
+        answer,
+        say: `Wo ist das ${toSmall ? 'kleine' : 'große'} ${nameOf(sym)}?`,
+        win: `${nameOf(sym)}! Super!`,
+        key: sym + toSmall,
+      };
+    },
+  },
+
+  /** "Tippe auf den roten Ballon!" – three balloons. */
+  colors: {
+    icon: '🎨',
+    round() {
+      const [right, ...wrongs] = sample(COLORS, 3);
+      const { options, answer } = withAnswer(right, wrongs);
+      return {
+        prompt: `<span class="quiz-emoji">🔊</span><span class="quiz-hint">${right.name}</span>`,
+        options: options.map(c => balloonSVG(c.css)),
+        answer,
+        say: `Tippe auf den ${right.adj} Ballon!`,
+        win: `${right.name}! Super!`,
+        reveal: balloonSVG(right.css) + `<span class="quiz-hint">${right.name}</span>`,
+        key: right.name,
+      };
+    },
+  },
+
+  /** "Wo ist der Kreis?" – three shapes in random colours. */
+  shapes: {
+    icon: '🔷',
+    round() {
+      const [right, ...wrongs] = sample(SHAPES, 3);
+      const cols = sample(PALETTE, 3);
+      const { options, answer } = withAnswer(right, wrongs);
+      return {
+        prompt: `<span class="quiz-emoji">🔊</span><span class="quiz-hint">${right.name}</span>`,
+        options: options.map((sh, i) => shapeSVG(sh.key, cols[i], 70)),
+        answer,
+        say: `Wo ist ${right.art} ${right.name}?`,
+        win: `${right.name}! Super!`,
+        key: right.key,
+      };
+    },
+  },
+};
+
+function openQuiz(game) {
+  quiz.game = game;
+  quiz.last = '';
+  $('quiz').dataset.game = game;
+  showScreen('quiz');
+  newQuizRound();
+}
+
+/** Builds and shows a new round (never the same as the one before). */
+function newQuizRound() {
+  clearTimeout(quiz.timer);
+  let r;
+  for (let tries = 0; tries < 10; tries++) {
+    r = QUIZ_GAMES[quiz.game].round();
+    if (r.key !== quiz.last) break;
+  }
+  quiz.round = r;
+  quiz.last = r.key;
+  quiz.solved = false;
+  $('quiz-prompt').innerHTML = r.prompt;
+  $('quiz-stars').textContent = '⭐ ' + DB.stars;
+  const box = $('quiz-options');
+  box.innerHTML = '';
+  r.options.forEach((html, i) => {
+    const b = document.createElement('button');
+    b.className = 'opt';
+    b.id = 'qopt-' + i;
+    b.innerHTML = html;
+    b.onclick = () => chooseQuiz(i);
+    box.appendChild(b);
+  });
+  setTimeout(() => { if (screen === 'quiz' && quiz.round === r && !quiz.solved) speak(r.say); }, 300);
+}
+
+function chooseQuiz(i) {
+  if (quiz.solved) return;
+  const b = $('qopt-' + i);
+  if (i === quiz.round.answer) {
+    quiz.solved = true;
+    b.classList.add('right');
+    if (quiz.round.reveal) $('quiz-prompt').innerHTML = quiz.round.reveal;
+    $('quiz-prompt').classList.remove('pop'); void $('quiz-prompt').offsetWidth; $('quiz-prompt').classList.add('pop');
+    DB.stars++;
+    save();
+    $('quiz-stars').textContent = '⭐ ' + DB.stars;
+    SFX.win();
+    confetti(70);
+    speak(quiz.round.win);
+    quiz.timer = setTimeout(() => { if (screen === 'quiz') newQuizRound(); }, QUIZ_NEXT);
+  } else if (!b.disabled) {
+    b.disabled = true;
+    b.classList.add('wrong');
+    SFX.wrong();
+  }
+}
+
+function setupQuiz() {
+  $('quiz-say').onclick = () => quiz.round && speak(quiz.round.say);
+  $('quiz-prompt').onclick = () => quiz.round && speak(quiz.solved ? quiz.round.win : quiz.round.say);
+}
+
+/* ===== 11-count.js ===== */
+/*
+ * 11-count.js – "Zählen": tap every picture, the app counts along.
+ *
+ * A round shows n pictures (n from the chosen numbers) spread over a grid.
+ * Each tap on a picture not yet counted marks it with its number and speaks
+ * the number ("eins", "zwei" …). After the last one the big number appears,
+ * is spoken ("Fünf!"), and the next round starts after COUNT_NEXT ms.
+ */
+
+const COUNT_NEXT = 2600;
+
+const count = { n: 0, done: 0, emoji: '', timer: 0, last: 0 };
+
+function openCount() {
+  showScreen('count');
+  newCountRound();
+}
+
+function newCountRound() {
+  clearTimeout(count.timer);
+  const nums = selectedNumbers().map(Number);
+  let n = pick(nums);
+  if (nums.length > 1 && n === count.last) n = pick(nums.filter(k => k !== n));
+  count.n = count.last = n;
+  count.done = 0;
+  count.emoji = pick(COUNT_EMOJIS);
+  $('count-stars').textContent = '⭐ ' + DB.stars;
+  $('count-big').hidden = true;
+  // Spread the pictures over a grid with a few free cells, so it looks loose.
+  const cols = n <= 4 ? 2 : n <= 9 ? 3 : n <= 16 ? 4 : 5;
+  const rows = Math.ceil((n + Math.ceil(n / 4)) / cols);
+  const cells = shuffle([...Array(cols * rows).keys()]).slice(0, n).sort((a, b) => a - b);
+  const field = $('count-field');
+  field.style.setProperty('--cols', cols);
+  field.style.setProperty('--rows', rows);
+  field.innerHTML = '';
+  cells.forEach((cell, i) => {
+    const b = document.createElement('button');
+    b.className = 'count-thing';
+    b.id = 'cnt-' + i;
+    b.style.gridColumn = (cell % cols) + 1;
+    b.style.gridRow = Math.floor(cell / cols) + 1;
+    b.style.setProperty('--tilt', (Math.random() * 24 - 12).toFixed(0) + 'deg');
+    b.textContent = count.emoji;
+    b.onclick = () => tapCount(b);
+    field.appendChild(b);
+  });
+  setTimeout(() => { if (screen === 'count' && count.done === 0) speak('Zähl mal mit!'); }, 300);
+}
+
+function tapCount(b) {
+  if (b.classList.contains('counted') || count.done >= count.n) return;
+  count.done++;
+  b.classList.add('counted');
+  b.dataset.num = count.done;
+  speak(NUMBER_WORDS[count.done]);
+  SFX.pop();
+  if (count.done === count.n) {
+    DB.stars++;
+    save();
+    $('count-stars').textContent = '⭐ ' + DB.stars;
+    count.timer = setTimeout(() => {
+      $('count-big').innerHTML = textSVG(String(count.n), { color: PALETTE[(count.n - 1) % PALETTE.length], height: 160 });
+      $('count-big').hidden = false;
+      SFX.win();
+      confetti(70);
+      speak(NUMBER_WORDS[count.n] + '!');
+      count.timer = setTimeout(() => { if (screen === 'count') newCountRound(); }, COUNT_NEXT);
+    }, 700);
+  }
+}
+
+function setupCount() {
+  $('count-say').onclick = () => speak(count.done ? NUMBER_WORDS[count.done] : 'Zähl mal mit!');
+  $('count-big').onclick = () => speak(NUMBER_WORDS[count.n]);
+}
+
+/* ===== 12-memory.js ===== */
+/*
+ * 12-memory.js – picture memory.
+ *
+ * DB.memoryPairs pairs (3 to 6, i.e. 6 to 12 cards) lie face down. Two cards
+ * are turned per try: a pair stays open and its word is spoken; otherwise
+ * both turn back after MEMORY_BACK ms. When all pairs are found there is
+ * confetti and a star, the next game gets one pair more (up to MEMORY_MAX),
+ * and it starts after MEMORY_NEXT ms.
+ */
+
+const MEMORY_BACK = 1000;
+const MEMORY_NEXT = 2800;
+
+const memory = { cards: [], open: [], found: 0, busy: false, timer: 0 };
+
+function openMemory() {
+  showScreen('memory');
+  newMemoryGame();
+}
+
+function newMemoryGame() {
+  clearTimeout(memory.timer);
+  const pairs = DB.memoryPairs;
+  // Different pictures only (some words share an emoji).
+  const words = [];
+  for (const w of shuffle(WORDS.slice())) {
+    if (!words.some(x => x[1] === w[1])) words.push(w);
+    if (words.length === pairs) break;
+  }
+  memory.cards = shuffle([...words, ...words].map(w => ({ word: w[0], emoji: w[1], done: false })));
+  memory.open = [];
+  memory.found = 0;
+  memory.busy = false;
+  $('memory-stars').textContent = '⭐ ' + DB.stars;
+  const grid = $('memory-grid');
+  grid.style.setProperty('--cols', pairs <= 3 ? 3 : 4);
+  grid.innerHTML = '';
+  memory.cards.forEach((c, i) => {
+    const b = document.createElement('button');
+    b.className = 'mcard';
+    b.id = 'mc-' + i;
+    b.innerHTML = `<span class="mback">?</span><span class="mface">${c.emoji}</span>`;
+    b.onclick = () => flipCard(i);
+    grid.appendChild(b);
+  });
+}
+
+function flipCard(i) {
+  const c = memory.cards[i];
+  if (memory.busy || c.done || memory.open.includes(i)) return;
+  $('mc-' + i).classList.add('up');
+  SFX.pop();
+  memory.open.push(i);
+  if (memory.open.length < 2) return;
+  const [a, b] = memory.open;
+  if (memory.cards[a].emoji === memory.cards[b].emoji) {
+    memory.cards[a].done = memory.cards[b].done = true;
+    $('mc-' + a).classList.add('found');
+    $('mc-' + b).classList.add('found');
+    memory.open = [];
+    memory.found++;
+    speak(memory.cards[a].word);
+    if (memory.found === memory.cards.length / 2) winMemory();
+  } else {
+    memory.busy = true;
+    memory.timer = setTimeout(() => {
+      $('mc-' + a).classList.remove('up');
+      $('mc-' + b).classList.remove('up');
+      memory.open = [];
+      memory.busy = false;
+    }, MEMORY_BACK);
+  }
+}
+
+function winMemory() {
+  DB.stars++;
+  DB.memoryPairs = Math.min(MEMORY_MAX, DB.memoryPairs + 1);
+  save();
+  $('memory-stars').textContent = '⭐ ' + DB.stars;
+  setTimeout(() => { SFX.win(); confetti(); speak('Super! Alle Paare gefunden!'); }, 600);
+  memory.timer = setTimeout(() => { if (screen === 'memory') newMemoryGame(); }, MEMORY_NEXT);
+}
+
+/* ===== 98-start.js ===== */
+/*
+ * 98-start.js – starts the app. Last of the app files, so every game file
+ * (10-quiz.js, 11-count.js, 12-memory.js …) has set up its state before.
+ */
 start();
 
 /* ===== 99-debug.js ===== */
@@ -1682,7 +2618,9 @@ window.__abc = {
   activeSymbols, glyphOf, resample, tokenize, spell, spellWord, unitAllowed,
   openTrace, openGap, openLetters, goHome, newGapRound, changeSetting, openSettings,
   renderHome, openPick, pickAll, pickNone, togglePick, selectedSymbols, allSelected, wordPlaces, wordsFor,
-  tracePhrase,
+  tracePhrase, openQuiz, newQuizRound, quiz, QUIZ_GAMES, anlautWords, firstSound, openCount, newCountRound, count,
+  openMemory, newMemoryGame, memory, openMenu, openName, toggleNumber, pickNumbers, selectedNumbers, cleanName,
+  shapeGlyph, NUMBERS, backTarget,
   screen: () => screen,
   spoken: () => lastSpoken,
   /** Current stroke checkpoints of the tracing screen in CSS pixels, relative to the canvas. */

@@ -1,14 +1,81 @@
 /*
- * 09-main.js – home screen, parent settings, back button, main loop, start.
+ * 09-main.js – home screen, sub-menus, parent settings, back button, main loop, start.
  *
  * Parent settings open only after holding the gear for HOLD_MS, so a child
  * does not change them by accident. Every change is saved at once.
  *
+ * Home tiles open the games; "Zahlen" and "Formen" open a sub-menu (MENUS).
  * window.__back() is called by MainActivity for the Android back button.
  * It returns true if it handled the press and false if the app should close.
  */
 
 const HOLD_MS = 1200;
+
+/** Sub-menus of the home tiles "Zahlen" and "Formen": [icon, label, action]. */
+const MENUS = {
+  numbers: { icon: '🔢', items: [
+    ['✍️', 'Zahlen malen', () => openLetters('numbers')],
+    ['👆', 'Zählen', () => openCount()],
+    ['🤔', 'Wie viele?', () => openQuiz('howmany')],
+  ] },
+  shapes: { icon: '🔷', items: [
+    ['✍️', 'Formen malen', () => openLetters('shapes')],
+    ['🔍', 'Formen finden', () => openQuiz('shapes')],
+  ] },
+};
+
+/** Which sub-menu is open (for the back button). */
+let menuOpen = '';
+
+function openMenu(id) {
+  menuOpen = id;
+  const m = MENUS[id];
+  $('menu-title').textContent = m.icon;
+  $('menu-list').innerHTML = '';
+  m.items.forEach(([icon, label, action], i) => {
+    const b = document.createElement('button');
+    b.className = 'card menu-item c' + (i + 2);
+    b.id = 'menu-' + i;
+    b.innerHTML = `<span class="card-icon">${icon}</span><span class="card-label">${label}</span>`;
+    b.onclick = () => { SFX.pop(); action(); };
+    $('menu-list').appendChild(b);
+  });
+  showScreen('menu');
+}
+
+/** "Mein Name": traces the name, or asks the parents to enter one first. */
+function openName() {
+  if (!DB.name) { showNote('Für Eltern: Bitte zuerst den Namen des Kindes eintragen. Dazu das Zahnrad ⚙️ oben rechts gedrückt halten.'); return; }
+  openTrace(0, 'name');
+}
+
+function showNote(text) {
+  $('note-text').textContent = text;
+  $('note').hidden = false;
+}
+
+/** Where "back" goes from a screen: games inside a sub-menu return to it, the rest to home. */
+function backTarget() {
+  if (screen === 'trace') return trace.mode === 'name' ? 'home' : 'letters';
+  if (screen === 'letters') return overviewMode === 'letters' ? 'home' : 'menu';
+  if (screen === 'count') return 'menu';
+  if (screen === 'quiz') return (quiz.game === 'howmany' || quiz.game === 'shapes') ? 'menu' : 'home';
+  return 'home';
+}
+
+function goBack() {
+  const t = backTarget();
+  stopTimers();
+  if (t === 'letters') openLetters(trace.mode);
+  else if (t === 'menu') openMenu(menuOpen || 'numbers');
+  else goHome();
+}
+
+/** Stops pending round timers of all games when leaving a screen. */
+function stopTimers() {
+  clearTimeout(gap.timer); clearTimeout(quiz.timer); clearTimeout(count.timer); clearTimeout(memory.timer);
+  stopTraceTimers();
+}
 
 function renderHome() {
   // Not .map(spell): map would pass the index as spell's `first` argument.
@@ -40,6 +107,8 @@ function setupSettings() {
     $('set-' + k).onchange = e => changeSetting(k, e.target.checked);
   }
   $('set-close').onclick = closeSettings;
+  $('set-name').oninput = e => { DB.name = cleanName(e.target.value); save(); };
+  $('set-name').onchange = e => { e.target.value = DB.name; };
   $('version').textContent = 'ABC-Finger · Version ' + VERSION;
 }
 
@@ -57,6 +126,7 @@ function renderSettings() {
   $('set-upper').classList.toggle('on', DB.settings.upper);
   $('set-lower').classList.toggle('on', !DB.settings.upper);
   for (const k of ['umlaut', 'digraph', 'sound']) $('set-' + k).checked = DB.settings[k];
+  $('set-name').value = DB.name;
 }
 
 function changeSetting(key, value) {
@@ -67,16 +137,20 @@ function changeSetting(key, value) {
 
 /* ---------- navigation ---------- */
 
-/** Android back button: settings -> close, trace -> letters, letters/gap/pick -> home. */
+/**
+ * Android back button: closes a note or the settings, otherwise goes one step
+ * up (trace -> overview -> menu/home, games -> menu/home). On home: false = exit.
+ */
 window.__back = () => {
+  if (!$('note').hidden) { $('note').hidden = true; return true; }
   if (!$('settings').hidden) { closeSettings(); return true; }
-  if (screen === 'trace') { openLetters(); return true; }
-  if (screen === 'letters' || screen === 'gap' || screen === 'pick') { goHome(); return true; }
-  return false;
+  if (screen === 'home') return false;
+  goBack();
+  return true;
 };
 
 function goHome() {
-  clearTimeout(gap.timer);
+  stopTimers();
   renderHome();
   showScreen('home');
 }
@@ -107,20 +181,28 @@ function start() {
   addEventListener('resize', () => { resizeFx(); if (screen === 'trace') resizeTrace(); });
   addEventListener('pointerdown', unlockAudio, { once: true });
 
-  $('go-trace').onclick = () => { SFX.pop(); openLetters(); };
-  $('go-gap').onclick = () => { SFX.pop(); openGap(); };
-  $('go-pick').onclick = () => { SFX.pop(); openPick(); };
+  const tiles = {
+    'go-trace': () => openLetters('letters'), 'go-gap': openGap, 'go-anlaut': () => openQuiz('anlaut'),
+    'go-case': () => openQuiz('case'), 'go-name': openName, 'go-numbers': () => openMenu('numbers'),
+    'go-shapes': () => openMenu('shapes'), 'go-colors': () => openQuiz('colors'),
+    'go-shadow': () => openQuiz('shadow'), 'go-memory': openMemory, 'go-pick': openPick,
+  };
+  for (const id in tiles) $(id).onclick = () => { SFX.pop(); tiles[id](); };
   $('pick-all').onclick = () => { SFX.pop(); pickAll(); };
   $('pick-none').onclick = () => { SFX.pop(); pickNone(); };
+  $('pick-num-all').onclick = () => { SFX.pop(); pickNumbers(true); };
+  $('pick-num-none').onclick = () => { SFX.pop(); pickNumbers(false); };
+  $('note-ok').onclick = () => { $('note').hidden = true; };
+  // The 🏠 button always goes home; the back button of the trace screen goes up one step.
   for (const b of document.querySelectorAll('[data-home]')) b.onclick = () => { SFX.pop(); goHome(); };
-  $('trace-back').onclick = () => { SFX.pop(); openLetters(); };
+  $('trace-back').onclick = () => { SFX.pop(); goBack(); };
 
   setupSettings();
   setupTraceInput();
   setupGap();
+  setupQuiz();
+  setupCount();
   renderHome();
   showScreen('home');
   requestAnimationFrame(frame);
 }
-
-start();

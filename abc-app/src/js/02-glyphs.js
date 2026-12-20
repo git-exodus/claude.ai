@@ -17,7 +17,8 @@
  *   S(...parts)                     joins polylines/arcs into one stroke
  *
  * glyphOf(symbol) returns { strokes, width } with x shifted so the letter starts
- * at x = 0. Digraphs (Au, Sch …) are composed from their letters.
+ * at x = 0. Digraphs (Au, Sch …), numbers (12) and words are composed from their
+ * characters. DIGITS holds 0–9, SHAPE_STROKES the shapes (see shapeGlyph).
  */
 
 const P = (...pts) => pts;
@@ -123,6 +124,39 @@ LOWER['ä'] = withDots(LOWER.a, 22);
 LOWER['ö'] = withDots(LOWER.o, 22);
 LOWER['ü'] = withDots(LOWER.u, 22);
 
+/** Digits 0–9, same height as capitals (0..100). Numbers 10–20 are composed by glyphOf. */
+const DIGITS = {
+  '0': [A(34, 50, 34, 50, -90, -450)],
+  '1': [P([8, 24], [40, 0], [40, 100])],
+  '2': [S(A(32, 30, 32, 30, -165, 30), P([0, 100], [66, 100]))],
+  '3': [S(A(30, 25, 30, 25, -160, 90), A(30, 75, 32, 25, -90, 160))],
+  '4': [P([40, 0], [0, 66], [68, 66]), P([52, 30], [52, 100])],
+  '5': [S(P([8, 0], [5, 45]), A(30, 68, 34, 32, -135, 150)), P([8, 0], [60, 0])],
+  '6': [S(A(60, 70, 56, 68, -95, -180), A(34, 70, 30, 30, 180, -180))],
+  '7': [P([0, 0], [66, 0], [22, 100])],
+  '8': [S(A(34, 25, 26, 25, -90, -270), A(34, 75, 30, 25, -90, 270), A(34, 25, 26, 25, 90, -90))],
+  '9': [S(A(32, 30, 30, 30, -10, -360), P([62, 100]))],
+};
+
+/** Shapes for tracing and the shape game (traced like letters, one or more strokes). */
+function starPoints() {
+  const pts = [];
+  for (let i = 0; i <= 10; i++) {
+    const r = i % 2 ? 22 : 55, a = (-90 + i * 36) * Math.PI / 180;
+    pts.push([55 + r * Math.cos(a), 55 + r * Math.sin(a)]);
+  }
+  return pts;
+}
+const SHAPE_STROKES = {
+  kreis: [A(50, 50, 50, 50, -90, -450)],
+  quadrat: [P([0, 0], [0, 100], [100, 100], [100, 0], [0, 0])],
+  dreieck: [P([55, 0], [0, 100], [110, 100], [55, 0])],
+  rechteck: [P([0, 20], [0, 90], [150, 90], [150, 20], [0, 20])],
+  stern: [starPoints()],
+  herz: [S(P([50, 100], [5.2, 42]), A(26, 30, 24, 24, 150, 360), A(74, 30, 24, 24, 180, 390), P([50, 100]))],
+  raute: [P([45, 0], [0, 55], [45, 110], [90, 55], [45, 0])],
+};
+
 /** Gap between two letters inside a word or digraph, in glyph units. */
 const LETTER_GAP = 22;
 /** Smallest width a letter takes in a word (so I and l are not squeezed). */
@@ -141,7 +175,7 @@ function glyphOf(text) {
   const letters = [];
   let x = 0;
   for (const ch of text) {
-    const src = UPPER[ch] || LOWER[ch];
+    const src = UPPER[ch] || LOWER[ch] || DIGITS[ch];
     if (!src) throw new Error('No glyph for ' + ch);
     const xs = src.flat().map(p => p[0]);
     const minX = Math.min(...xs), w = Math.max(...xs) - minX;
@@ -175,4 +209,11 @@ function resample(points, step) {
   if (Math.hypot(end[0] - last[0], end[1] - last[1]) > step * 0.3) out.push(last.slice());
   else out[out.length - 1] = last.slice();
   return out;
+}
+
+/** Shape as a glyph-like object { strokes, width } with x starting at 0. */
+function shapeGlyph(key) {
+  const strokes = SHAPE_STROKES[key];
+  const xs = strokes.flat().map(p => p[0]);
+  return { strokes, width: Math.max(...xs) - Math.min(...xs), letters: [] };
 }

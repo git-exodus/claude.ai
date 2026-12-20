@@ -1,5 +1,12 @@
 /*
- * 07-trace.js – tracing a letter with the finger.
+ * 07-trace.js – tracing a letter, number, shape or the child's name with the finger.
+ *
+ * What is traced depends on trace.mode (see TRACE_MODES below):
+ *   letters  the chosen letters; afterwards the word gallery and "E wie Ente, …"
+ *   numbers  the chosen numbers 1–20; afterwards as many pictures as the number,
+ *            counted aloud one by one ("eins, zwei, drei")
+ *   shapes   Kreis, Quadrat, Dreieck …; afterwards the name is spoken
+ *   name     the child's name from the parent settings, letter after letter
  *
  * The letter is drawn as a wide light "road" with a dashed middle line. The
  * stroke to do next shows a numbered start dot and an arrow. While the finger
@@ -22,33 +29,147 @@ const MIN_TOL_PX = 30;      // …but never less than this many CSS pixels
 const LOOKAHEAD = 9;        // checkpoints the finger may skip ahead
 const IDLE_DEMO = 2.5;      // seconds without touch before the hint dot runs
 
+const COUNT_STEP = 850;     // ms between two numbers when counting the pictures
+
 const trace = {
-  list: [], index: 0, symbol: 'A', text: 'A',
+  mode: 'letters', list: [], index: 0, symbol: 'A', text: 'A', color: '#e63946',
+  timers: [],                    // pending timeouts of the counting animation
   glyph: null, cps: [],          // checkpoints per stroke
   stroke: 0, pos: 0, started: false, done: false,
   view: { s: 1, ox: 0, oy: 0, w: 0, h: 0, top: 0, bottom: 0 },
   finger: null, down: false, idle: 0, time: 0,
 };
 
-/** Opens the tracing screen on the chosen symbol with the given index. */
-function openTrace(index) {
-  trace.list = selectedSymbols();
+/**
+ * Per mode: the list to go through, how an item is written and shaped, its
+ * colour, the key for the star in the overview, what is said at the start,
+ * the picture card, and what happens when it is finished.
+ */
+const TRACE_MODES = {
+  letters: {
+    list: () => selectedSymbols(),
+    text: s => spell(s),
+    glyph: t => glyphOf(t),
+    color: s => colorOf(s),
+    key: s => tracedKey(s),
+    sayStart: s => SPOKEN_NAME[s] || upper(s),
+    card: () => renderTraceCard(),
+    done: () => { showTraceGallery(); return tracePhrase(true); },
+    say: () => tracePhrase(trace.done),
+  },
+  numbers: {
+    list: () => selectedNumbers(),
+    text: n => n,
+    glyph: t => glyphOf(t),
+    color: n => PALETTE[(Number(n) - 1) % PALETTE.length],
+    key: n => '#' + n,
+    sayStart: n => NUMBER_WORDS[Number(n)],
+    card: () => renderNumberCard(),
+    done: () => { showCountGallery(); return ''; },
+    say: () => NUMBER_WORDS[Number(trace.symbol)],
+  },
+  shapes: {
+    list: () => SHAPES.map(sh => sh.key),
+    text: k => k,
+    glyph: k => shapeGlyph(k),
+    color: k => PALETTE[SHAPES.findIndex(sh => sh.key === k) % PALETTE.length],
+    key: k => 'form:' + k,
+    sayStart: k => shapeInfo(k).name,
+    card: () => renderShapeCard(),
+    done: () => shapeInfo(trace.symbol).name + '! Super!',
+    say: () => shapeInfo(trace.symbol).name,
+  },
+  name: {
+    list: () => [DB.name],
+    text: n => spellWord(n),
+    glyph: t => glyphOf(t),
+    color: () => '#e0409a',
+    key: () => 'name',
+    sayStart: n => n,
+    card: () => renderNameCard(),
+    done: () => `Super, ${DB.name}!`,
+    say: () => DB.name,
+  },
+};
+
+function shapeInfo(key) { return SHAPES.find(sh => sh.key === key); }
+
+/** Opens the tracing screen on item `index` of the list of `mode` (default: the current mode). */
+function openTrace(index, mode = trace.mode) {
+  const m = TRACE_MODES[mode];
+  trace.mode = mode;
+  trace.list = m.list();
   trace.index = (index + trace.list.length) % trace.list.length;
   trace.symbol = trace.list[trace.index];
-  trace.text = spell(trace.symbol);
-  trace.glyph = glyphOf(trace.text);
+  trace.text = m.text(trace.symbol);
+  trace.color = m.color(trace.symbol);
+  trace.glyph = m.glyph(trace.text);
   trace.cps = trace.glyph.strokes.map(st => resample(st, CP_STEP));
   resetTrace();
-  renderTraceCard();
+  m.card();
+  $('trace').dataset.mode = mode;
   showScreen('trace');
-  speak(SPOKEN_NAME[trace.symbol] || upper(trace.symbol));
+  speak(m.sayStart(trace.symbol));
 }
 
 function resetTrace() {
   trace.stroke = 0; trace.pos = 0; trace.started = false; trace.done = false;
   trace.idle = 0; trace.finger = null;
+  stopTraceTimers();
   $('trace').classList.remove('done');
   $('trace-gallery').hidden = true;
+}
+
+function stopTraceTimers() {
+  trace.timers.forEach(clearTimeout);
+  trace.timers = [];
+}
+
+/** Card for a number: the number word under as many small pictures as the number. */
+function renderNumberCard() {
+  const n = Number(trace.symbol);
+  trace.countEmoji = COUNT_EMOJIS[(n - 1) % COUNT_EMOJIS.length];
+  $('trace-pic').textContent = '';
+  $('trace-word').innerHTML = `<span class="mini-count" style="--n:${Math.min(n, 10)}">${trace.countEmoji.repeat(n)}</span>`;
+}
+
+/** Card for a shape: a small filled shape and its name. */
+function renderShapeCard() {
+  const info = shapeInfo(trace.symbol);
+  $('trace-pic').innerHTML = shapeSVG(trace.symbol, trace.color, 40);
+  $('trace-word').innerHTML = textSVG(spellWord(info.name), { color: '#3a3a4a', height: 36 });
+}
+
+/** Card for the name. */
+function renderNameCard() {
+  $('trace-pic').textContent = '📛';
+  $('trace-word').innerHTML = textSVG(spellWord(DB.name), { color: trace.color, height: 40 });
+}
+
+/**
+ * After finishing a number: that many pictures; each lights up in turn while
+ * its number is spoken ("eins", "zwei", …), then the number is said once more.
+ */
+function showCountGallery() {
+  const n = Number(trace.symbol);
+  const box = $('trace-gallery');
+  box.innerHTML = '';
+  box.classList.add('count');
+  for (let i = 1; i <= n; i++) {
+    const el = document.createElement('span');
+    el.className = 'count-item';
+    el.innerHTML = `${trace.countEmoji}<b>${i}</b>`;
+    box.appendChild(el);
+  }
+  box.hidden = false;
+  const items = [...box.children];
+  items.forEach((el, i) => {
+    trace.timers.push(setTimeout(() => {
+      el.classList.add('lit');
+      speak(NUMBER_WORDS[i + 1]);
+    }, 600 + i * COUNT_STEP));
+  });
+  trace.timers.push(setTimeout(() => speak(NUMBER_WORDS[n] + '!'), 600 + n * COUNT_STEP + 300));
 }
 
 /**
@@ -96,6 +217,7 @@ function tracePhrase(all = false) {
 function showTraceGallery() {
   const box = $('trace-gallery');
   box.innerHTML = '';
+  box.classList.remove('count');
   for (const [word, emoji] of wordsFor(trace.symbol)) {
     const chip = document.createElement('button');
     chip.className = 'chip';
@@ -118,12 +240,21 @@ function resizeTrace() {
   c.style.width = box.width + 'px';
   c.style.height = box.height + 'px';
   if (!trace.glyph) return;
-  // Fixed school lines: capitals use 0..100 (+ room for umlaut dots),
-  // small letters use 0..135 so ascenders and descenders are visible.
-  const top = DB.settings.upper ? -32 : -12;
-  const bottom = DB.settings.upper ? 114 : 148;
+  // Fixed school lines: capitals and numbers use 0..100 (+ room for umlaut
+  // dots), small letters use 0..135 so ascenders and descenders are visible.
+  // Shapes have no lines and are fitted to their own size.
+  let top, bottom;
+  if (trace.mode === 'shapes') {
+    const ys = trace.glyph.strokes.flat().map(p => p[1]);
+    top = Math.min(...ys) - 22; bottom = Math.max(...ys) + 22;
+  } else if (trace.mode === 'numbers' || DB.settings.upper) {
+    top = -32; bottom = 114;
+  } else {
+    top = -12; bottom = 148;
+  }
   const gw = trace.glyph.width + 70;
   const s = Math.min(box.height * 0.96 / (bottom - top), box.width * 0.94 / gw);
+  trace.top = top;
   trace.view = {
     s, w: box.width, h: box.height, top, bottom,
     ox: (box.width - trace.glyph.width * s) / 2,
@@ -174,14 +305,15 @@ function finishStroke() {
 }
 
 function finishLetter() {
+  const m = TRACE_MODES[trace.mode];
   trace.done = true;
-  DB.traced[tracedKey(trace.symbol)] = true;
+  DB.traced[m.key(trace.symbol)] = true;
   save();
   $('trace').classList.add('done');
   SFX.win();
   confetti();
-  showTraceGallery();
-  setTimeout(() => { if (trace.done && screen === 'trace') speak(tracePhrase(true)); }, 500);
+  const phrase = m.done();
+  if (phrase) setTimeout(() => { if (trace.done && screen === 'trace') speak(phrase); }, 500);
 }
 
 /* ---------- drawing ---------- */
@@ -191,7 +323,7 @@ function drawTrace(dt) {
   const ctx = c.getContext('2d');
   const dpr = window.devicePixelRatio || 1;
   const v = trace.view, s = v.s;
-  const color = colorOf(trace.symbol);
+  const color = trace.color;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
   ctx.clearRect(0, 0, v.w, v.h);
   if (!trace.glyph) return;
@@ -206,9 +338,11 @@ function drawTrace(dt) {
     ctx.lineWidth = 2;
     ctx.beginPath(); ctx.moveTo(8, py); ctx.lineTo(v.w - 8, py); ctx.stroke();
   };
-  line(0, [], 0.25);
-  line(100, [], 0.45);
-  if (!DB.settings.upper) { line(45, [10, 8], 0.3); line(135, [], 0.2); }
+  if (trace.mode !== 'shapes') {
+    line(0, [], 0.25);
+    line(100, [], 0.45);
+    if (trace.top > -20) { line(45, [10, 8], 0.3); line(135, [], 0.2); }
+  }
   ctx.setLineDash([]);
 
   const pathOf = pts => {
@@ -318,6 +452,6 @@ function setupTraceInput() {
   $('tr-prev').onclick = () => { SFX.pop(); openTrace(trace.index - 1); };
   $('tr-next').onclick = () => { SFX.pop(); openTrace(trace.index + 1); };
   $('tr-again').onclick = () => { SFX.pop(); resetTrace(); };
-  $('tr-say').onclick = () => speak(tracePhrase(trace.done));
-  $('trace-card').onclick = () => speak(tracePhrase(trace.done));
+  $('tr-say').onclick = () => speak(TRACE_MODES[trace.mode].say());
+  $('trace-card').onclick = () => speak(TRACE_MODES[trace.mode].say());
 }

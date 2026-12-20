@@ -9,7 +9,9 @@ window.__abc = {
   activeSymbols, glyphOf, resample, tokenize, spell, spellWord, unitAllowed,
   openTrace, openGap, openLetters, goHome, newGapRound, changeSetting, openSettings,
   renderHome, openPick, pickAll, pickNone, togglePick, selectedSymbols, allSelected, wordPlaces, wordsFor,
-  tracePhrase,
+  tracePhrase, openQuiz, newQuizRound, quiz, QUIZ_GAMES, anlautWords, firstSound, openCount, newCountRound, count,
+  openMemory, newMemoryGame, memory, openMenu, openName, toggleNumber, pickNumbers, selectedNumbers, cleanName,
+  shapeGlyph, NUMBERS, backTarget,
   screen: () => screen,
   spoken: () => lastSpoken,
   /** Current stroke checkpoints of the tracing screen in CSS pixels, relative to the canvas. */

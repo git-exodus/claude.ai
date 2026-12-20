@@ -14,7 +14,7 @@
  *              start of the word ("X wie in Taxi").
  */
 
-const VERSION = '0.2';
+const VERSION = '0.3';
 
 const WORDS = [
   // A
@@ -140,3 +140,43 @@ function emojiOf(word) {
   const entry = WORDS.find(w => w[0] === word);
   return entry ? entry[1] : '';
 }
+
+/* ---------- numbers, colours, shapes (added in 0.3) ---------- */
+
+/** Spoken number words, index = number (1–20). */
+const NUMBER_WORDS = ['null', 'eins', 'zwei', 'drei', 'vier', 'fünf', 'sechs', 'sieben', 'acht', 'neun', 'zehn',
+  'elf', 'zwölf', 'dreizehn', 'vierzehn', 'fünfzehn', 'sechzehn', 'siebzehn', 'achtzehn', 'neunzehn', 'zwanzig'];
+
+/** Numbers 1–20 as strings (they are traced and chosen like letters). */
+const NUMBERS = Array.from({ length: 20 }, (_, i) => String(i + 1));
+
+/** Things that are counted in the number games (easy to tell apart, look nice in a group). */
+const COUNT_EMOJIS = ['🍎', '🐥', '⭐', '🎈', '🐞', '🍓', '🐟', '🌸', '🚗', '🦆', '🍪', '🐸', '🍌', '🐱', '⚽'];
+
+/**
+ * Colours for the colour game: name, CSS colour, and the adjective form after
+ * "den" ("Tippe auf den roten Ballon"). lila and rosa do not change.
+ */
+const COLORS = [
+  { name: 'Rot', css: '#e8312f', adj: 'roten' },
+  { name: 'Blau', css: '#2f6fe8', adj: 'blauen' },
+  { name: 'Gelb', css: '#ffd21f', adj: 'gelben' },
+  { name: 'Grün', css: '#2fb344', adj: 'grünen' },
+  { name: 'Orange', css: '#ff8a1f', adj: 'orangen' },
+  { name: 'Lila', css: '#8e44d6', adj: 'lila' },
+  { name: 'Rosa', css: '#ff8fc8', adj: 'rosa' },
+  { name: 'Braun', css: '#8b5a2b', adj: 'braunen' },
+  { name: 'Schwarz', css: '#222222', adj: 'schwarzen' },
+  { name: 'Weiß', css: '#ffffff', adj: 'weißen' },
+];
+
+/** Shapes: key, name with article (for "Wo ist der Kreis?"). Their strokes are in 02-glyphs.js. */
+const SHAPES = [
+  { key: 'kreis', name: 'Kreis', art: 'der' },
+  { key: 'quadrat', name: 'Quadrat', art: 'das' },
+  { key: 'dreieck', name: 'Dreieck', art: 'das' },
+  { key: 'rechteck', name: 'Rechteck', art: 'das' },
+  { key: 'stern', name: 'Stern', art: 'der' },
+  { key: 'herz', name: 'Herz', art: 'das' },
+  { key: 'raute', name: 'Raute', art: 'die' },
+];

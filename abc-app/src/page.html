@@ -1,27 +1,35 @@
 <div id="app">
 
-  <!-- Home: two big cards, gear for parents (hold to open). -->
+  <!-- Home: a tile for every game, gear for parents (hold to open). -->
   <section id="home" class="screen">
     <button id="gear" class="corner" aria-label="Einstellungen (gedrückt halten)">⚙️<span class="ring"></span></button>
     <div id="home-title" class="home-title"></div>
-    <button id="go-trace" class="card card-trace">
-      <span id="home-trace-icon" class="card-icon"></span>
-      <span class="card-emoji">✍️</span>
-      <span class="card-label">Buchstaben malen</span>
-    </button>
-    <button id="go-gap" class="card card-gap">
-      <span class="card-icon card-emoji-big">🐭</span>
-      <span class="card-emoji">🧩</span>
-      <span class="card-label">Welcher Buchstabe fehlt?</span>
-    </button>
-    <button id="go-pick" class="card card-pick">
-      <span id="home-pick-icon" class="card-icon"></span>
-      <span class="card-emoji">✅</span>
-      <span class="card-label">Meine Buchstaben</span>
-    </button>
+    <div class="home-grid">
+      <button id="go-trace" class="card c1"><span id="home-trace-icon" class="card-icon"></span><span class="card-label">Buchstaben malen</span></button>
+      <button id="go-gap" class="card c2"><span class="card-icon">🧩</span><span class="card-label">Buchstabe fehlt</span></button>
+      <button id="go-anlaut" class="card c3"><span class="card-icon">👂</span><span class="card-label">Anlaute</span></button>
+      <button id="go-case" class="card c4"><span class="card-icon">🔠</span><span class="card-label">Groß &amp; klein</span></button>
+      <button id="go-name" class="card c5"><span class="card-icon">📛</span><span class="card-label">Mein Name</span></button>
+      <button id="go-numbers" class="card c6"><span class="card-icon">🔢</span><span class="card-label">Zahlen</span></button>
+      <button id="go-shapes" class="card c7"><span class="card-icon">🔷</span><span class="card-label">Formen</span></button>
+      <button id="go-colors" class="card c8"><span class="card-icon">🎨</span><span class="card-label">Farben</span></button>
+      <button id="go-shadow" class="card c9"><span class="card-icon">👤</span><span class="card-label">Schatten</span></button>
+      <button id="go-memory" class="card c10"><span class="card-icon">🃏</span><span class="card-label">Memory</span></button>
+      <button id="go-pick" class="card c11 wide"><span id="home-pick-icon" class="card-icon"></span><span class="card-label">✅ Meine Auswahl</span></button>
+    </div>
   </section>
 
-  <!-- "Meine Buchstaben": choose the letters to practise. -->
+  <!-- Sub-menu for Zahlen and Formen (09-main.js MENUS). -->
+  <section id="menu" class="screen" hidden>
+    <header class="bar">
+      <button class="round" data-home aria-label="Start">🏠</button>
+      <span id="menu-title" class="bar-title"></span>
+      <span class="round ghost"></span>
+    </header>
+    <div id="menu-list" class="menu-list"></div>
+  </section>
+
+  <!-- "Meine Auswahl": choose the letters and numbers to practise. -->
   <section id="pick" class="screen" hidden>
     <header class="bar">
       <button class="round" data-home aria-label="Start">🏠</button>
@@ -32,14 +40,22 @@
       <button id="pick-all" class="pill">✅ Alle</button>
       <button id="pick-none" class="pill">⬜ Keine</button>
     </div>
-    <div id="pick-grid" class="grid"></div>
+    <div class="pick-scroll">
+      <div id="pick-grid" class="grid pick-grid"></div>
+      <div class="pick-head">🔢 <span id="pick-num-count">Alle</span></div>
+      <div class="pick-buttons">
+        <button id="pick-num-all" class="pill">✅ Alle</button>
+        <button id="pick-num-none" class="pill">⬜ Keine</button>
+      </div>
+      <div id="pick-num-grid" class="grid pick-grid"></div>
+    </div>
   </section>
 
   <!-- Letter overview. -->
   <section id="letters" class="screen" hidden>
     <header class="bar">
       <button class="round" data-home aria-label="Start">🏠</button>
-      <span class="bar-title">✍️</span>
+      <span id="letters-title" class="bar-title">✍️</span>
       <span class="round ghost"></span>
     </header>
     <div id="letter-grid" class="grid"></div>
@@ -79,6 +95,46 @@
     <div id="gap-options" class="options"></div>
   </section>
 
+  <!-- Quiz games: Anlaute, Schatten, Wie viele?, Groß & klein, Farben, Formen finden (10-quiz.js). -->
+  <section id="quiz" class="screen" hidden>
+    <header class="bar">
+      <button class="round" data-home aria-label="Start">🏠</button>
+      <span id="quiz-stars" class="stars">⭐ 0</span>
+      <button id="quiz-say" class="round" aria-label="Vorlesen">🔊</button>
+    </header>
+    <div id="quiz-prompt" class="quiz-prompt"></div>
+    <div id="quiz-options" class="options"></div>
+  </section>
+
+  <!-- Counting by tapping (11-count.js). -->
+  <section id="count" class="screen" hidden>
+    <header class="bar">
+      <button class="round" data-home aria-label="Start">🏠</button>
+      <span id="count-stars" class="stars">⭐ 0</span>
+      <button id="count-say" class="round" aria-label="Vorlesen">🔊</button>
+    </header>
+    <div id="count-field" class="count-field"></div>
+    <button id="count-big" class="count-big" hidden></button>
+  </section>
+
+  <!-- Memory (12-memory.js). -->
+  <section id="memory" class="screen" hidden>
+    <header class="bar">
+      <button class="round" data-home aria-label="Start">🏠</button>
+      <span id="memory-stars" class="stars">⭐ 0</span>
+      <span class="round ghost"></span>
+    </header>
+    <div id="memory-grid" class="memory-grid"></div>
+  </section>
+
+  <!-- Note for parents (e.g. "Mein Name" without a name). -->
+  <div id="note" class="overlay" hidden>
+    <div class="panel">
+      <p id="note-text" class="note-text"></p>
+      <button id="note-ok" class="close">OK</button>
+    </div>
+  </div>
+
   <!-- Parent settings. -->
   <div id="settings" class="overlay" hidden>
     <div class="panel">
@@ -93,6 +149,7 @@
       <label class="row"><span>Umlaute<small>Ä Ö Ü ß</small></span><input id="set-umlaut" type="checkbox"><i class="switch"></i></label>
       <label class="row"><span>Doppellaute<small>Au Ei Eu Sch Ch</small></span><input id="set-digraph" type="checkbox"><i class="switch"></i></label>
       <label class="row"><span>Ton und Sprache</span><input id="set-sound" type="checkbox"><i class="switch"></i></label>
+      <div class="row"><span>Name des Kindes<small>für „Mein Name“</small></span><input id="set-name" class="name-input" type="text" maxlength="12" autocomplete="off" placeholder="z. B. Max"></div>
       <button id="set-close" class="close">Fertig</button>
       <p id="version" class="version"></p>
     </div>

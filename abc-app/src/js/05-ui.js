@@ -8,7 +8,8 @@
  *   colorOf(symbol)        fixed colour of a symbol (neighbouring letters differ)
  *   textSVG(text, opts)    SVG markup of a string drawn with the stroke shapes
  *   wordSVG(units, opts)   like textSVG, but per unit, with an optional gap box
- *   showScreen(id)         switches between home, pick, letters, trace and gap
+ *   shapeSVG(key, color)   a filled shape
+ *   showScreen(id)         switches between the screens (one <section> each)
  *   confetti()             a burst of confetti over the whole screen
  */
 
@@ -77,7 +78,22 @@ function wordSVG(units, { colors = [], gap = -1, gapWidth = 60, height = 60 } = 
     `fill="none" stroke-width="${STROKE_W}" stroke-linecap="round" stroke-linejoin="round">${body}</svg>`;
 }
 
-/** Name of the screen on display: 'home', 'pick', 'letters', 'trace' or 'gap'. */
+/**
+ * A shape (02-glyphs.js SHAPE_STROKES) as a filled SVG, `size` px high.
+ * Used on tiles, the picture card and in the shape game.
+ */
+function shapeSVG(key, color, size = 60) {
+  const pts = SHAPE_STROKES[key].flat();
+  const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+  const x0 = Math.min(...xs) - 6, y0 = Math.min(...ys) - 6;
+  const w = Math.max(...xs) - x0 + 6, h = Math.max(...ys) - y0 + 6;
+  const d = pts.map((p, i) => (i ? 'L' : 'M') + p[0].toFixed(1) + ' ' + p[1].toFixed(1)).join('') + 'Z';
+  const stroke = color === '#ffffff' ? '#c9cede' : 'rgba(0,0,0,.18)';
+  return `<svg class="shape" viewBox="${x0} ${y0} ${w} ${h}" style="height:${size}px;width:${(size * w / h).toFixed(1)}px">` +
+    `<path d="${d}" fill="${color}" stroke="${stroke}" stroke-width="4" stroke-linejoin="round"/></svg>`;
+}
+
+/** Name of the screen on display: 'home', 'menu', 'pick', 'letters', 'trace', 'gap', 'quiz', 'count' or 'memory'. */
 let screen = 'home';
 
 function showScreen(id) {

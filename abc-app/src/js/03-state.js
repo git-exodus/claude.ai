@@ -8,11 +8,24 @@
  *   settings.sound    speech and sounds on
  *   traced            { 'A': true, 'a': true, 'Sch': true, … } letters traced at least once
  *   stars             stars collected in the gap game
- *   selected          symbols chosen on the "Meine Buchstaben" screen (canonical
+ *   selected          symbols chosen on the "Meine Auswahl" screen (canonical
  *                     spelling: 'A', 'Ä', 'Sch'), or null for "all letters"
+ *   numbers           numbers chosen there ('1' … '20'), or null for all
+ *   name              the child's name for "Mein Name" (entered by parents)
+ *   memoryPairs       pairs in the next memory game (grows after each win)
  */
 
 const SAVE_KEY = 'abc-finger-v1';
+const NAME_MAX = 12;
+const MEMORY_MIN = 3, MEMORY_MAX = 6;   // memory: 6 to 12 cards
+
+/** Keeps only letters the app can draw, at most NAME_MAX, first letter capital ("max" -> "Max"). */
+function cleanName(raw) {
+  const ok = [...String(raw)].filter(ch => /[A-Za-zÄÖÜäöüß]/.test(ch)).join('').slice(0, NAME_MAX);
+  if (!ok) return '';
+  const low = ok.toLowerCase();
+  return (low[0] === 'ß' ? 'ß' : low[0].toUpperCase()) + low.slice(1);
+}
 
 function blankDB() {
   return {
@@ -20,6 +33,9 @@ function blankDB() {
     traced: {},
     stars: 0,
     selected: null,
+    numbers: null,
+    name: '',
+    memoryPairs: 3,
   };
 }
 
@@ -40,6 +56,9 @@ function loadDB() {
         const known = [...BASE_LETTERS, ...UMLAUTS, ...DIGRAPHS];
         db.selected = known.filter(k => raw.selected.includes(k));
       }
+      if (Array.isArray(raw.numbers)) db.numbers = NUMBERS.filter(n => raw.numbers.includes(n));
+      if (typeof raw.name === 'string') db.name = cleanName(raw.name);
+      if (Number.isInteger(raw.memoryPairs)) db.memoryPairs = Math.max(MEMORY_MIN, Math.min(MEMORY_MAX, raw.memoryPairs));
     }
   } catch (e) { /* broken save: start fresh */ }
   return db;
@@ -92,6 +111,12 @@ function selectedSymbols() {
   if (!DB.selected) return active;
   const chosen = active.filter(s => DB.selected.includes(s));
   return chosen.length ? chosen : active;
+}
+
+/** Numbers chosen to practise ('1' … '20'); with none chosen all count. */
+function selectedNumbers() {
+  if (!DB.numbers || !DB.numbers.length) return NUMBERS.slice();
+  return NUMBERS.filter(n => DB.numbers.includes(n));
 }
 
 /** True if every active symbol is chosen ("Alle"). */
