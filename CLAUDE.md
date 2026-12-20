@@ -1,14 +1,15 @@
 # CLAUDE.md
 
 Dieses Repository enthält das Handyspiel **Burgwacht** (Ordner `burgwacht/`), die Kinder-Lern-App
-**ABC-Finger** (Ordner `abc-app/`, nur als APK, ohne Artefakt) und Sicherungskopien früherer
+**ABC-Finger** (Ordner `abc-app/`, APK und Artefakt) und Sicherungskopien früherer
 Versionen (Ordner `Backup/`).
 
 **Lies vor jeder Arbeit `burgwacht/README.md` vollständig.** Dort stehen Aufbau, Bauen, Ausliefern,
 alle Spielwerte, Tests und Fallstricke. Bei Arbeit an der ABC-App zusätzlich `abc-app/README.md`.
 Diese Datei fasst nur die Regeln zusammen, die nie vergessen werden dürfen. Sie gelten für beide
-Projekte; bei der ABC-App entfallen das Artefakt (Schritt 7) und der `index.html`-Versand (nur die
-APK schicken), und Pfade wie `burgwacht/src/` heißen dort `abc-app/src/` usw.
+Projekte; bei der ABC-App gilt in Schritt 7 `abc-app/abc-finger.html` → bestehendes Artefakt
+https://claude.ai/artifact/Jhh4qRKBn8hE1owkC54c8u, in Schritt 8 nur die APK schicken, und Pfade wie
+`burgwacht/src/` heißen dort `abc-app/src/` usw.
 
 ## Mit dem Auftraggeber
 
