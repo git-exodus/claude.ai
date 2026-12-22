@@ -587,7 +587,8 @@ async function setSettings(page, s) {
   ok(await page.evaluate(() => __abc.quiz.solved) && await page.evaluate(() => __abc.DB.stars) === qr.stars + 1 && await page.locator('#quiz-prompt .silhouette').count() === 0, 'right choice: star, picture shown in colour');
   await page.waitForTimeout(2600);
   ok(await page.evaluate(() => !__abc.quiz.solved), 'next quiz round starts by itself');
-  for (const [game, want] of [['anlaut', /^Was fängt mit [A-Z]+ an\?$/], ['colors', /^Tippe auf den \S+ Ballon!$/], ['shapes', /^Wo ist (der|die|das) \S+\?$/], ['case', /^Wo ist das (kleine|große) \S+\?$/], ['howmany', /^Wie viele sind es\?$/]]) {
+  // The round is random; Y is spoken as its letter name "Ypsilon" (SPOKEN_NAME), all others as the letter itself.
+  for (const [game, want] of [['anlaut', /^Was fängt mit ([A-Z]+|Ypsilon) an\?$/], ['colors', /^Tippe auf den \S+ Ballon!$/], ['shapes', /^Wo ist (der|die|das) \S+\?$/], ['case', /^Wo ist das (kleine|große) \S+\?$/], ['howmany', /^Wie viele sind es\?$/]]) {
     await page.evaluate(g => __abc.openQuiz(g), game);
     await page.waitForTimeout(400);
     const said = await page.evaluate(() => __abc.spoken());
