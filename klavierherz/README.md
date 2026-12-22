@@ -800,7 +800,7 @@ Noten des Auftraggebers; die Rechte daran sind nicht geprüft.
 ## 4. Aufbau
 
 ```
-klavier-app/
+klavierherz/
   src/page.html        Bildschirm (Markup)
   src/style.css        alle Stile
   src/js/*.js          Code, in Namensreihenfolge zu EINEM Funktionsbereich verbunden
@@ -831,8 +831,8 @@ Nur `src/`, `songs/`, `android/app/src/main/java` und `android/app/src/main/res`
 ## 5. Bauen, Testen, Ausliefern
 
 ```bash
-cd /tmp/irgendwo && /home/user/claude.ai/klavier-app/tests/run.sh    # erwartet: 149 passed, 0 failed
-/home/user/claude.ai/klavier-app/build-apk.sh                          # baut Klavierherz.apk
+cd /tmp/irgendwo && /home/user/claude.ai/klavierherz/tests/run.sh    # erwartet: 149 passed, 0 failed
+/home/user/claude.ai/klavierherz/build-apk.sh                          # baut Klavierherz.apk
 ```
 
 - Android-SDK wie bei Burgwacht (`/opt/android-sdk`, Gradle 8.14.3, AGP 8.7.3, Plattform 34),

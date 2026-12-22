@@ -11,22 +11,22 @@ wird als Android-APK und als Claude-Artefakt ausgeliefert. Sie braucht kein Inte
 
 Diese Datei soll jeder späteren Sitzung reichen, um ohne Vorwissen weiterzuarbeiten.
 **Wer etwas ändert, hält diese Datei aktuell.** Die Regeln für die Zusammenarbeit mit dem Auftraggeber
-stehen in `CLAUDE.md` im Repo-Wurzelordner und in `burgwacht/README.md` Abschnitt 2 – sie gelten hier genauso.
+stehen in `CLAUDE.md` im Repo-Wurzelordner.
 
 ---
 
 ## 1. Schnellstart
 
 ```bash
-cd abc-app && python3 build.py                       # baut die App-Seite aus src/
+cd abc-finger && python3 build.py                    # baut die App-Seite aus src/
 ```
 
 ```bash
-cd "$(mktemp -d)" && /pfad/zum/repo/abc-app/tests/run.sh   # alle Prüfungen (erwartet: 130 passed, 0 failed)
+cd "$(mktemp -d)" && /pfad/zum/repo/abc-finger/tests/run.sh   # alle Prüfungen (erwartet: 130 passed, 0 failed)
 ```
 
 ```bash
-cd abc-app && ./build-apk.sh                         # baut ABC-Finger.apk (Android-SDK nötig, siehe burgwacht/README.md 4.3)
+cd abc-finger && ./build-apk.sh                      # baut ABC-Finger.apk (Android-SDK nötig, siehe burgwacht/README.md 4.3)
 ```
 
 APK kurz prüfen:
@@ -48,7 +48,7 @@ Ausliefern:
 ## 2. Ordnerstruktur
 
 ```
-abc-app/
+abc-finger/
 ├── README.md              diese Datei
 ├── build.py               setzt src/ zur fertigen Seite zusammen (APK-Seite + abc-finger.html)
 ├── abc-finger.html        ERZEUGT: Seite für das Claude-Artefakt (wie die APK-Seite + Suchbeschreibung)
@@ -63,6 +63,7 @@ abc-app/
 │       ├── assets/index.html                     ERZEUGT: die fertige Seite
 │       ├── java/com/abcfinger/app/MainActivity.java
 │       └── res/           App-Symbol (mipmap-xxxhdpi, 192 px), Theme
+├── backup/                Kopien früherer Versionen (v0.1, v0.2)
 └── tests/
     ├── run.sh             baut und führt die Prüfungen aus
     └── suite.js           alle Prüfungen (Playwright, headless Chromium)
@@ -207,7 +208,7 @@ Startseite App beenden. Paket `com.abcfinger.app`, minSdk 24, Hochformat.
 | `src/js/01-words.js` → `VERSION` | `const VERSION = '0.3';` (erscheint in den Einstellungen) |
 | `android/app/build.gradle` → `versionCode` (+1) und `versionName` | `versionCode 3`, `versionName '0.3'` |
 
-Vor größeren Runden ein Backup nach `Backup/abc-app-v<Version>/` als eigenen Commit (wie bei Burgwacht).
+Vor größeren Runden ein Backup nach `backup/v<Version>/` als eigenen Commit (Befehl in `../CLAUDE.md`).
 
 ---
 

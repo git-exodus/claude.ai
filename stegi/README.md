@@ -13,7 +13,7 @@ nur hungrig oder traurig.
 Diese Datei soll jeder späteren Sitzung reichen, um ohne Vorwissen weiterzuarbeiten.
 **Wenn du etwas am Spiel änderst, halte diese Datei aktuell.** Aufbau und Werkzeuge sind dieselben
 wie bei Burgwacht (`../burgwacht/README.md`). Die Arbeitsregeln mit dem Auftraggeber stehen in
-`../CLAUDE.md` und in `../burgwacht/README.md`, Abschnitt 2. Sie gelten hier genauso.
+`../CLAUDE.md`.
 
 ---
 
@@ -40,7 +40,7 @@ Nach jeder fertigen Änderungsrunde:
 3. `./build-apk.sh`, dann `aapt2 dump badging Stegi.apk` (Version) und `apksigner verify --verbose Stegi.apk` (erste Zeile „Verifies“).
 4. `stegi.html` auf das **bestehende** Artefakt veröffentlichen (4.2).
 5. `android/app/src/main/assets/index.html` und `Stegi.apk` an den Auftraggeber schicken.
-6. Diese README mitziehen, committen, pushen. Vor größeren Runden ein Backup nach `Backup/stegi-v<Version>/`.
+6. Diese README mitziehen, committen, pushen. Vor größeren Runden ein Backup nach `backup/v<Version>/` (Befehl in `../CLAUDE.md`).
 
 ---
 
@@ -60,6 +60,7 @@ stegi/
 ├── fonts/                 Lilita One und Nunito (OFL), für die APK eingebettet
 ├── android/               WebView-App, Paket com.stegi.game, Hochformat
 │   └── app/src/main/res/mipmap-xhdpi|xxxhdpi/ic_launcher.png   App-Symbol: Ei im Nest (mit tests/make-icon.js erzeugt)
+├── backup/                Kopien früherer Versionen (v0.1 bis v0.11)
 └── tests/
     ├── lib.js             gemeinsame Hilfen (Laden, Zeitreise, schnelles Schlüpfen)
     ├── run.sh             baut und führt alle Testreihen aus

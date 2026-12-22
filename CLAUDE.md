@@ -1,25 +1,23 @@
 # CLAUDE.md
 
-Dieses Repository enthält das Handyspiel **Burgwacht** (Ordner `burgwacht/`) und Sicherungskopien
-früherer Versionen (Ordner `Backup/`). Daneben gibt es den Stego-Tamagotchi **Stegi** (Ordner `stegi/`,
-eigene `stegi/README.md`, eigener Artefakt-Link dort in 4.2; die Regeln unten gelten sinngemäß).
-Dieses Repository enthält das Handyspiel **Burgwacht** (Ordner `burgwacht/`), Sicherungskopien
-früherer Versionen (Ordner `Backup/`) und die Strick-App **Hundepulli Fischgrät** (Ordner `strickapp/`,
-eigene `strickapp/README.md`; die Schritte unten gelten dort sinngemäß, ohne Artefakt-Link).
-Dieses Repository enthält das Handyspiel **Burgwacht** (Ordner `burgwacht/`), die Kinder-Lern-App
-**ABC-Finger** (Ordner `abc-app/`, APK und Artefakt) und Sicherungskopien früherer
-Versionen (Ordner `Backup/`).
+Dieses Repository enthält mehrere voneinander unabhängige Apps. Jede App hat ihren eigenen Ordner mit
+allem, was zu ihr gehört: Quellcode, Tests, Android-Projekt, fertige APK, README und Backups.
 
-**Lies vor jeder Arbeit `burgwacht/README.md` vollständig.** Dort stehen Aufbau, Bauen, Ausliefern,
-alle Spielwerte, Tests und Fallstricke. Bei Arbeit an der ABC-App zusätzlich `abc-app/README.md`.
-Diese Datei fasst nur die Regeln zusammen, die nie vergessen werden dürfen. Sie gelten für beide
-Projekte; bei der ABC-App gilt in Schritt 7 `abc-app/abc-finger.html` → bestehendes Artefakt
-https://claude.ai/artifact/Jhh4qRKBn8hE1owkC54c8u, in Schritt 8 nur die APK schicken, und Pfade wie
-`burgwacht/src/` heißen dort `abc-app/src/` usw.
+| App | Ordner | Was es ist | Artefakt (Seite zum Veröffentlichen) |
+|---|---|---|---|
+| **Burgwacht** | `burgwacht/` | Burg-Verteidigungsspiel | https://claude.ai/artifact/VDNPywsdLafNYmZQnJ6FWX (`burgwacht.html`) |
+| **Stegi** | `stegi/` | Stego-Tamagotchi für Kinder | https://claude.ai/artifact/WXD6SMnTBsPSbvYhp2E45y (`stegi.html`) |
+| **Klavierherz** | `klavierherz/` | Klavier lernen mit MIDI und MusicXML | keins, nur APK |
+| **Hundepulli** | `hundepulli/` | Strickanleitung für einen Hundepulli | keins, nur APK |
+| **ABC-Finger** | `abc-finger/` | Buchstaben-Lern-App für Kinder | https://claude.ai/artifact/Jhh4qRKBn8hE1owkC54c8u (`abc-finger.html`) |
+
+**Lies vor der Arbeit an einer App deren `README.md` vollständig, und nur diese.** Dort stehen Aufbau,
+Bauen, Ausliefern, Werte, Tests und Fallstricke. Die anderen Apps und die `backup/`-Ordner nicht lesen,
+außer sie werden als Vorlage gebraucht. Diese Datei enthält nur, was für alle Apps gilt.
 
 ## Mit dem Auftraggeber
 
-- Er schreibt Deutsch, antworte auf Deutsch. Code und Kommentare auf Englisch, Spieltexte auf Deutsch.
+- Er schreibt Deutsch, antworte auf Deutsch. Code und Kommentare auf Englisch, Texte in den Apps auf Deutsch.
 - **Erst fragen, dann handeln.** Nichts erstellen, ändern, starten oder umsetzen ohne sein „Ja“.
   Eine Frage von ihm („Kannst du …?“) ist keine Erlaubnis: erst sagen, ob und wie es geht, dann warten.
 - Geht etwas nicht genau wie gesagt: anhalten, kurz erklären, Alternative nennen, fragen.
@@ -28,18 +26,45 @@ https://claude.ai/artifact/Jhh4qRKBn8hE1owkC54c8u, in Schritt 8 nur die APK schi
 - Bei Rückfragen immer einen eigenen Vorschlag mitgeben. Im Zweifel lieber einmal mehr fragen.
 - Ehrlich berichten, was getestet wurde (Browser-Emulator) und was nicht (echtes Handy, Klang).
 
-## Bei jeder Änderung am Spiel
+## Bei jeder Änderung an einer App
 
-1. **Vor größeren Runden ein Backup** nach `Backup/burgwacht-v<Version>/` als eigenen Commit (README 4.5).
-2. Nur `burgwacht/src/` bearbeiten – `burgwacht.html` und `android/app/src/main/assets/index.html` werden erzeugt.
+`<app>` steht für den Ordner der App.
+
+1. **Vor größeren Runden ein Backup** nach `<app>/backup/v<Version>/` als eigenen Commit (Befehl unten).
+2. Nur die Quellen bearbeiten (`<app>/src/`, bei Klavierherz auch `songs/`). Erzeugte Dateien nie von Hand
+   ändern: `<app>/*.html` und `<app>/android/app/src/main/assets/index.html`.
 3. Code kommentieren und veraltete Kommentare mit korrigieren.
-4. Version an drei Stellen erhöhen (README 4.4).
-5. Alle Tests aus einem Scratch-Ordner: `burgwacht/tests/run.sh` – nur ausliefern, wenn alles grün ist.
+4. Version an allen Stellen erhöhen, die die README der App nennt.
+5. Alle Tests der App aus einem Scratch-Ordner: `<app>/tests/run.sh` – nur ausliefern, wenn alles grün ist.
    Neue Funktionen bekommen eigene Prüfungen.
-6. APK bauen: `burgwacht/build-apk.sh` (Android-SDK in `/opt/android-sdk`, sonst README 4.3).
-7. `burgwacht/burgwacht.html` auf das **bestehende** Artefakt veröffentlichen:
-   https://claude.ai/artifact/VDNPywsdLafNYmZQnJ6FWX (URL mitgeben, sonst entsteht ein neuer Link).
-8. `burgwacht/android/app/src/main/assets/index.html` und `burgwacht/Burgwacht.apk` an ihn schicken.
-9. `burgwacht/README.md` (Werte, Versionsgeschichte, offene Punkte) aktualisieren, committen, pushen.
+6. APK bauen: `<app>/build-apk.sh` (Android-SDK in `/opt/android-sdk`; fehlt es, siehe
+   `burgwacht/README.md` Abschnitt 4.3).
+7. Hat die App ein Artefakt: die Seite aus der Tabelle auf das **bestehende** Artefakt veröffentlichen
+   (URL mitgeben, sonst entsteht ein neuer Link).
+8. Die APK an ihn schicken, bei Burgwacht und Stegi auch `android/app/src/main/assets/index.html`.
+9. README der App (Werte, Versionsgeschichte, offene Punkte) aktualisieren, committen, pushen.
+10. Nach seinem „Ja“ in `main` übernehmen (siehe Git).
 
 Hilfsdateien, Probeskripte und Bilder gehören in den Scratchpad-Ordner, nicht ins Repository.
+
+### Backup anlegen
+
+Im Hauptordner des Repositorys, `APP` und `V` anpassen. Danach eine Zeile in `<app>/backup/README.md` ergänzen.
+
+```bash
+APP=burgwacht V=0.8.2; mkdir -p "$APP/backup/v$V" && git archive HEAD:"$APP" | tar -x -C "$APP/backup/v$V" --anchored --exclude=backup
+```
+
+## Git
+
+- **`main` ist der gemeinsame, fertige Stand aller Apps.** Neue Arbeit immer vom aktuellen `main` beginnen.
+  Fehlt dort etwas aus der Tabelle oben, ist die Sitzung vom falschen Branch gestartet: `git fetch origin main`.
+- Jede Sitzung arbeitet auf ihrem eigenen Branch. Ist die Arbeit fertig und getestet, fragen, ob sie in `main`
+  übernommen werden soll, und es nach seinem „Ja“ tun. Sonst sehen spätere Sitzungen sie nicht.
+- Commit-Nachrichten auf Englisch, beginnend mit App und Version.
+
+## Neue App
+
+Eigener Ordner im Hauptordner, benannt wie die App (klein, mit Bindestrich), mit eigener `README.md` und
+demselben Aufbau wie die anderen Apps. Als Vorlage gezielt `build.py`, `build-apk.sh` und `android/` einer
+vorhandenen App ansehen. Dann die Tabelle oben ergänzen.

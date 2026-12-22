@@ -6,12 +6,12 @@ Anleitung maschengenau aus Maschenprobe und Maßen. Sie hat einen Reihenzähler 
 abgehakt ist.
 
 **Stand: Version 1.1.** Für die Zusammenarbeit mit dem Auftraggeber gelten dieselben Regeln wie
-in `../CLAUDE.md` und `../burgwacht/README.md` Abschnitt 2.
+in `../CLAUDE.md`.
 
 ## Aufbau
 
 ```
-strickapp/
+hundepulli/
 ├── build.py            setzt src/ zu android/app/src/main/assets/index.html zusammen (eine Datei, offline)
 ├── build-apk.sh        build.py + Gradle + Kopie nach Hundepulli.apk
 ├── Hundepulli.apk      ERZEUGT (Debug-signiert, wird mit eingecheckt)

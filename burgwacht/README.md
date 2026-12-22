@@ -81,7 +81,7 @@ Seine ausdrücklichen Wünsche:
   dann reicht ihm ein kurzes „passt“.
 - **Gründlich testen.** Nach jeder Änderung alle alten und neuen Funktionen prüfen und ehrlich sagen,
   was getestet wurde (Browser-Emulator, nicht echtes Handy) und was nicht (z. B. wie Musik klingt).
-- **Backup vor größeren Runden** in den Ordner `Backup/` auf GitHub (siehe 4.5).
+- **Backup vor größeren Runden** in den Ordner `burgwacht/backup/` auf GitHub (siehe 4.5).
 - **Code kommentieren**, damit jede spätere Sitzung ihn versteht.
 - Er spielt am Handy (APK und Artefakt-Link) und gibt Feedback zu Balance und Gefühl
   („es soll befriedigend sein, viele Gegner umzuhauen“). Balance-Wünsche kommen oft als grobe
@@ -115,6 +115,7 @@ burgwacht/
 │           ├── assets/index.html            ERZEUGT: eigenständige Spielseite (Schriften eingebettet)
 │           ├── java/com/burgwacht/game/MainActivity.java   WebView, Exit-Brücke, Zurück-Taste
 │           └── res/                         App-Icon (mipmap-xhdpi), Theme
+├── backup/                    Kopien früherer Versionen, siehe 4.5
 └── tests/
     ├── lib.js                 gemeinsame Hilfen für alle Testreihen
     ├── run.sh                 baut und führt alle Testreihen aus
@@ -125,7 +126,6 @@ burgwacht/
     ├── suite-content.js       Inhalte aus 0.8 (Ritter, neue Gegner, Musik, Truhen-Animation)
     └── bench-weapons.js       Waffenvergleich auf Level 100 (kein Test, nur Tabelle)
 
-Backup/                        (im Repo-Wurzelordner) Kopien früherer Versionen, siehe 4.5
 CLAUDE.md                      (im Repo-Wurzelordner) Kurzfassung der Regeln, wird von Claude Code automatisch geladen
 ```
 
@@ -217,20 +217,14 @@ Bisheriges Schema: größere Runde → `0.x`, kleine Balance-Korrektur → `0.x.
 
 ### 4.5 Backups
 
-Vor größeren Änderungsrunden wünscht der Auftraggeber eine Kopie der aktuellen Version im Repo:
-
-```bash
-cd <repo> && dest=Backup/burgwacht-v<VERSION> && mkdir -p "$dest" && git ls-files burgwacht | while read f; do mkdir -p "$dest/$(dirname "${f#burgwacht/}")"; cp "$f" "$dest/${f#burgwacht/}"; done
-```
-
-Danach eine Zeile in `Backup/README.md` ergänzen und das Backup **als eigenen Commit** pushen,
-bevor die neue Arbeit beginnt. Vorhanden: `burgwacht-v0.6.3`, `burgwacht-v0.7`.
+Vor größeren Änderungsrunden wünscht der Auftraggeber eine Kopie der aktuellen Version im Repo, unter
+`burgwacht/backup/v<Version>/`. Der Befehl steht in `../CLAUDE.md` (er lässt den Ordner `backup/` selbst aus).
+Danach eine Zeile in `backup/README.md` ergänzen und das Backup **als eigenen Commit** pushen,
+bevor die neue Arbeit beginnt. Vorhanden: `v0.6.3`, `v0.7`.
 
 ### 4.6 Git
 
-- Das Repository enthält nur diesen einen Branch (`claude/inspiring-franklin-mh5fxe`), er ist auch
-  der Standard-Branch. Eine neue Sitzung bekommt einen eigenen Arbeits-Branch zugewiesen; der sollte
-  vom aktuellen Stand dieses Branches ausgehen.
+- Branches und Zusammenführen: siehe `../CLAUDE.md`. Der gemeinsame Stand aller Apps liegt auf `main`.
 - Ein Hook der Cloud-Sitzung verlangt, dass am Ende nichts uncommittet bleibt. Hilfsdateien
   (Bilder, Probeskripte) deshalb im Scratchpad ablegen, nicht im Repo.
 - Commit-Nachrichten sind auf Englisch; keine Modellnamen in Commits oder Code.
