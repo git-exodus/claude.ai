@@ -1,0 +1,53 @@
+<div id="defs"></div>
+<header class="top">
+  <h1>Hundepulli Fischgrät</h1>
+  <p class="sub">Strickanleitung nach deinem Vorbild</p>
+</header>
+
+<main>
+  <!-- Tab 1: the full pattern, sections with tickable steps -->
+  <section id="tab-guide" class="tab">
+    <div id="summary" class="card summary"></div>
+    <div id="sections"></div>
+  </section>
+
+  <!-- Tab 2: round/row counter linked to the round plan -->
+  <section id="tab-counter" class="tab" hidden>
+    <div class="card counter">
+      <div class="progress"><div id="bar"></div></div>
+      <p id="c-pos" class="muted"></p>
+      <p id="c-part" class="part"></p>
+      <h2 id="c-label"></h2>
+      <p id="c-text" class="ctext"></p>
+      <p id="c-sts" class="sts"></p>
+      <div class="cbtns">
+        <button id="c-prev" class="btn ghost" aria-label="Eine zurück">−</button>
+        <button id="c-next" class="btn big">Erledigt ✓</button>
+      </div>
+      <div id="c-pics" class="pics"></div>
+      <label class="jump">Springen zu:
+        <select id="c-jump"></select>
+      </label>
+    </div>
+    <h3 class="h3">Als Nächstes</h3>
+    <div id="c-next-list"></div>
+  </section>
+
+  <!-- Tab 3: measurements and gauge -->
+  <section id="tab-size" class="tab" hidden>
+    <div class="card">
+      <p>Die Startwerte habe ich aus deinen Fotos geschätzt (Kugelschreiber ≈ 14 cm als Maßstab). Miss am besten deinen Hund oder den fertigen Pulli nach und trage die Werte ein. Die Anleitung rechnet sich sofort neu.</p>
+      <div id="errors" class="errors" hidden></div>
+      <form id="form"></form>
+      <div class="row">
+        <button id="reset" class="btn ghost" type="button">Startwerte</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<nav class="tabs">
+  <button data-tab="guide" class="on">📖<span>Anleitung</span></button>
+  <button data-tab="counter">🧶<span>Zähler</span></button>
+  <button data-tab="size">📏<span>Maße</span></button>
+</nav>
