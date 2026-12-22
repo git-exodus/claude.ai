@@ -16,6 +16,13 @@ den kompletten Spielordner (`burgwacht/` bzw. `stegi/`) zum Zeitpunkt der Sicher
 | `stegi-v0.3` | Stegi 0.3 | Testmodus mit eigenem Spielstand, Zeitraffer, Stufen und Helfern |
 | `stegi-v0.2` | Stegi 0.2 | Verstecken, Musik mit Tanzen, Verkleiden, Fotoalbum, Besuch, Wetter |
 | `stegi-v0.1` | Stegi 0.1 | graue Farbe, kleineres Baby, längere Platten, Wandern mit 30 Orten, Glühwürmchen |
+Unveränderte Kopien früherer Stände des Codes. Jeder Unterordner enthält den kompletten Ordner
+`burgwacht/` bzw. `abc-app/` zum Zeitpunkt der Sicherung, inklusive fertiger APK.
+
+| Ordner | Version | Gesichert vor |
+|---|---|---|
+| `abc-app-v0.2` | ABC-Finger 0.2 | Zahlen, Anlaute, Schatten, Memory, Farben, Formen, Groß & klein, eigener Name |
+| `abc-app-v0.1` | ABC-Finger 0.1 | Buchstaben-Auswahl, Üben je Buchstabe, 300 Wörter |
 | `burgwacht-v0.7` | 0.7 | Dolch als Startwaffe, Ritter, neue Gegner, Musik, Truhen-Animation |
 | `burgwacht-v0.6.3` | 0.6.3 | mehr Soldaten und Bogenschützen, neue Goldregel, Neustart auf derselben Welle, +30 % XP |
 

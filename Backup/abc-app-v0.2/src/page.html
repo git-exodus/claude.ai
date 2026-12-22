@@ -1,0 +1,102 @@
+<div id="app">
+
+  <!-- Home: two big cards, gear for parents (hold to open). -->
+  <section id="home" class="screen">
+    <button id="gear" class="corner" aria-label="Einstellungen (gedrückt halten)">⚙️<span class="ring"></span></button>
+    <div id="home-title" class="home-title"></div>
+    <button id="go-trace" class="card card-trace">
+      <span id="home-trace-icon" class="card-icon"></span>
+      <span class="card-emoji">✍️</span>
+      <span class="card-label">Buchstaben malen</span>
+    </button>
+    <button id="go-gap" class="card card-gap">
+      <span class="card-icon card-emoji-big">🐭</span>
+      <span class="card-emoji">🧩</span>
+      <span class="card-label">Welcher Buchstabe fehlt?</span>
+    </button>
+    <button id="go-pick" class="card card-pick">
+      <span id="home-pick-icon" class="card-icon"></span>
+      <span class="card-emoji">✅</span>
+      <span class="card-label">Meine Buchstaben</span>
+    </button>
+  </section>
+
+  <!-- "Meine Buchstaben": choose the letters to practise. -->
+  <section id="pick" class="screen" hidden>
+    <header class="bar">
+      <button class="round" data-home aria-label="Start">🏠</button>
+      <span id="pick-count" class="stars">Alle</span>
+      <span class="round ghost"></span>
+    </header>
+    <div class="pick-buttons">
+      <button id="pick-all" class="pill">✅ Alle</button>
+      <button id="pick-none" class="pill">⬜ Keine</button>
+    </div>
+    <div id="pick-grid" class="grid"></div>
+  </section>
+
+  <!-- Letter overview. -->
+  <section id="letters" class="screen" hidden>
+    <header class="bar">
+      <button class="round" data-home aria-label="Start">🏠</button>
+      <span class="bar-title">✍️</span>
+      <span class="round ghost"></span>
+    </header>
+    <div id="letter-grid" class="grid"></div>
+  </section>
+
+  <!-- Tracing a letter. -->
+  <section id="trace" class="screen" hidden>
+    <header class="bar">
+      <button id="trace-back" class="round" aria-label="Zurück">🔤</button>
+      <div id="trace-card" class="pic-card">
+        <span id="trace-pic" class="pic"></span>
+        <span id="trace-word"></span>
+      </div>
+      <button id="tr-say" class="round" aria-label="Vorlesen">🔊</button>
+    </header>
+    <div id="trace-area">
+      <canvas id="trace-canvas"></canvas>
+      <!-- After finishing: all words of the letter (07-trace.js showTraceGallery). -->
+      <div id="trace-gallery" class="gallery" hidden></div>
+    </div>
+    <footer class="controls">
+      <button id="tr-prev" class="round big" aria-label="Vorheriger">◀</button>
+      <button id="tr-again" class="round big" aria-label="Nochmal">↺</button>
+      <button id="tr-next" class="round big next" aria-label="Nächster">▶</button>
+    </footer>
+  </section>
+
+  <!-- Gap game. -->
+  <section id="gap" class="screen" hidden>
+    <header class="bar">
+      <button class="round" data-home aria-label="Start">🏠</button>
+      <span id="gap-stars" class="stars">⭐ 0</span>
+      <button id="gap-say" class="round" aria-label="Vorlesen">🔊</button>
+    </header>
+    <button id="gap-pic" class="gap-pic"></button>
+    <div id="gap-word" class="gap-word"></div>
+    <div id="gap-options" class="options"></div>
+  </section>
+
+  <!-- Parent settings. -->
+  <div id="settings" class="overlay" hidden>
+    <div class="panel">
+      <h2>Einstellungen für Eltern</h2>
+      <div class="row">
+        <span>Buchstaben</span>
+        <div class="seg">
+          <button id="set-upper">ABC</button>
+          <button id="set-lower">abc</button>
+        </div>
+      </div>
+      <label class="row"><span>Umlaute<small>Ä Ö Ü ß</small></span><input id="set-umlaut" type="checkbox"><i class="switch"></i></label>
+      <label class="row"><span>Doppellaute<small>Au Ei Eu Sch Ch</small></span><input id="set-digraph" type="checkbox"><i class="switch"></i></label>
+      <label class="row"><span>Ton und Sprache</span><input id="set-sound" type="checkbox"><i class="switch"></i></label>
+      <button id="set-close" class="close">Fertig</button>
+      <p id="version" class="version"></p>
+    </div>
+  </div>
+
+  <canvas id="fx"></canvas>
+</div>

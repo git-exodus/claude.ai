@@ -6,10 +6,16 @@ eigene `stegi/README.md`, eigener Artefakt-Link dort in 4.2; die Regeln unten ge
 Dieses Repository enthält das Handyspiel **Burgwacht** (Ordner `burgwacht/`), Sicherungskopien
 früherer Versionen (Ordner `Backup/`) und die Strick-App **Hundepulli Fischgrät** (Ordner `strickapp/`,
 eigene `strickapp/README.md`; die Schritte unten gelten dort sinngemäß, ohne Artefakt-Link).
+Dieses Repository enthält das Handyspiel **Burgwacht** (Ordner `burgwacht/`), die Kinder-Lern-App
+**ABC-Finger** (Ordner `abc-app/`, APK und Artefakt) und Sicherungskopien früherer
+Versionen (Ordner `Backup/`).
 
 **Lies vor jeder Arbeit `burgwacht/README.md` vollständig.** Dort stehen Aufbau, Bauen, Ausliefern,
-alle Spielwerte, Tests und Fallstricke. Diese Datei fasst nur die Regeln zusammen, die nie vergessen
-werden dürfen.
+alle Spielwerte, Tests und Fallstricke. Bei Arbeit an der ABC-App zusätzlich `abc-app/README.md`.
+Diese Datei fasst nur die Regeln zusammen, die nie vergessen werden dürfen. Sie gelten für beide
+Projekte; bei der ABC-App gilt in Schritt 7 `abc-app/abc-finger.html` → bestehendes Artefakt
+https://claude.ai/artifact/Jhh4qRKBn8hE1owkC54c8u, in Schritt 8 nur die APK schicken, und Pfade wie
+`burgwacht/src/` heißen dort `abc-app/src/` usw.
 
 ## Mit dem Auftraggeber
 
