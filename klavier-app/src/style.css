@@ -1,0 +1,117 @@
+/* Layout: landscape phone. Three rows of controls on top, the keyboard fills the rest. */
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+html, body { height: 100%; margin: 0; background: #1e1b2e; color: #f2eefc;
+  font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; user-select: none; overflow: hidden; }
+
+#app { display: flex; flex-direction: column; height: 100%; padding: 6px 10px 8px; gap: 6px; }
+
+#top { display: flex; align-items: center; gap: 8px; }
+#logo { font-weight: 800; color: #ff6b8b; white-space: nowrap; }
+#song { flex: 1; min-width: 0; font-size: 15px; padding: 5px 6px; border-radius: 8px; border: 0;
+  background: #2f2a45; color: #fff; }
+#credit { font-size: 11px; color: #8d86a8; white-space: nowrap; }
+
+button { font: inherit; font-size: 15px; font-weight: 700; color: #fff; background: #3b3557; border: 0;
+  border-radius: 10px; padding: 8px 12px; white-space: nowrap; touch-action: manipulation; }
+button:active { background: #57507a; }
+button:disabled { opacity: .35; }
+button.active { background: #c8456a; }
+button.off { background: #2a2640; color: #a29cbf; }
+
+#info { display: flex; align-items: center; gap: 14px; min-height: 30px; font-size: 15px; }
+#pos { font-weight: 700; white-space: nowrap; }
+#names { display: flex; gap: 14px; overflow: hidden; white-space: nowrap; min-width: 0; flex: 1; }
+#names b.R { color: #6fb2ff; }
+#names b.L { color: #6ee08f; }
+
+#controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+button { padding: 8px 10px; }
+#prev, #next { min-width: 92px; }
+/* Right end of the info row: "Mitlaufen" and the loop controls, kept small. */
+#info-right { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+#info-right button { font-size: 14px; padding: 4px 10px; border-radius: 8px; }
+#follow { background: #4c7be0; }
+#loop-box { display: flex; align-items: center; gap: 5px; font-size: 14px; }
+#loop-box input { width: 52px; font: inherit; font-size: 14px; padding: 3px 4px; border: 0; border-radius: 6px;
+  background: #2f2a45; color: #fff; text-align: center; -moz-appearance: textfield; }
+#loop-box input::-webkit-inner-spin-button, #loop-box input::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.loop-icon { display: inline-block; }
+/* Loop on: the button glows and the loop sign turns slowly. */
+#loop.on { background: #c8456a; animation: loop-glow 1.6s ease-in-out infinite; }
+#loop.on .loop-icon { animation: loop-spin 2.4s linear infinite; }
+#loop-box.on input { background: #4a2a3c; box-shadow: 0 0 0 1px #ff6b8b; }
+@keyframes loop-glow { 0%, 100% { box-shadow: 0 0 0 0 rgba(255,107,139,.0); } 50% { box-shadow: 0 0 10px 2px rgba(255,107,139,.75); } }
+@keyframes loop-spin { to { transform: rotate(360deg); } }
+/* Narrow phones: "Anfang" and "Tempo" as symbol/slider only, tighter buttons, so the row still fits. */
+@media (max-width: 720px) {
+  #start .lbl, #speed-box .lbl { display: none; }
+  #controls { gap: 6px; }
+  #prev, #next { min-width: 0; }
+  #play { min-width: 84px; }
+}
+#play { min-width: 96px; background: #4c7be0; }
+#play.active { background: #c8456a; }
+#speed-box { display: flex; align-items: center; gap: 4px; font-size: 14px; flex: 1; min-width: 0; }
+#speed { flex: 1; min-width: 50px; margin: 0; accent-color: #ff6b8b; }  /* no default side margins: the % sits close */
+#speed-val { min-width: 48px; flex-shrink: 0; text-align: left; white-space: nowrap; font-variant-numeric: tabular-nums; }
+#opts { padding: 6px 9px; font-size: 17px; }
+#zoom-box { display: flex; align-items: center; gap: 4px; }
+#zoom-box button { width: 38px; padding: 8px 0; }
+#zoom-val { width: 28px; text-align: center; font-weight: 700; }
+
+/* Keyboard: #kbd-scroll is the window, #kbd the full keyboard (width set by the zoom). */
+#kbd-scroll { flex: 1; min-height: 90px; display: flex; align-items: center;  /* keyboard centered vertically */
+  overflow-x: auto; overflow-y: hidden; border-radius: 6px;
+  -webkit-overflow-scrolling: touch; }
+#kbd { position: relative; flex-shrink: 0; background: #111; min-width: 100%; margin-bottom: 14px; }  /* margin = MARK_STRIP */   /* height: set by keyboard.fitHeight() */
+.key { position: absolute; top: 0; }
+.key.white { height: 100%; background: #fbfaf7; border: 1px solid #555; border-top: 0; border-radius: 0 0 4px 4px; z-index: 1; }
+.key.black { height: 62%; background: #1b1b1b; border: 1px solid #000; border-radius: 0 0 3px 3px; z-index: 2; }
+
+/* Right hand blue, left hand green; held keys lighter. */
+.key.white.on.R, .key.black.on.R { background: #2f7de1; }
+.key.white.on.L, .key.black.on.L { background: #23a455; }
+.key.white.held.R { background: #b9d6fb; }
+.key.white.held.L { background: #b6ebc8; }
+.key.black.held.R { background: #5d8fcf; }
+.key.black.held.L { background: #4f9e6c; }
+
+/* Note name as a small badge in the hand's color; it may stick out of narrow keys so it stays readable. */
+.key .lbl { position: absolute; left: 50%; bottom: 4px; transform: translateX(-50%); padding: 1px 3px;
+  border-radius: 4px; font-size: 10px; font-weight: 800; color: #fff; white-space: nowrap; z-index: 3; }
+.key .lbl:empty { display: none; }
+.key.R .lbl { background: #1f5fb4; }
+.key.L .lbl { background: #17803f; }
+.key.held .lbl { opacity: .75; }
+/* Black keys are narrow: their badge sits just below the key, on the white keys. */
+.key.black .lbl { bottom: auto; top: calc(100% + 4px); }
+.key .cmark { position: absolute; left: 0; right: 0; bottom: 18px; text-align: center; font-size: 8px; color: #999; }
+.key.on .cmark, .key.held .cmark { display: none; }
+
+#msg { position: fixed; left: 50%; top: 10px; transform: translateX(-50%); background: #000d; color: #fff;
+  padding: 10px 16px; border-radius: 10px; font-size: 15px; z-index: 10; max-width: 90%; }
+
+/* Hand dialog: full-screen dim layer, scrollable box (the phone is landscape, so little height). */
+#dlg, #opts-panel { position: fixed; inset: 0; background: #000a; display: flex; align-items: center; justify-content: center; z-index: 20; }
+.dlg-box { background: #2a2640; border-radius: 14px; padding: 12px 16px; width: min(560px, 94vw); max-height: 94vh;
+  overflow-y: auto; display: flex; flex-direction: column; gap: 8px; }
+#dlg-title { margin: 0; font-size: 16px; overflow-wrap: anywhere; }
+.dlg-row { display: flex; align-items: center; gap: 10px; padding: 6px 0; border-bottom: 1px solid #3b3557; }
+.dlg-info { flex: 1; min-width: 0; display: flex; flex-direction: column; }
+.dlg-info b { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dlg-info small { color: #a29cbf; }
+.dlg-row select { font-size: 15px; padding: 6px; border-radius: 8px; border: 0; background: #3b3557; color: #fff; }
+.dlg-btns { display: flex; justify-content: flex-end; gap: 10px; }
+#dlg-ok { background: #4c7be0; }
+
+/* Next step: "^" below the key, in the hand's color (strip of MARK_STRIP = 14 px under the keys). */
+#marks { position: absolute; left: 0; right: 0; top: 100%; height: 14px; pointer-events: none; }
+.mark { position: absolute; top: 3px; width: 12px; height: 9px; transform: translateX(-50%); }
+.mark svg { display: block; width: 100%; height: 100%; fill: none; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.mark.R svg { stroke: #6fb2ff; }
+.mark.L svg { stroke: #6ee08f; }
+
+/* Options window: one switch per row (a large checkbox on the right). */
+.opts-box h2 { margin: 0; font-size: 16px; }
+.opt { cursor: pointer; }
+.opt input { width: 26px; height: 26px; accent-color: #c8456a; flex: none; }
